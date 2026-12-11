@@ -53,260 +53,263 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <!-- AOS ANIMATION CSS -->
 <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <style>
-        :root {
-            --purple: #684780;
-            --dark: #352044;
-            --green: #7C9D59;
-            --lavender: #F0EAF5;
-        }
+    
+<style>
+    :root {
+        --purple: #684780;
+        --dark: #352044;
+        --green: #C49A45;
+        --lavender: #F0EAF5;
+    }
 
-        * {
-            box-sizing: border-box;
-        }
+    * {
+        box-sizing: border-box;
+    }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            color: #29232D;
-            background: #FAF8FC;
-            overflow-x: hidden;
-        }
+    body {
+        font-family: 'Inter', sans-serif;
+        color: #29232D;
+        background: #FAF8FC;
+        overflow-x: hidden;
+    }
 
-        h1, h2, h3, h4 {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
+    h1, h2, h3, h4 {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
 
-        .serif {
-            font-family: 'Playfair Display', Georgia, serif;
-        }
+    .serif {
+        font-family: 'Playfair Display', Georgia, serif;
+    }
 
-        .section-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            color: var(--green);
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: .19em;
-            text-transform: uppercase;
-        }
+    .section-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--green);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: .19em;
+        text-transform: uppercase;
+    }
 
-        .section-label::before {
-            content: "";
-            height: 2px;
-            width: 25px;
-            background: var(--green);
-        }
+    .section-label::before {
+        content: "";
+        height: 2px;
+        width: 25px;
+        background: var(--green);
+    }
 
-        .navbar {
-            background: rgba(255,255,255,.94);
-            backdrop-filter: blur(18px);
-            border-bottom: 1px solid rgba(104,71,128,.10);
-            transition: box-shadow .3s ease;
-        }
+    .navbar {
+        background: rgba(255,255,255,.94);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid rgba(104,71,128,.10);
+        transition: box-shadow .3s ease;
+    }
 
-        .navbar.scrolled {
-            box-shadow: 0 8px 30px rgba(53,32,68,.08);
-        }
+    .navbar.scrolled {
+        box-shadow: 0 8px 30px rgba(53,32,68,.08);
+    }
 
-        .nav-link {
-            color: #514858;
-            font-size: 13px;
-            font-weight: 600;
-            transition: color .2s ease;
-        }
+    .nav-link {
+        color: #514858;
+        font-size: 13px;
+        font-weight: 600;
+        transition: color .2s ease;
+    }
 
-        .nav-link:hover {
-            color: var(--green);
-        }
+    .nav-link:hover {
+        color: var(--green);
+    }
 
-        .hero {
-            background:
-                radial-gradient(circle at 82% 18%, rgba(124,157,89,.22), transparent 27%),
-                radial-gradient(circle at 12% 95%, rgba(139,107,160,.24), transparent 35%),
-                linear-gradient(120deg, #281832 0%, #352044 55%, #503762 100%);
-        }
+    .hero {
+        background:
+            radial-gradient(circle at 82% 18%, rgba(196,154,69,.22), transparent 27%),
+            radial-gradient(circle at 12% 95%, rgba(139,107,160,.24), transparent 35%),
+            linear-gradient(120deg, #281832 0%, #352044 55%, #503762 100%);
+    }
 
-        .hero-pattern {
-            background-image:
-                linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-            background-size: 48px 48px;
-            mask-image: linear-gradient(to bottom, black, transparent);
-        }
+    .hero-pattern {
+        background-image:
+            linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: linear-gradient(to bottom, black, transparent);
+    }
 
-        .hero-photo {
-            position: relative;
-            isolation: isolate;
-        }
+    .hero-photo {
+        position: relative;
+        isolation: isolate;
+    }
 
+    .hero-photo::before {
+        content: "";
+        position: absolute;
+        inset: 18px -16px -16px 18px;
+        border: 1px solid rgba(255,255,255,.28);
+        border-radius: 5px;
+        z-index: -1;
+    }
+
+    .hero-photo img {
+        transition: transform .7s ease;
+    }
+
+    .hero-photo:hover img {
+        transform: scale(1.025);
+    }
+
+    .service-row {
+        border-bottom: 1px solid #EAE4EF;
+        transition: background .25s ease, padding .25s ease;
+    }
+
+    .service-row:hover {
+        background: #FAF8FC;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .service-icon {
+        width: 46px;
+        height: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 13px;
+        background: #F0EAF5;
+        color: #684780;
+        flex-shrink: 0;
+        font-size: 17px;
+    }
+
+    .filter-btn {
+        border: 1px solid #E4DCEB;
+        color: #62566B;
+        background: white;
+        transition: all .2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+        background: #352044;
+        color: white;
+        border-color: #352044;
+    }
+
+    .timeline-line {
+        background: linear-gradient(to right, #C49A45, #684780);
+    }
+
+    .faq-answer {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows .3s ease;
+    }
+
+    .faq-card.open .faq-answer {
+        grid-template-rows: 1fr;
+    }
+
+    .faq-answer > div {
+        overflow: hidden;
+    }
+
+    .faq-card.open .faq-chevron {
+        transform: rotate(180deg);
+    }
+
+    .faq-chevron {
+        transition: transform .25s ease;
+    }
+
+    .form-input {
+        width: 100%;
+        border: 1px solid #E5DDEB;
+        background: #FCFAFD;
+        border-radius: 10px;
+        padding: 13px 15px;
+        font-size: 13px;
+        outline: none;
+        transition: border .2s ease, box-shadow .2s ease;
+    }
+
+    .form-input:focus {
+        border-color: #684780;
+        box-shadow: 0 0 0 3px rgba(104,71,128,.10);
+    }
+
+    .wa-float {
+        position: fixed;
+        z-index: 80;
+        bottom: 24px;
+        right: 24px;
+        width: 56px;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #C49A45;
+        color: white;
+        font-size: 26px;
+        box-shadow: 0 8px 25px rgba(196,154,69,.3);
+        transition: transform .25s ease;
+    }
+
+    .wa-float:hover {
+        transform: translateY(-4px);
+    }
+
+    .back-top {
+        position: fixed;
+        z-index: 79;
+        right: 31px;
+        bottom: 91px;
+        width: 42px;
+        height: 42px;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #352044;
+        color: white;
+        box-shadow: 0 5px 18px rgba(53,32,68,.2);
+    }
+
+    .back-top.show {
+        display: flex;
+    }
+
+    @media (max-width: 640px) {
         .hero-photo::before {
-            content: "";
-            position: absolute;
-            inset: 18px -16px -16px 18px;
-            border: 1px solid rgba(255,255,255,.28);
-            border-radius: 5px;
-            z-index: -1;
-        }
-
-        .hero-photo img {
-            transition: transform .7s ease;
-        }
-
-        .hero-photo:hover img {
-            transform: scale(1.025);
-        }
-
-        .service-row {
-            border-bottom: 1px solid #EAE4EF;
-            transition: background .25s ease, padding .25s ease;
-        }
-
-        .service-row:hover {
-            background: #FAF8FC;
-            padding-left: 12px;
-            padding-right: 12px;
-        }
-
-        .service-icon {
-            width: 46px;
-            height: 46px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 13px;
-            background: #F0EAF5;
-            color: #684780;
-            flex-shrink: 0;
-            font-size: 17px;
-        }
-
-        .filter-btn {
-            border: 1px solid #E4DCEB;
-            color: #62566B;
-            background: white;
-            transition: all .2s ease;
-        }
-
-        .filter-btn.active,
-        .filter-btn:hover {
-            background: #352044;
-            color: white;
-            border-color: #352044;
-        }
-
-        .timeline-line {
-            background: linear-gradient(to right, #7C9D59, #684780);
-        }
-
-        .faq-answer {
-            display: grid;
-            grid-template-rows: 0fr;
-            transition: grid-template-rows .3s ease;
-        }
-
-        .faq-card.open .faq-answer {
-            grid-template-rows: 1fr;
-        }
-
-        .faq-answer > div {
-            overflow: hidden;
-        }
-
-        .faq-card.open .faq-chevron {
-            transform: rotate(180deg);
-        }
-
-        .faq-chevron {
-            transition: transform .25s ease;
-        }
-
-        .form-input {
-            width: 100%;
-            border: 1px solid #E5DDEB;
-            background: #FCFAFD;
-            border-radius: 10px;
-            padding: 13px 15px;
-            font-size: 13px;
-            outline: none;
-            transition: border .2s ease, box-shadow .2s ease;
-        }
-
-        .form-input:focus {
-            border-color: #684780;
-            box-shadow: 0 0 0 3px rgba(104,71,128,.10);
+            inset: 10px -8px -8px 10px;
         }
 
         .wa-float {
-            position: fixed;
-            z-index: 80;
-            bottom: 24px;
-            right: 24px;
-            width: 56px;
-            height: 56px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: #7C9D59;
-            color: white;
-            font-size: 26px;
-            box-shadow: 0 8px 25px rgba(70,100,45,.3);
-            transition: transform .25s ease;
-        }
-
-        .wa-float:hover {
-            transform: translateY(-4px);
+            right: 17px;
+            bottom: 18px;
         }
 
         .back-top {
-            position: fixed;
-            z-index: 79;
-            right: 31px;
-            bottom: 91px;
-            width: 42px;
-            height: 42px;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: #352044;
-            color: white;
-            box-shadow: 0 5px 18px rgba(53,32,68,.2);
+            right: 24px;
+            bottom: 82px;
         }
+    }
 
-        .back-top.show {
-            display: flex;
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            scroll-behavior: auto !important;
+            transition-duration: .01ms !important;
         }
+    }
 
-        @media (max-width: 640px) {
-            .hero-photo::before {
-                inset: 10px -8px -8px 10px;
-            }
+    html, body {
+        overflow-x: hidden;
+    }
+</style>
 
-            .wa-float {
-                right: 17px;
-                bottom: 18px;
-            }
-
-            .back-top {
-                right: 24px;
-                bottom: 82px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                scroll-behavior: auto !important;
-                transition-duration: .01ms !important;
-            }
-        }
-        html, body{
-            overflow-x: hidden;
-        }
-    </style>
 </head>
 
 <body>
@@ -364,6 +367,7 @@
 
 
 
+
 <!-- HERO -->
 <section id="home" class="hero relative text-white pt-32 lg:pt-40 pb-20 lg:pb-28 overflow-hidden">
     <div class="hero-pattern absolute inset-0 pointer-events-none"></div>
@@ -375,8 +379,8 @@
             <div class="lg:col-span-7" data-aos="fade-right" data-aos-duration="1000">
 
                 <div class="flex items-center gap-3 mb-7" data-aos="fade-down" data-aos-delay="150">
-                    <span class="w-8 h-px bg-leaf"></span>
-                    <span class="text-leaf text-[11px] tracking-[.22em] font-bold uppercase">
+                    <span class="w-8 h-px bg-[#C49A45]"></span>
+                    <span class="text-[#D6B66F] text-[11px] tracking-[.22em] font-bold uppercase">
                         A Journey Built on Trust Since 2006
                     </span>
                 </div>
@@ -384,7 +388,7 @@
                 <h1 class="font-display text-[38px] sm:text-5xl lg:text-[58px] leading-[1.13] font-extrabold tracking-tight max-w-3xl"
                     data-aos="fade-up" data-aos-delay="250">
                     Financial Guidance.
-                    <span class="serif italic font-semibold text-[#C8D9AE]">Lasting Relationships.</span>
+                    <span class="serif italic font-semibold text-[#E2C98F]">Lasting Relationships.</span>
                     Essential Services.
                 </h1>
 
@@ -401,7 +405,7 @@
                 <div class="flex flex-wrap gap-4 mt-9"
                      data-aos="fade-up" data-aos-delay="550">
 
-                    <a href="#services" class="inline-flex items-center gap-3 bg-leaf hover:bg-[#6D8C4D] text-white px-7 py-4 rounded-md text-sm font-bold transition shadow-lg">
+                    <a href="#services" class="inline-flex items-center gap-3 bg-[#C49A45] hover:bg-[#A98032] text-white px-7 py-4 rounded-md text-sm font-bold transition shadow-lg">
                         Explore Our Services
                         <i class="fa-solid fa-arrow-right text-xs"></i>
                     </a>
@@ -432,47 +436,48 @@
                 </div>
             </div>
 
-           
-<!-- Hero Image -->
-<div class="lg:col-span-5"
-     data-aos="fade-left"
-     data-aos-duration="1200"
-     data-aos-delay="300">
 
-    <div class="hero-photo max-w-lg mx-auto">
-        <div class="relative overflow-hidden rounded-sm bg-white/10">
+            <!-- Hero Image -->
+            <div class="lg:col-span-5"
+                 data-aos="fade-left"
+                 data-aos-duration="1200"
+                 data-aos-delay="300">
 
-            <img
-                src="https://ik.imagekit.io/iuiy6mihw/saptshree/iwealth.jpg"
-                alt="Saptshree iWealth office"
-                class="w-full h-auto min-h-[340px] sm:min-h-[430px] object-contain"
-                onerror="this.style.display='none'">
+                <div class="hero-photo max-w-lg mx-auto">
+                    <div class="relative overflow-hidden rounded-sm bg-white/10">
 
-            <div class="absolute bottom-0 left-0 right-0 z-10 bg-gradient-to-t from-brand-deep/95 via-brand-deep/65 to-transparent p-7">
-                <span class="text-[#C8D9AE] text-[10px] tracking-[.2em] uppercase font-bold">
-                    Our Philosophy
-                </span>
-                <p class="serif text-2xl sm:text-3xl text-white mt-2 leading-snug">
-                    Relationships first.<br>Solutions with purpose.
-                </p>
+                        <img
+                            src="https://ik.imagekit.io/iuiy6mihw/saptshree/iwealth.jpg"
+                            alt="Saptshree iWealth office"
+                            class="w-full h-auto min-h-[340px] sm:min-h-[430px] object-contain"
+                            onerror="this.style.display='none'">
+
+                        <div class="absolute bottom-0 left-0 right-0 z-10 bg-gradient-to-t from-brand-deep/95 via-brand-deep/65 to-transparent p-7">
+                            <span class="text-[#E2C98F] text-[10px] tracking-[.2em] uppercase font-bold">
+                                Our Philosophy
+                            </span>
+                            <p class="serif text-2xl sm:text-3xl text-white mt-2 leading-snug">
+                                Relationships first.<br>Solutions with purpose.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="mt-8 flex items-center justify-center gap-4 text-xs text-white/65"
+                     data-aos="fade-up" data-aos-delay="500">
+                    <span class="w-8 h-px bg-[#C49A45]"></span>
+                    Financial Services <span class="text-[#C49A45]">+</span> Citizen Services
+                    <span class="w-8 h-px bg-[#C49A45]"></span>
+                </div>
+
             </div>
 
         </div>
     </div>
-
-    <div class="mt-8 flex items-center justify-center gap-4 text-xs text-white/65"
-         data-aos="fade-up" data-aos-delay="500">
-        <span class="w-8 h-px bg-leaf"></span>
-        Financial Services <span class="text-leaf">+</span> Citizen Services
-        <span class="w-8 h-px bg-leaf"></span>
-    </div>
-
-</div>
-
-
-        </div>
-    </div>
 </section>
+
+
 
 <!-- INTRODUCTION STRIP -->
 <section class="bg-white border-b border-purple-100">
@@ -492,7 +497,7 @@
 
             <div class="flex items-center gap-4"
                  data-aos="fade-up" data-aos-delay="250">
-                <div class="w-11 h-11 rounded-full bg-leaf-pale text-leaf-dark flex items-center justify-center">
+                <div class="w-11 h-11 rounded-full bg-[#F8F0DF] text-[#A98032] flex items-center justify-center">
                     <i class="fa-solid fa-file-lines"></i>
                 </div>
                 <div>
@@ -515,6 +520,8 @@
         </div>
     </div>
 </section>
+
+
 
 
 <!-- ABOUT -->
@@ -555,7 +562,7 @@
 
                 <div class="mt-8 flex items-center gap-4"
                      data-aos="fade-up" data-aos-delay="600">
-                    <div class="w-1 h-14 bg-leaf"></div>
+                    <div class="w-1 h-14 bg-[#C49A45]"></div>
                     <p class="serif italic text-lg text-brand-dark leading-relaxed">
                         "Trust is not built in a day. It is built through every relationship we nurture."
                     </p>
@@ -572,7 +579,7 @@
 
                     <div class="flex items-center justify-between mb-8">
                         <div>
-                            <span class="text-[10px] text-leaf font-extrabold tracking-[.2em] uppercase"
+                            <span class="text-[10px] text-[#C49A45] font-extrabold tracking-[.2em] uppercase"
                                   data-aos="fade-down" data-aos-delay="250">
                                 Our Foundation
                             </span>
@@ -591,7 +598,7 @@
 
                         <div class="py-6 border-t border-purple-100"
                              data-aos="fade-up" data-aos-delay="350">
-                            <span class="text-leaf text-xs font-bold">01 / OUR PROMISE</span>
+                            <span class="text-[#C49A45] text-xs font-bold">01 / OUR PROMISE</span>
                             <h4 class="text-lg font-bold text-brand-dark mt-3">Trust</h4>
                             <p class="text-xs text-muted leading-6 mt-2">
                                 Building dependable relationships through transparent communication and responsible guidance.
@@ -600,7 +607,7 @@
 
                         <div class="py-6 border-t border-purple-100"
                              data-aos="fade-up" data-aos-delay="450">
-                            <span class="text-leaf text-xs font-bold">02 / OUR PRINCIPLE</span>
+                            <span class="text-[#C49A45] text-xs font-bold">02 / OUR PRINCIPLE</span>
                             <h4 class="text-lg font-bold text-brand-dark mt-3">Honesty</h4>
                             <p class="text-xs text-muted leading-6 mt-2">
                                 Keeping client interests, clarity and integrity at the centre of every interaction.
@@ -609,7 +616,7 @@
 
                         <div class="py-6 border-t border-purple-100"
                              data-aos="fade-up" data-aos-delay="550">
-                            <span class="text-leaf text-xs font-bold">03 / OUR APPROACH</span>
+                            <span class="text-[#C49A45] text-xs font-bold">03 / OUR APPROACH</span>
                             <h4 class="text-lg font-bold text-brand-dark mt-3">Commitment</h4>
                             <p class="text-xs text-muted leading-6 mt-2">
                                 Remaining dedicated to our clients and their requirements at every stage.
@@ -618,7 +625,7 @@
 
                         <div class="py-6 border-t border-purple-100"
                              data-aos="fade-up" data-aos-delay="650">
-                            <span class="text-leaf text-xs font-bold">04 / OUR OUTLOOK</span>
+                            <span class="text-[#C49A45] text-xs font-bold">04 / OUR OUTLOOK</span>
                             <h4 class="text-lg font-bold text-brand-dark mt-3">Diversity</h4>
                             <p class="text-xs text-muted leading-6 mt-2">
                                 Bringing different financial, insurance and citizen service requirements together.
@@ -632,6 +639,7 @@
         </div>
     </div>
 </section>
+
 
 
 
@@ -904,6 +912,7 @@
 
 
 
+
 <!-- FOUNDER STORY -->
 <section id="founder-story" class="py-20 lg:py-28 bg-white">
     <div class="max-w-7xl mx-auto px-5 lg:px-8">
@@ -940,12 +949,12 @@
 
                 <div class="relative z-10">
 
-                    <div class="w-16 h-16 bg-white/10 border border-white/20 rounded-full flex items-center justify-center serif text-2xl text-[#D4E2C1] mb-7"
+                    <div class="w-16 h-16 bg-white/10 border border-white/20 rounded-full flex items-center justify-center serif text-2xl text-[#D6B66F] mb-7"
                          data-aos="zoom-in" data-aos-delay="300">
                         RD
                     </div>
 
-                    <p class="text-leaf text-[10px] font-bold uppercase tracking-[.2em]"
+                    <p class="text-[#C49A45] text-[10px] font-bold uppercase tracking-[.2em]"
                        data-aos="fade-up" data-aos-delay="350">
                         Founder
                     </p>
@@ -960,7 +969,7 @@
                         Founder, Saptshree iWealth
                     </p>
 
-                    <div class="w-12 h-0.5 bg-leaf mt-8 mb-7"
+                    <div class="w-12 h-0.5 bg-[#C49A45] mt-8 mb-7"
                          data-aos="fade-right" data-aos-delay="500"></div>
 
                     <blockquote class="serif italic text-2xl sm:text-[27px] leading-snug"
@@ -976,7 +985,7 @@
                     <div class="border-t border-white/15 mt-8 pt-6"
                          data-aos="fade-up" data-aos-delay="750">
 
-                        <p class="text-leaf text-[10px] font-bold uppercase tracking-[.2em]">
+                        <p class="text-[#C49A45] text-[10px] font-bold uppercase tracking-[.2em]">
                             Her Support System
                         </p>
 
@@ -993,7 +1002,7 @@
                 <div class="pb-8 border-b border-purple-100"
                      data-aos="fade-left" data-aos-delay="200">
 
-                    <span class="text-leaf text-xs font-bold">01 — THE BEGINNING</span>
+                    <span class="text-[#C49A45] text-xs font-bold">01 — THE BEGINNING</span>
 
                     <h3 class="font-display text-xl font-bold text-brand-dark mt-3">
                         Taking the First Step
@@ -1007,7 +1016,7 @@
                 <div class="py-8 border-b border-purple-100"
                      data-aos="fade-left" data-aos-delay="350">
 
-                    <span class="text-leaf text-xs font-bold">02 — A LONG-TERM VISION</span>
+                    <span class="text-[#C49A45] text-xs font-bold">02 — A LONG-TERM VISION</span>
 
                     <h3 class="font-display text-xl font-bold text-brand-dark mt-3">
                         Building Relationships Beyond Transactions
@@ -1021,7 +1030,7 @@
                 <div class="py-8"
                      data-aos="fade-left" data-aos-delay="500">
 
-                    <span class="text-leaf text-xs font-bold">03 — THE MESSAGE</span>
+                    <span class="text-[#C49A45] text-xs font-bold">03 — THE MESSAGE</span>
 
                     <h3 class="font-display text-xl font-bold text-brand-dark mt-3">
                         Encouraging Women to Build Their Own Identity
@@ -1033,7 +1042,7 @@
                 </div>
 
                 <!-- FOUNDER QUOTE -->
-                <div class="bg-leaf-pale border-l-4 border-leaf p-6 mt-3"
+                <div class="bg-[#F8F0DF] border-l-4 border-[#C49A45] p-6 mt-3"
                      data-aos="zoom-in-up"
                      data-aos-delay="600">
 
@@ -1041,7 +1050,7 @@
                         “When relationships are nurtured with sincerity, business naturally grows — because in wealth management, trust is the strongest asset.”
                     </p>
 
-                    <p class="text-[10px] font-bold text-leaf-dark uppercase tracking-wider mt-4">
+                    <p class="text-[10px] font-bold text-[#A98032] uppercase tracking-wider mt-4">
                         — Mrs. Reshma Dalvi
                     </p>
                 </div>
@@ -1050,6 +1059,8 @@
         </div>
     </div>
 </section>
+
+
 
 
 <!-- MILESTONES -->
@@ -1085,10 +1096,10 @@
                 <div class="relative"
                      data-aos="fade-up" data-aos-delay="100">
 
-                    <div class="w-9 h-9 rounded-full bg-leaf border-[6px] border-brand-dark relative z-10"
+                    <div class="w-9 h-9 rounded-full bg-[#C49A45] border-[6px] border-brand-dark relative z-10"
                          data-aos="zoom-in" data-aos-delay="200"></div>
 
-                    <p class="text-leaf font-extrabold text-3xl mt-6">2006</p>
+                    <p class="text-[#D6B66F] font-extrabold text-3xl mt-6">2006</p>
 
                     <h3 class="font-bold text-lg mt-3">The Beginning</h3>
 
@@ -1101,10 +1112,10 @@
                 <div class="relative"
                      data-aos="fade-up" data-aos-delay="250">
 
-                    <div class="w-9 h-9 rounded-full bg-leaf border-[6px] border-brand-dark relative z-10"
+                    <div class="w-9 h-9 rounded-full bg-[#C49A45] border-[6px] border-brand-dark relative z-10"
                          data-aos="zoom-in" data-aos-delay="350"></div>
 
-                    <p class="text-leaf font-extrabold text-3xl mt-6">2009</p>
+                    <p class="text-[#D6B66F] font-extrabold text-3xl mt-6">2009</p>
 
                     <h3 class="font-bold text-lg mt-3">Expanding Protection</h3>
 
@@ -1117,10 +1128,10 @@
                 <div class="relative"
                      data-aos="fade-up" data-aos-delay="400">
 
-                    <div class="w-9 h-9 rounded-full bg-leaf border-[6px] border-brand-dark relative z-10"
+                    <div class="w-9 h-9 rounded-full bg-[#C49A45] border-[6px] border-brand-dark relative z-10"
                          data-aos="zoom-in" data-aos-delay="500"></div>
 
-                    <p class="text-leaf font-extrabold text-3xl mt-6">2012</p>
+                    <p class="text-[#D6B66F] font-extrabold text-3xl mt-6">2012</p>
 
                     <h3 class="font-bold text-lg mt-3">Mutual Fund Journey</h3>
 
@@ -1133,10 +1144,10 @@
                 <div class="relative"
                      data-aos="fade-up" data-aos-delay="550">
 
-                    <div class="w-9 h-9 rounded-full bg-leaf border-[6px] border-brand-dark relative z-10"
+                    <div class="w-9 h-9 rounded-full bg-[#C49A45] border-[6px] border-brand-dark relative z-10"
                          data-aos="zoom-in" data-aos-delay="650"></div>
 
-                    <p class="text-leaf font-extrabold text-3xl mt-6">2022</p>
+                    <p class="text-[#D6B66F] font-extrabold text-3xl mt-6">2022</p>
 
                     <h3 class="font-bold text-lg mt-3">A New Chapter</h3>
 
@@ -1155,12 +1166,13 @@
                 A journey shaped by people, purpose and progress.
             </p>
 
-            <a href="#services" class="text-leaf text-sm font-bold hover:text-white transition">
+            <a href="#services" class="text-[#D6B66F] text-sm font-bold hover:text-white transition">
                 Explore What We Do <i class="fa-solid fa-arrow-right ml-2"></i>
             </a>
         </div>
     </div>
 </section>
+
 
 
 <!-- SERVICES -->
