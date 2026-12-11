@@ -2067,18 +2067,21 @@
 </a>
 
 
-<!-- JAVASCRIPT -->
+
+
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
-    // NAVBAR SCROLL EFFECT
-    const navbar = document.getElementById('navbar');
+    /* =====================================
+       1. COMMON ELEMENTS
+    ===================================== */
+
     const backTop = document.getElementById('backTop');
 
-    window.addEventListener('scroll', function () {
-        navbar.classList.toggle('scrolled', window.scrollY > 30);
-        backTop.classList.toggle('show', window.scrollY > 400);
-    }, { passive: true });
+
+    /* =====================================
+       2. BACK TO TOP BUTTON
+    ===================================== */
 
     backTop.addEventListener('click', function () {
         window.scrollTo({
@@ -2087,43 +2090,21 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-
-    // MOBILE MENU
-    const menuBtn = document.getElementById('menuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    const menuIcon = menuBtn.querySelector('i');
-
-    menuBtn.addEventListener('click', function () {
-        const isOpen = !mobileMenu.classList.contains('hidden');
-
-        mobileMenu.classList.toggle('hidden');
-        menuBtn.setAttribute('aria-expanded', String(!isOpen));
-        menuIcon.className = isOpen ? 'fa-solid fa-bars' : 'fa-solid fa-xmark';
-    });
-
-    document.querySelectorAll('.mobile-link').forEach(function (link) {
-        link.addEventListener('click', function () {
-            mobileMenu.classList.add('hidden');
-            menuBtn.setAttribute('aria-expanded', 'false');
-            menuIcon.className = 'fa-solid fa-bars';
-        });
-    });
-
-    window.addEventListener('resize', function () {
-        if (window.innerWidth >= 1024) {
-            mobileMenu.classList.add('hidden');
-            menuBtn.setAttribute('aria-expanded', 'false');
-            menuIcon.className = 'fa-solid fa-bars';
-        }
-    });
+    window.addEventListener('scroll', function () {
+        backTop.classList.toggle('show', window.scrollY > 400);
+    }, { passive: true });
 
 
-    // SERVICE FILTER
+    /* =====================================
+       3. SERVICE FILTER
+    ===================================== */
+
     const filterButtons = document.querySelectorAll('.filter-btn');
     const serviceItems = document.querySelectorAll('.service-item');
     const serviceHeadings = document.querySelectorAll('.service-group-heading');
 
     filterButtons.forEach(function (button) {
+
         button.addEventListener('click', function () {
 
             filterButtons.forEach(function (btn) {
@@ -2143,25 +2124,38 @@ document.addEventListener('DOMContentLoaded', function () {
                 const show = filter === 'all' || heading.dataset.heading === filter;
                 heading.classList.toggle('hidden', !show);
             });
+
         });
+
     });
 
 
-    // PRESELECT SERVICE IN FORM
+    /* =====================================
+       4. SERVICE ENQUIRY PRESELECTION
+    ===================================== */
+
     document.querySelectorAll('.service-enquire').forEach(function (link) {
+
         link.addEventListener('click', function () {
+
             const selectedService = link.dataset.service;
             const select = document.getElementById('serviceSelect');
 
-            if (selectedService) {
+            if (selectedService && select) {
                 select.value = selectedService;
             }
+
         });
+
     });
 
 
-    // FAQ ACCORDION
+    /* =====================================
+       5. FAQ ACCORDION
+    ===================================== */
+
     document.querySelectorAll('.faq-toggle').forEach(function (button) {
+
         button.addEventListener('click', function () {
 
             const card = button.closest('.faq-card');
@@ -2169,41 +2163,118 @@ document.addEventListener('DOMContentLoaded', function () {
 
             card.classList.toggle('open', !isOpen);
             button.setAttribute('aria-expanded', String(!isOpen));
+
         });
+
     });
 
 
-    // WHATSAPP ENQUIRY FORM
+    /* =====================================
+       6. WHATSAPP ENQUIRY FORM
+    ===================================== */
+
     const enquiryForm = document.getElementById('enquiryForm');
 
-    enquiryForm.addEventListener('submit', function (event) {
-        event.preventDefault();
+    if (enquiryForm) {
 
-        if (!enquiryForm.reportValidity()) {
-            return;
+        enquiryForm.addEventListener('submit', function (event) {
+
+            event.preventDefault();
+
+            if (!enquiryForm.reportValidity()) {
+                return;
+            }
+
+            const name = document.getElementById('clientName').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+            const service = document.getElementById('serviceSelect').value;
+            const message = document.getElementById('clientMessage').value.trim();
+
+            const whatsappMessage =
+                "Hello Saptshree iWealth,\n\n" +
+                "I would like to enquire about your services.\n\n" +
+                "*Name:* " + name + "\n" +
+                "*Mobile Number:* " + phone + "\n" +
+                "*Service Required:* " + service +
+                (message ? "\n*Message:* " + message : "");
+
+            const whatsappURL =
+                "https://wa.me/?text=" + encodeURIComponent(whatsappMessage);
+
+            window.open(whatsappURL, "_blank", "noopener,noreferrer");
+
+        });
+
+    }
+
+
+});
+</script>
+
+
+
+
+
+<!-- MOBILE NAVBAR SCRIPT -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuBtn = document.getElementById('menuBtn');
+    const menuIcon = menuBtn.querySelector('i');
+
+    // Open and close mobile navbar
+    function toggleMobileMenu() {
+
+        const isOpen = !mobileMenu.classList.contains('hidden');
+
+        if (isOpen) {
+            closeMobileMenu();
+        } else {
+            mobileMenu.classList.remove('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+            menuIcon.className = 'fa-solid fa-xmark';
         }
 
-        const name = document.getElementById('clientName').value.trim();
-        const phone = document.getElementById('clientPhone').value.trim();
-        const service = document.getElementById('serviceSelect').value;
-        const message = document.getElementById('clientMessage').value.trim();
+    }
 
-        const whatsappMessage =
-            "Hello Saptshree iWealth,\n\n" +
-            "I would like to enquire about your services.\n\n" +
-            "*Name:* " + name + "\n" +
-            "*Mobile Number:* " + phone + "\n" +
-            "*Service Required:* " + service +
-            (message ? "\n*Message:* " + message : "");
+    // Close mobile navbar
+    function closeMobileMenu() {
+        mobileMenu.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuIcon.className = 'fa-solid fa-bars';
+    }
 
-        const whatsappURL =
-            "https://wa.me/?text=" + encodeURIComponent(whatsappMessage);
+    // Hamburger click
+    menuBtn.addEventListener('click', toggleMobileMenu);
 
-        window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    // Close when a navigation link is clicked
+    document.querySelectorAll('.mobile-link').forEach(function (link) {
+        link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Auto close when scrolling on mobile
+    window.addEventListener('scroll', function () {
+
+        if (window.innerWidth < 1024 && window.scrollY > 0) {
+            closeMobileMenu();
+        }
+
+    }, { passive: true });
+
+    // Close when switching to desktop
+    window.addEventListener('resize', function () {
+        if (window.innerWidth >= 1024) {
+            closeMobileMenu();
+        }
     });
 
 });
 </script>
+
+
+
+
 
 
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
