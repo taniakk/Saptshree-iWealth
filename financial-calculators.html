@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financial Calculators | Saptshree iWealth</title>
+  <meta name="description" content="Explore SIP, SIP goal and home loan versus SIP calculators to estimate investment growth, monthly contributions and loan costs.">
+  <meta name="theme-color" content="#54227F">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script>
+    tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        brand: '#684780',
+        'brand-dark': '#352044',
+        'brand-deep': '#281832',
+        'brand-light': '#8B6BA0',
+        'brand-pale': '#F0EAF5',
+        'brand-soft': '#FAF8FC',
+        gold: '#C49A45',
+        'gold-light': '#D6B66F',
+        'gold-dark': '#A98032',
+        'gold-pale': '#F8F0DF',
+        leaf: '#C49A45'
+      }
+    }
+  }
+};
+  </script>
+
+
+ <style>
+    :root {
+        --calc-primary: #684780;
+        --calc-dark: #352044;
+        --calc-soft: #F8F0DF;
+        --calc-ink: #29232D;
+        --calc-gold: #C49A45;
+        --calc-gold-light: #D6B66F;
+        --calc-gold-dark: #A98032;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        padding-top: 96px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+        background: rgba(255,255,255,.96);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow: 0 4px 24px rgba(53,32,68,.07);
+    }
+
+    .nav-link {
+        color: #352044;
+        font-weight: 600;
+        transition: color .25s ease;
+    }
+
+    .nav-link:hover {
+        color: #C49A45;
+    }
+
+    .nav-dropdown {
+        position: absolute;
+        top: calc(100% + 18px);
+        left: 0;
+        min-width: 240px;
+        background: #fff;
+        border: 1px solid #E9E1EF;
+        border-radius: 12px;
+        padding: 9px;
+        box-shadow: 0 16px 35px rgba(41,35,45,.13);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(8px);
+        transition: .25s;
+        z-index: 60;
+    }
+
+    .nav-more:hover .nav-dropdown,
+    .nav-more:focus-within .nav-dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .nav-dropdown a {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 11px 12px;
+        border-radius: 8px;
+        color: #352044;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .nav-dropdown a i {
+        width: 17px;
+        color: #C49A45;
+    }
+
+    .nav-dropdown a:hover {
+        background: #F8F0DF;
+        color: #684780;
+    }
+
+    .mobile-nav-link {
+        display: block;
+        padding: 12px 13px;
+        border-radius: 9px;
+        color: #352044;
+        font-size: 14px;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+    .mobile-nav-link:hover,
+    .mobile-nav-link[aria-current="page"] {
+        background: #F0EAF5;
+        color: #684780;
+    }
+
+    @media(max-width:1279px) {
+        .nav-dropdown {
+            display: none;
+        }
+    }
+
+    /* CALCULATOR TABS */
+    .calc-tab {
+        color: #684780;
+        border-color: #E9E1EF;
+        transition: color .25s ease,
+                    background-color .25s ease,
+                    border-color .25s ease,
+                    transform .25s ease,
+                    box-shadow .25s ease;
+    }
+
+    .calc-tab[aria-selected="true"] {
+        background: #352044;
+        color: #fff;
+        border-color: #352044;
+        box-shadow: 0 7px 18px rgba(53,32,68,.18);
+    }
+
+    .calc-tab:hover {
+        transform: translateY(-2px);
+    }
+
+    /* INPUTS */
+    .calc-input {
+        width: 100%;
+        border: 1px solid #E9E1EF;
+        border-radius: 12px;
+        padding: 12px 14px;
+        background: #fff;
+        color: #29232D;
+        outline: none;
+        transition: border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .calc-input:focus {
+        border-color: #684780;
+        box-shadow: 0 0 0 3px rgba(104,71,128,.12);
+    }
+
+    /* RANGE SLIDERS */
+    .calc-range {
+        width: 100%;
+        accent-color: #C49A45;
+        cursor: pointer;
+    }
+
+    .calc-range:focus {
+        outline-color: #C49A45;
+    }
+
+    /* CALCULATOR CARDS */
+    .calc-card {
+        border: 1px solid #E9E1EF;
+        border-radius: 18px;
+        background: #fff;
+        transition: transform .3s ease,
+                    box-shadow .3s ease,
+                    border-color .3s ease;
+    }
+
+    .calc-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 42px rgba(53,32,68,.09);
+        border-color: #D6B66F;
+    }
+
+    /* RESULT BOXES */
+    .calc-result {
+        background: #F8F0DF;
+        border: 1px solid #E8D8B5;
+        border-radius: 16px;
+        transition: background-color .25s ease,
+                    transform .25s ease;
+    }
+
+    .calc-result:hover {
+        transform: translateY(-2px);
+        background-color: #F5EBD5;
+    }
+
+    /* SUBTLE PAGE MOTION */
+    @keyframes calcFadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(22px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes calcSoftPop {
+        from {
+            opacity: 0;
+            transform: scale(.985);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    .motion-ready [data-reveal] {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity .7s ease,
+                    transform .7s cubic-bezier(.2,.7,.2,1);
+        transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    .motion-ready [data-reveal].is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .calc-panel.panel-enter {
+        animation: calcSoftPop .42s ease both;
+    }
+
+    /* NAVBAR SCROLL EFFECT */
+    .navbar {
+        transition: box-shadow .3s ease,
+                    background-color .3s ease;
+    }
+
+    .navbar.scrolled {
+        box-shadow: 0 8px 30px rgba(53,32,68,.12);
+    }
+
+    /* FOOTER LINKS */
+    footer a {
+        transition: color .25s ease, transform .25s ease;
+    }
+
+    footer a:hover {
+        transform: translateX(3px);
+        color: #D6B66F;
+    }
+
+    /* REDUCED MOTION ACCESSIBILITY */
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            scroll-behavior: auto !important;
+            animation-duration: .01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: .01ms !important;
+        }
+
+        .motion-ready [data-reveal] {
+            opacity: 1;
+            transform: none;
+        }
+
+        .calc-card:hover,
+        .calc-tab:hover,
+        .calc-result:hover,
+        footer a:hover {
+            transform: none;
+        }
+    }
+    /* ==========================================
+   PREMIUM ANIMATION SYSTEM
+========================================== */
+
+/* Initial reveal state */
+.motion-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+        opacity .75s ease,
+        transform .75s cubic-bezier(.2,.7,.2,1);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Visible state */
+.motion-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hero entrance animation */
+@keyframes heroFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-animate {
+    animation: heroFadeUp .8s ease both;
+}
+
+.hero-animate.delay-1 {
+    animation-delay: .15s;
+}
+
+.hero-animate.delay-2 {
+    animation-delay: .3s;
+}
+
+/* Calculator panel animation */
+@keyframes panelReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(.99);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.calc-panel.panel-enter {
+    animation: panelReveal .55s ease both;
+}
+
+/* Calculator card hover */
+.calc-card {
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+}
+
+.calc-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 45px rgba(53,32,68,.10);
+    border-color: #D6B66F;
+}
+
+/* Tab hover */
+.calc-tab {
+    transition: all .3s ease;
+}
+
+.calc-tab:hover {
+    transform: translateY(-3px);
+    border-color: #C49A45;
+}
+
+/* Result hover */
+.calc-result {
+    transition: transform .3s ease, background .3s ease;
+}
+
+.calc-result:hover {
+    transform: translateY(-3px);
+    background: #F5EBD5;
+}
+
+/* CTA animation */
+@keyframes ctaGlow {
+    0%, 100% {
+        box-shadow: 0 12px 35px rgba(196,154,69,.12);
+    }
+    50% {
+        box-shadow: 0 18px 48px rgba(196,154,69,.25);
+    }
+}
+
+.cta-highlight {
+    animation: ctaGlow 4s ease-in-out infinite;
+}
+
+.cta-button {
+    transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(0,0,0,.15);
+}
+
+/* Respect accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .motion-ready [data-reveal] {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* FLOATING BACK TO TOP BUTTON */
+.back-top {
+    position: fixed;
+    right: 25px;
+    bottom: 95px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #352044;
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    font-size: 17px;
+    cursor: pointer;
+    z-index: 9998;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+.back-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-top:hover {
+    background: #C49A45;
+    color: #ffffff;
+}
+
+/* FLOATING WHATSAPP BUTTON */
+.wa-float {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #25D366;
+    color: #ffffff;
+    border-radius: 50%;
+    font-size: 29px;
+    text-decoration: none;
+    z-index: 9999;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.18);
+    transition: all 0.3s ease;
+}
+
+.wa-float:hover {
+    transform: translateY(-4px);
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 640px) {
+    .back-top {
+        right: 18px;
+        bottom: 88px;
+        width: 44px;
+        height: 44px;
+    }
+
+    .wa-float {
+        right: 18px;
+        bottom: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+<body class="bg-[#FCFAFE] text-[#261F2E]">
+
+<!-- ==========================================
+     PREMIUM RESPONSIVE MULTI-PAGE NAVBAR
+=========================================== -->
+
+<header id="navbar" class="navbar fixed top-0 left-0 w-full z-50">
+
+    <!-- NAVBAR MAIN CONTAINER -->
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 h-[96px] flex items-center justify-between">
+
+        <!-- LOGO -->
+        <a href="index.html" class="flex items-center shrink-0">
+            <img
+                src="https://ik.imagekit.io/iuiy6mihw/saptshree/iwealth_logo.png"
+                alt="Saptshree iWealth - Financial Planning and Wealth Management"
+                class="h-[78px] md:h-[88px] w-auto object-contain transition duration-300 hover:scale-[1.02]"
+            >
+        </a>
+
+        <!-- DESKTOP NAVIGATION -->
+        <nav class="hidden xl:flex items-center gap-5 2xl:gap-7">
+
+            <a href="index.html" class="nav-link text-[14px] 2xl:text-[15px]">
+                Home
+            </a>
+
+            <a href="about-us.html" class="nav-link text-[14px] 2xl:text-[15px]">
+                About Us
+            </a>
+
+            <a href="services.html" class="nav-link text-[14px] 2xl:text-[15px]">
+                Services
+            </a>
+
+            <a href="index.html#team" class="nav-link text-[14px] 2xl:text-[15px]">
+                Our Team
+            </a>
+
+            <!-- FINANCIAL CALCULATORS -->
+            <a href="financial-calculators.html"
+               class="nav-link text-[14px] 2xl:text-[15px] whitespace-nowrap">
+                Calculators
+            </a>
+
+            <!-- MORE DROPDOWN -->
+            <div class="nav-more relative">
+
+                <button
+                    type="button"
+                    class="nav-link flex items-center gap-2 text-[14px] 2xl:text-[15px]"
+                    aria-haspopup="true"
+                >
+                    More
+                    <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-300"></i>
+                </button>
+
+                <div class="nav-dropdown">
+
+                    <a href="index.html#wealth-dimensions">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        Wealth Philosophy
+                    </a>
+
+                    <a href="index.html#ceo-talk">
+                        <i class="fa-solid fa-message"></i>
+                        CEO Message
+                    </a>
+
+                    <a href="index.html#faq">
+                        <i class="fa-solid fa-circle-question"></i>
+                        FAQs
+                    </a>
+
+                    <a href="index.html#testimonials">
+                        <i class="fa-solid fa-star"></i>
+                        Client Reviews
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- CONTACT CTA -->
+            <a
+                href="contact.html"
+                class="inline-flex items-center gap-3 bg-brand-dark hover:bg-brand text-white text-[13px] 2xl:text-sm font-bold px-5 2xl:px-7 py-4 rounded-md transition duration-300 whitespace-nowrap shadow-sm hover:shadow-lg hover:-translate-y-0.5"
+            >
+                Let's Connect
+                <i class="fa-solid fa-arrow-right text-[11px] transition-transform duration-300"></i>
+            </a>
+
+        </nav>
+
+        <!-- MOBILE MENU BUTTON -->
+        <button
+            id="menuBtn"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+            class="xl:hidden w-12 h-12 rounded-lg bg-brand-pale text-brand-dark text-xl flex items-center justify-center transition duration-300 hover:bg-brand hover:text-white"
+        >
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+    </div>
+
+    <!-- MOBILE NAVIGATION -->
+    <div
+        id="mobileMenu"
+        class="hidden xl:hidden bg-white border-t border-purple-100 shadow-lg max-h-[calc(100vh-96px)] overflow-y-auto"
+    >
+
+        <nav class="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-2">
+
+            <a href="index.html" class="mobile-nav-link mobile-link">
+                Home
+            </a>
+
+            <a href="about-us.html" class="mobile-nav-link mobile-link">
+                About Us
+            </a>
+
+            <a href="services.html" class="mobile-nav-link mobile-link">
+                Services
+            </a>
+
+            <a href="index.html#team" class="mobile-nav-link mobile-link">
+                Our Team
+            </a>
+
+            <!-- EXPLORE MORE LABEL -->
+            <div class="pt-5 pb-2">
+                <span class="text-[11px] font-bold uppercase tracking-[2px] text-brand-light px-3">
+                    Explore More
+                </span>
+            </div>
+
+            <!-- FINANCIAL CALCULATORS -->
+            <a href="financial-calculators.html" class="mobile-nav-link mobile-link">
+                <i class="fa-solid fa-calculator mr-2 text-brand-light"></i>
+                Financial Calculators
+            </a>
+
+            <!-- MORE LINKS -->
+            <a href="index.html#wealth-dimensions" class="mobile-nav-link mobile-link">
+                <i class="fa-solid fa-scale-balanced mr-2 text-brand-light"></i>
+                Wealth Philosophy
+            </a>
+
+            <a href="index.html#ceo-talk" class="mobile-nav-link mobile-link">
+                <i class="fa-solid fa-message mr-2 text-brand-light"></i>
+                CEO Message
+            </a>
+
+            <a href="index.html#faq" class="mobile-nav-link mobile-link">
+                <i class="fa-solid fa-circle-question mr-2 text-brand-light"></i>
+                FAQs
+            </a>
+
+            <a href="index.html#testimonials" class="mobile-nav-link mobile-link">
+                <i class="fa-solid fa-star mr-2 text-brand-light"></i>
+                Client Reviews
+            </a>
+
+            <!-- MOBILE CONTACT CTA -->
+            <a
+                href="contact.html"
+                class="bg-brand-dark hover:bg-brand text-white text-center py-4 px-5 rounded-lg text-sm font-bold mt-5 transition duration-300 mobile-link flex items-center justify-center gap-3"
+            >
+                Let's Connect
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+  <header class="text-center max-w-3xl mx-auto mb-10" data-reveal>
+    <p class="uppercase tracking-[.22em] text-sm font-semibold text-[#7135A5] mb-3">Plan • Calculate • Grow</p>
+    <h1 class="text-3xl sm:text-5xl font-bold leading-tight">Financial Calculators</h1>
+    <p class="mt-4 text-gray-600 text-base sm:text-lg">Explore estimates that can help you understand your investments, financial goals and borrowing costs.</p>
+  </header>
+
+  <nav class="flex flex-wrap justify-center gap-2 mb-8" aria-label="Calculator selection" data-reveal style="--reveal-delay:100ms">
+    <button class="calc-tab border rounded-full px-5 py-3 text-sm font-semibold" aria-selected="true" data-tab="sip">SIP Returns</button>
+    <button class="calc-tab border rounded-full px-5 py-3 text-sm font-semibold" aria-selected="false" data-tab="goal">SIP Goal</button>
+    <button class="calc-tab border rounded-full px-5 py-3 text-sm font-semibold" aria-selected="false" data-tab="loan">Loan vs SIP</button>
+  </nav>
+
+  <!-- SIP RETURNS --> 
+<section id="panel-sip" class="calc-panel panel-enter" data-reveal>
+    <div class="grid lg:grid-cols-[1.05fr_.95fr] gap-6">
+      <div class="calc-card p-5 sm:p-8" data-reveal>
+        <h2 class="text-2xl font-bold">SIP Returns Calculator</h2>
+        <p class="text-gray-500 mt-2 mb-7">Estimate the future value of a monthly investment.</p>
+        <div class="space-y-6">
+          <label class="block"><span class="font-semibold text-sm">Monthly investment (₹)</span><input id="sipAmount" class="calc-input mt-2" type="number" min="1" step="500" value="5000"><input id="sipAmountRange" class="calc-range mt-3" type="range" min="500" max="100000" step="500" value="5000"></label>
+          <label class="block"><span class="font-semibold text-sm">Investment period (years)</span><input id="sipYears" class="calc-input mt-2" type="number" min="1" max="50" value="10"><input id="sipYearsRange" class="calc-range mt-3" type="range" min="1" max="40" value="10"></label>
+          <label class="block"><span class="font-semibold text-sm">Expected annual return (%)</span><input id="sipRate" class="calc-input mt-2" type="number" min="0" max="40" step=".5" value="12"><input id="sipRateRange" class="calc-range mt-3" type="range" min="0" max="30" step=".5" value="12"></label>
+          <p class="text-xs text-gray-500">Assumes contributions are made at the beginning of each month, as in the SIP workbook's Dynamic calculator.</p>
+        </div>
+      </div>
+      <div class="calc-card p-5 sm:p-8" data-reveal>
+        <p class="text-sm text-gray-500 font-semibold">ESTIMATED INVESTMENT VALUE</p>
+        <p id="sipFuture" class="text-3xl sm:text-4xl font-bold text-[#54227F] mt-2">₹0</p>
+        <div class="grid grid-cols-2 gap-3 mt-7">
+          <div class="calc-result p-4"><p class="text-xs text-gray-500">Invested amount</p><p id="sipInvested" class="font-bold text-lg mt-1">₹0</p></div>
+          <div class="calc-result p-4"><p class="text-xs text-gray-500">Estimated returns</p><p id="sipProfit" class="font-bold text-lg mt-1">₹0</p></div>
+        </div>
+        <div class="max-w-xs mx-auto mt-6"><canvas id="sipChart" aria-label="SIP invested amount and estimated returns chart"></canvas></div>
+        <p class="text-xs text-gray-500 mt-5">Illustrative calculation only. Actual mutual fund returns are market-linked and are not guaranteed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIP GOAL -->
+<section id="panel-goal" class="calc-panel hidden" data-reveal>
+    <div class="grid lg:grid-cols-[1.05fr_.95fr] gap-6">
+      <div class="calc-card p-5 sm:p-8" data-reveal>
+        <h2 class="text-2xl font-bold">SIP Goal Calculator</h2>
+        <p class="text-gray-500 mt-2 mb-7">Estimate the monthly SIP required to work towards a target amount.</p>
+        <div class="space-y-6">
+          <label class="block"><span class="font-semibold text-sm">Target amount (₹)</span><input id="goalTarget" class="calc-input mt-2" type="number" min="1" value="2500000"></label>
+          <label class="block"><span class="font-semibold text-sm">Time period (years)</span><input id="goalYears" class="calc-input mt-2" type="number" min="1" max="50" value="15"></label>
+          <label class="block"><span class="font-semibold text-sm">Expected annual return (%)</span><input id="goalRate" class="calc-input mt-2" type="number" min="0" max="40" step=".5" value="12"></label>
+          <p class="text-xs text-gray-500">This version calculates a fixed monthly SIP without an annual step-up.</p>
+        </div>
+      </div>
+      <div class="calc-card p-5 sm:p-8" data-reveal>
+        <p class="text-sm text-gray-500 font-semibold">ESTIMATED MONTHLY SIP REQUIRED</p>
+        <p id="goalMonthly" class="text-3xl sm:text-4xl font-bold text-[#54227F] mt-2">₹0</p>
+        <div class="calc-result p-4 mt-7"><p class="text-xs text-gray-500">Total amount invested</p><p id="goalInvested" class="font-bold text-xl mt-1">₹0</p></div>
+        <p class="text-sm text-gray-600 mt-5" id="goalNote">Adjust your goal, time period or expected return to explore different estimates.</p>
+        <p class="text-xs text-gray-500 mt-5">Returns are assumed to remain constant for this illustration. Actual returns may vary.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOAN VS SIP -->
+  <section id="panel-loan" class="calc-panel hidden">
+    <div class="grid lg:grid-cols-[1.05fr_.95fr] gap-6">
+      <div class="calc-card p-5 sm:p-8" data-reveal>
+        <h2 class="text-2xl font-bold">Home Loan vs SIP Calculator</h2>
+        <p class="text-gray-500 mt-2 mb-7">Compare estimated home-loan repayments with investing an equivalent monthly amount through an SIP.</p>
+        <div class="space-y-5">
+          <label class="block"><span class="font-semibold text-sm">Home loan amount (₹)</span><input id="loanAmount" class="calc-input mt-2" type="number" min="1" value="3000000"></label>
+          <label class="block"><span class="font-semibold text-sm">Annual loan interest rate (%)</span><input id="loanRate" class="calc-input mt-2" type="number" min="0" max="40" step=".1" value="8.5"></label>
+          <label class="block"><span class="font-semibold text-sm">Loan tenure (years)</span><input id="loanYears" class="calc-input mt-2" type="number" min="1" max="40" value="20"></label>
+          <label class="block"><span class="font-semibold text-sm">Expected annual SIP return (%)</span><input id="loanSipRate" class="calc-input mt-2" type="number" min="0" max="40" step=".5" value="12"></label>
+          <p class="text-xs text-gray-500">For comparison, the SIP contribution is assumed to equal the calculated monthly EMI and continue for the loan tenure.</p>
+        </div>
+      </div>
+      <div class="calc-card p-5 sm:p-8" data-reveal>
+        <p class="text-sm text-gray-500 font-semibold">MONTHLY HOME LOAN EMI</p>
+        <p id="loanEmi" class="text-3xl sm:text-4xl font-bold text-[#54227F] mt-2">₹0</p>
+        <div class="grid grid-cols-2 gap-3 mt-7">
+          <div class="calc-result p-4"><p class="text-xs text-gray-500">Total loan interest</p><p id="loanInterest" class="font-bold text-lg mt-1">₹0</p></div>
+          <div class="calc-result p-4"><p class="text-xs text-gray-500">Total repayment</p><p id="loanTotal" class="font-bold text-lg mt-1">₹0</p></div>
+        </div>
+        <div class="border-t border-gray-100 mt-6 pt-6">
+          <p class="text-sm text-gray-500 font-semibold">ESTIMATED SIP VALUE OF EMI AMOUNT</p>
+          <p id="loanSipFuture" class="text-2xl font-bold text-[#54227F] mt-2">₹0</p>
+          <p class="text-sm text-gray-600 mt-3" id="loanComparison"></p>
+        </div>
+        <p class="text-xs text-gray-500 mt-5">This is a mathematical comparison, not a recommendation to avoid or take a loan. It excludes taxes, fees, insurance, prepayments and changes in interest rates or investment returns.</p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="mt-8 rounded-2xl bg-[#F7F2FB] border border-[#eadff3] p-5 sm:p-6" data-reveal>
+    <h3 class="font-bold">Important information</h3>
+    <p class="text-sm text-gray-600 mt-2">These calculators provide estimates based on the inputs and assumptions selected. Mutual fund investments are subject to market risks. Please read all scheme-related documents carefully and consider your financial circumstances before making investment decisions. The calculations do not guarantee future results.</p>
+  </aside>
+
+  <!-- ==========================================
+     PREMIUM FINANCIAL PLANNING CTA
+=========================================== -->
+
+<section
+    class="relative overflow-hidden rounded-[28px] mt-14 lg:mt-20 px-6 sm:px-10 lg:px-16 py-12 lg:py-16 bg-[#352044] text-white cta-highlight"
+    data-reveal>
+
+    <!-- Decorative Background -->
+    <div class="absolute -top-24 -right-20 w-72 h-72 rounded-full bg-[#C49A45]/15 blur-3xl pointer-events-none"></div>
+
+    <div class="absolute -bottom-28 -left-16 w-72 h-72 rounded-full bg-[#8B6BA0]/20 blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 grid lg:grid-cols-[1fr_auto] items-center gap-10">
+
+        <!-- CTA CONTENT -->
+        <div class="max-w-2xl">
+
+            <span class="inline-flex items-center gap-2 text-[#D6B66F] text-xs sm:text-sm font-bold uppercase tracking-[.2em] mb-5">
+                <span class="w-7 h-[2px] bg-[#C49A45]"></span>
+                Your Financial Journey
+            </span>
+
+            <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-bold leading-tight">
+                Planning Your Financial Future Starts With
+                <span class="text-[#D6B66F]">The Right Guidance.</span>
+            </h2>
+
+            <p class="text-white/70 text-sm sm:text-base leading-7 mt-5 max-w-xl">
+                Calculators offer useful estimates, but every financial journey is different.
+                Connect with Saptshree iWealth to discuss your financial goals and explore
+                solutions aligned with your needs.
+            </p>
+
+        </div>
+
+        <!-- CTA BUTTONS -->
+        <div class="flex flex-col sm:flex-row lg:flex-col gap-4 lg:min-w-[210px]">
+
+            <a href="contact.html"
+               class="cta-button inline-flex items-center justify-center gap-3 bg-[#C49A45] hover:bg-[#D6B66F] text-[#281832] font-bold text-sm px-7 py-4 rounded-xl">
+
+                Let's Connect
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+
+            </a>
+
+            <a href="https://wa.me/918693020123?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Saptshree%20iWealth."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="cta-button inline-flex items-center justify-center gap-3 border border-white/25 hover:bg-white/10 text-white font-semibold text-sm px-7 py-4 rounded-xl">
+
+                <i class="fa-brands fa-whatsapp text-lg text-[#25D366]"></i>
+                WhatsApp Us
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="relative z-10 border-t border-white/10 mt-10 pt-5">
+        <p class="text-xs text-white/45 leading-6">
+            Investment decisions should be based on your individual financial circumstances
+            and risk profile. Calculator results are illustrative and do not guarantee returns.
+        </p>
+    </div>
+
+</section>
+</main>
+
+
+<!-- PREMIUM RESPONSIVE FOOTER -->
+<footer class="relative bg-brand-deep text-white overflow-hidden" data-reveal>
+
+    <!-- Decorative Background -->
+    <div class="absolute top-0 right-0 w-80 h-80 bg-brand/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-5 lg:px-8 pt-16 pb-8">
+
+        <!-- FOOTER MAIN CONTENT -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-14 border-b border-white/10">
+
+            <!-- BRAND COLUMN -->
+            <div class="lg:col-span-4">
+
+                <a href="index.html"
+                   class="inline-flex items-center justify-center bg-white rounded-xl px-5 py-3 shadow-lg">
+
+                    <img
+                        src="https://ik.imagekit.io/iuiy6mihw/saptshree/iwealth_logo.png"
+                        alt="Saptshree iWealth"
+                        class="h-[75px] md:h-[85px] w-auto max-w-[280px] object-contain">
+                </a>
+
+                <p class="text-sm text-white/65 leading-7 mt-7 max-w-sm">
+                    With a professional journey beginning on December 21, 2005,
+                    Saptshree iWealth brings together mutual fund guidance,
+                    wealth planning and insurance solutions through a
+                    relationship-focused approach.
+                </p>
+
+                <!-- VALUES -->
+                <div class="mt-7">
+
+                    <p class="text-xs uppercase tracking-[.18em] font-bold text-leaf mb-4">
+                        Our Values
+                    </p>
+
+                    <div class="flex flex-wrap gap-2">
+                        <span class="border border-white/15 bg-white/5 rounded-full px-3 py-2 text-[11px] text-white/75">Trust</span>
+                        <span class="border border-white/15 bg-white/5 rounded-full px-3 py-2 text-[11px] text-white/75">Honesty</span>
+                        <span class="border border-white/15 bg-white/5 rounded-full px-3 py-2 text-[11px] text-white/75">Commitment</span>
+                        <span class="border border-white/15 bg-white/5 rounded-full px-3 py-2 text-[11px] text-white/75">Personalisation</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK LINKS -->
+            <div class="lg:col-span-2">
+
+                <h4 class="text-sm font-bold text-white mb-7">
+                    Explore
+                    <span class="block w-9 h-[3px] bg-leaf mt-3 rounded-full"></span>
+                </h4>
+
+                <ul class="space-y-4 text-sm text-white/60">
+
+                    <li>
+                        <a href="index.html" class="hover:text-leaf transition">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="about-us.html" class="hover:text-leaf transition">About Us</a>
+                    </li>
+
+                    <li>
+                        <a href="about-us.html#founder-story" class="hover:text-leaf transition">Our Founder</a>
+                    </li>
+
+                    <li>
+                        <a href="about-us.html#milestones" class="hover:text-leaf transition">Our Journey</a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#wealth-dimensions" class="hover:text-leaf transition">Wealth Philosophy</a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#ceo-talk" class="hover:text-leaf transition">CEO Message</a>
+                    </li>
+
+                    <li>
+                        <a href="services.html" class="hover:text-leaf transition">Our Services</a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#team" class="hover:text-leaf transition">Our Team</a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#faq" class="hover:text-leaf transition">FAQs</a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#testimonials" class="hover:text-leaf transition">Client Reviews</a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html" class="hover:text-leaf transition">Contact Us</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- SERVICES -->
+            <div class="lg:col-span-3">
+
+                <h4 class="text-sm font-bold text-white mb-7">
+                    Our Services
+                    <span class="block w-9 h-[3px] bg-leaf mt-3 rounded-full"></span>
+                </h4>
+
+                <ul class="space-y-4 text-sm text-white/60">
+
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-chart-line text-leaf mt-1"></i>
+                        <span>Mutual Funds & Wealth Planning</span>
+                    </li>
+
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-bullseye text-leaf mt-1"></i>
+                        <span>Goal-Based Financial Planning</span>
+                    </li>
+
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-arrow-trend-up text-leaf mt-1"></i>
+                        <span>Wealth Creation & Progression</span>
+                    </li>
+
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-shield-heart text-leaf mt-1"></i>
+                        <span>Wealth Protection & Life Insurance</span>
+                    </li>
+
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-wallet text-leaf mt-1"></i>
+                        <span>Income Generation & Intergenerational Wealth Planning</span>
+                    </li>
+
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-heart-pulse text-leaf mt-1"></i>
+                        <span>Health Insurance</span>
+                    </li>
+
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-shield-halved text-leaf mt-1"></i>
+                        <span>General Insurance</span>
+                    </li>
+
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-car text-leaf mt-1"></i>
+                        <span>Two-Wheeler & Four-Wheeler Insurance</span>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- CONTACT DETAILS -->
+            <div class="lg:col-span-3">
+
+                <h4 class="text-sm font-bold text-white mb-7">
+                    Get in Touch
+                    <span class="block w-9 h-[3px] bg-leaf mt-3 rounded-full"></span>
+                </h4>
+
+                <div class="space-y-6">
+
+                    <!-- ADDRESS -->
+                    <div class="flex items-start gap-4">
+
+                        <div class="w-10 h-10 shrink-0 rounded-xl bg-white/10 flex items-center justify-center text-leaf">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="flex-1 min-w-0">
+
+                            <p class="text-xs font-bold text-white mb-2">
+                                Office Address
+                            </p>
+
+                            <p class="text-sm text-white/60 leading-6">
+                                Ground Floor, Raghu Leela Mega Mall,
+                                278, Behind Poisar Depot,
+                                Kandivali West, Mumbai,
+                                Maharashtra – 400067.
+                            </p>
+
+                            <a
+                                href="https://www.google.com/maps/search/?api=1&query=Ground+Floor+Raghu+Leela+Mega+Mall+278+Kandivali+West+Mumbai+400067"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 text-leaf text-xs font-semibold mt-3 hover:text-white transition">
+
+                                Get Directions
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PHONE -->
+                    <div class="flex items-center gap-4">
+
+                        <div class="w-10 h-10 shrink-0 rounded-xl bg-white/10 flex items-center justify-center text-leaf">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+
+                        <div class="flex-1 min-w-0">
+
+                            <p class="text-xs font-bold text-white mb-1">
+                                Phone Number
+                            </p>
+
+                            <a
+                                href="tel:+918693020123"
+                                class="text-sm text-white/60 hover:text-leaf transition">
+
+                                +91 86930 20123
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CONSULTING HOURS -->
+                    <div class="flex items-start gap-4">
+
+                        <div class="w-10 h-10 shrink-0 rounded-xl bg-white/10 flex items-center justify-center text-leaf">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+
+                        <div class="flex-1 min-w-0">
+
+                            <p class="text-xs font-bold text-white mb-2">
+                                Consulting Hours
+                            </p>
+
+                            <p class="text-sm text-white/65 leading-6">
+                                10:00 AM – 7:00 PM
+                            </p>
+
+                            <p class="text-xs text-leaf font-semibold mt-1">
+                                By Appointment Only
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- WHATSAPP BUTTON -->
+                    <a
+                        href="https://wa.me/918693020123?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Saptshree%20iWealth."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1DA851] text-white font-bold text-xs px-4 py-4 rounded-xl transition-all duration-300">
+
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        Connect on WhatsApp
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER BOTTOM -->
+        <div class="pt-7 flex flex-col lg:flex-row items-center justify-between gap-5">
+
+            <p class="text-[11px] text-white/45 text-center lg:text-left">
+                © 2026 Saptshree iWealth. All Rights Reserved.
+            </p>
+
+            <p class="text-[10px] text-white/45 text-center max-w-2xl leading-6">
+                Mutual Fund investments are subject to market risks.
+                Read all scheme-related documents carefully.
+            </p>
+
+            <a href="index.html"
+               class="text-xs text-white/60 hover:text-leaf transition flex items-center gap-2">
+
+                Back to Top
+                <i class="fa-solid fa-arrow-up"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<button type="button" id="backTop" class="back-top" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<a
+    href="https://wa.me/918693020123?text=Hello%20Saptshree%20iWealth%2C%20I%20would%20like%20to%20enquire%20about%20your%20services."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="wa-float"
+    aria-label="Contact Saptshree iWealth on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const backTop = document.getElementById("backTop");
+
+    if (!backTop) return;
+
+    // Show button after scrolling
+    window.addEventListener("scroll", function () {
+        if (window.scrollY > 300) {
+            backTop.classList.add("show");
+        } else {
+            backTop.classList.remove("show");
+        }
+    });
+
+    // Scroll smoothly to top
+    backTop.addEventListener("click", function () {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+
+});
+</script>
+
+<!-- ==========================================
+     1. FINANCIAL CALCULATOR FUNCTIONALITY
+     SIP Returns | SIP Goal | Home Loan vs SIP
+=========================================== -->
+
+<script>
+(() => {
+
+    // ------------------------------------------
+    // HELPER FUNCTIONS
+    // ------------------------------------------
+
+    // Get HTML element by ID
+    const $ = id => document.getElementById(id);
+
+    // Format numbers into Indian currency format
+    const money = n => new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 0
+    }).format(Number.isFinite(n) ? n : 0);
+
+    // Get numeric input value
+    const num = id => Math.max(0, Number($(id).value) || 0);
+
+    // Convert annual return percentage into effective monthly rate
+    const effectiveMonthlyRate = annualPercent =>
+        Math.pow(1 + annualPercent / 100, 1 / 12) - 1;
+
+
+    // ------------------------------------------
+    // SIP FUTURE VALUE CALCULATION
+    // Beginning-of-month SIP contributions
+    // ------------------------------------------
+
+    function sipFuture(monthly, years, annualPercent) {
+
+        const months = Math.max(0, Math.round(years * 12));
+        const r = effectiveMonthlyRate(annualPercent);
+
+        if (!months) return 0;
+
+        if (r === 0) return monthly * months;
+
+        return monthly *
+            ((Math.pow(1 + r, months) - 1) / r) *
+            (1 + r);
+    }
+
+
+    // ------------------------------------------
+    // 1. SIP RETURNS CALCULATOR
+    // ------------------------------------------
+
+    let sipChart;
+
+    function updateSip() {
+
+        const amount = num('sipAmount');
+        const years = num('sipYears');
+        const rate = num('sipRate');
+
+        const invested = amount * years * 12;
+        const future = sipFuture(amount, years, rate);
+        const profit = Math.max(0, future - invested);
+
+        // Update result values
+        $('sipFuture').textContent = money(future);
+        $('sipInvested').textContent = money(invested);
+        $('sipProfit').textContent = money(profit);
+
+        // Update doughnut chart
+        if (sipChart) {
+            sipChart.data.datasets[0].data = [invested, profit];
+            sipChart.update();
+        }
+    }
+
+
+    // ------------------------------------------
+    // 2. SIP GOAL CALCULATOR
+    // ------------------------------------------
+
+    function updateGoal() {
+
+        const target = num('goalTarget');
+        const years = num('goalYears');
+        const rate = num('goalRate');
+
+        const months = Math.round(years * 12);
+        const r = effectiveMonthlyRate(rate);
+
+        let monthly = 0;
+
+        if (months > 0) {
+
+            monthly = r === 0
+                ? target / months
+                : target / (
+                    ((Math.pow(1 + r, months) - 1) / r) *
+                    (1 + r)
+                );
+        }
+
+        // Update results
+        $('goalMonthly').textContent = money(monthly);
+        $('goalInvested').textContent = money(monthly * months);
+
+        // Update calculation explanation
+        $('goalNote').textContent = months
+            ? `To target ${money(target)} in ${years} years, the estimated fixed monthly contribution is ${money(monthly)}.`
+            : 'Enter a valid investment period.';
+    }
+
+
+    // ------------------------------------------
+    // 3. HOME LOAN VS SIP CALCULATOR
+    // ------------------------------------------
+
+    function updateLoan() {
+
+        const principal = num('loanAmount');
+        const years = num('loanYears');
+        const annual = num('loanRate');
+        const sipRate = num('loanSipRate');
+
+        const n = Math.round(years * 12);
+        const r = annual / 1200;
+
+        // Calculate monthly EMI
+        const emi = n
+            ? (r === 0
+                ? principal / n
+                : principal * r * Math.pow(1 + r, n) /
+                  (Math.pow(1 + r, n) - 1))
+            : 0;
+
+        // Calculate total repayment and interest
+        const total = emi * n;
+        const interest = Math.max(0, total - principal);
+
+        // Calculate estimated SIP value of the EMI amount
+        const future = sipFuture(emi, years, sipRate);
+
+        // Update results
+        $('loanEmi').textContent = money(emi);
+        $('loanInterest').textContent = money(interest);
+        $('loanTotal').textContent = money(total);
+        $('loanSipFuture').textContent = money(future);
+
+        // Update comparison message
+        $('loanComparison').textContent =
+            `Estimated SIP value minus total loan repayments: ${money(future - total)}. This compares two different cash-flow scenarios and should not be interpreted as a guaranteed gain.`;
+    }
+
+
+    // ------------------------------------------
+    // LINK NUMBER INPUTS WITH RANGE SLIDERS
+    // ------------------------------------------
+
+    function bindPair(inputId, rangeId) {
+
+        const input = $(inputId);
+        const range = $(rangeId);
+
+        // When number input changes, update slider
+        input.addEventListener('input', () => {
+            range.value = input.value;
+            updateSip();
+        });
+
+        // When slider changes, update number input
+        range.addEventListener('input', () => {
+            input.value = range.value;
+            updateSip();
+        });
+    }
+
+    // Connect SIP inputs and sliders
+    bindPair('sipAmount', 'sipAmountRange');
+    bindPair('sipYears', 'sipYearsRange');
+    bindPair('sipRate', 'sipRateRange');
+
+
+    // ------------------------------------------
+    // LISTEN FOR SIP GOAL INPUT CHANGES
+    // ------------------------------------------
+
+    ['goalTarget', 'goalYears', 'goalRate'].forEach(id => {
+        $(id).addEventListener('input', updateGoal);
+    });
+
+
+    // ------------------------------------------
+    // LISTEN FOR HOME LOAN INPUT CHANGES
+    // ------------------------------------------
+
+    ['loanAmount', 'loanRate', 'loanYears', 'loanSipRate'].forEach(id => {
+        $(id).addEventListener('input', updateLoan);
+    });
+
+
+    // ------------------------------------------
+    // CALCULATOR TAB SWITCHING
+    // ------------------------------------------
+
+    document.querySelectorAll('.calc-tab').forEach(btn => {
+
+        btn.addEventListener('click', () => {
+
+            // Update selected tab accessibility state
+            document.querySelectorAll('.calc-tab').forEach(b => {
+                b.setAttribute('aria-selected', String(b === btn));
+            });
+
+            // Hide all calculator panels
+            document.querySelectorAll('.calc-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+
+            // Show selected calculator panel
+            const activePanel = $('panel-' + btn.dataset.tab);
+
+            if (activePanel) {
+                activePanel.classList.remove('hidden');
+            }
+        });
+    });
+
+
+    // ------------------------------------------
+    // CREATE SIP DOUGHNUT CHART
+    // ------------------------------------------
+
+    if (window.Chart && $('sipChart')) {
+
+        sipChart = new Chart($('sipChart'), {
+
+            type: 'doughnut',
+
+            data: {
+                labels: [
+                    'Amount invested',
+                    'Estimated returns'
+                ],
+
+                datasets: [{
+                    data: [0, 0],
+                    borderWidth: 0
+                }]
+            },
+
+            options: {
+                cutout: '70%',
+
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+
+                        labels: {
+                            boxWidth: 12,
+                            padding: 16
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+
+    // ------------------------------------------
+    // INITIAL CALCULATOR RESULTS
+    // ------------------------------------------
+
+    updateSip();
+    updateGoal();
+    updateLoan();
+
+})();
+</script>
+
+
+<!-- ==========================================
+     2. WEBSITE ANIMATIONS
+     Scroll Reveal | Stagger Effect
+     Calculator Tab Animation | Navbar Scroll
+=========================================== -->
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    // ------------------------------------------
+    // CHECK REDUCED MOTION PREFERENCE
+    // ------------------------------------------
+
+    // Respect visitors who prefer reduced animations
+    const reduceMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+
+    // ------------------------------------------
+    // SCROLL REVEAL ANIMATIONS
+    // ------------------------------------------
+
+    const revealItems = document.querySelectorAll('[data-reveal]');
+
+    // If reduced motion is enabled or IntersectionObserver
+    // is unavailable, display all elements immediately.
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+
+        document.documentElement.classList.remove('motion-ready');
+
+        revealItems.forEach(item => {
+            item.classList.add('is-visible');
+        });
+
+    } else {
+
+        // Enable animation styles
+        document.documentElement.classList.add('motion-ready');
+
+        // Observe elements as they enter the viewport
+        const observer = new IntersectionObserver((entries, obs) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    // Reveal the element
+                    entry.target.classList.add('is-visible');
+
+                    // Stop observing after animation
+                    obs.unobserve(entry.target);
+                }
+            });
+
+        }, {
+            threshold: 0.08,
+            rootMargin: '0px 0px -30px 0px'
+        });
+
+
+        // Add staggered animation delay
+        revealItems.forEach((item, index) => {
+
+            item.style.setProperty(
+                '--reveal-delay',
+                `${(index % 4) * 100}ms`
+            );
+
+            // Do not observe elements inside initially hidden panels
+            const hiddenPanel = item.closest('.calc-panel.hidden');
+
+            if (!hiddenPanel) {
+                observer.observe(item);
+            }
+        });
+
+
+        // ------------------------------------------
+        // CALCULATOR PANEL TRANSITION ANIMATION
+        // ------------------------------------------
+
+        document.querySelectorAll('.calc-tab').forEach(tab => {
+
+            tab.addEventListener('click', function () {
+
+                const panel = document.getElementById(
+                    'panel-' + this.dataset.tab
+                );
+
+                if (!panel) return;
+
+                // Restart panel animation
+                panel.classList.remove('panel-enter');
+
+                // Force browser to restart animation
+                void panel.offsetWidth;
+
+                // Apply animation class
+                panel.classList.add('panel-enter');
+
+                // Reveal content inside newly opened panel
+                panel.querySelectorAll('[data-reveal]').forEach(item => {
+
+                    item.classList.add('is-visible');
+
+                    observer.unobserve(item);
+                });
+            });
+        });
+    }
+
+
+    // ------------------------------------------
+    // NAVBAR SCROLL EFFECT
+    // ------------------------------------------
+
+    const navbar = document.getElementById('navbar');
+
+    function updateNavbar() {
+
+        if (!navbar) return;
+
+        // Add scrolled class after scrolling
+        navbar.classList.toggle(
+            'scrolled',
+            window.scrollY > 12
+        );
+    }
+
+    // Run once when page loads
+    updateNavbar();
+
+    // Update navbar while scrolling
+    window.addEventListener('scroll', updateNavbar, {
+        passive: true
+    });
+
+});
+</script>
+
+
+<!-- ==========================================
+     3. MOBILE NAVBAR FUNCTIONALITY
+     Open | Close | Close After Link Click
+=========================================== -->
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    // Get mobile menu elements
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    if (!menuBtn || !mobileMenu) return;
+
+
+    // ------------------------------------------
+    // FUNCTION TO CLOSE MOBILE MENU
+    // ------------------------------------------
+
+    function closeMobileMenu() {
+
+        mobileMenu.classList.add('hidden');
+
+        menuBtn.setAttribute('aria-expanded', 'false');
+
+        menuBtn.innerHTML =
+            '<i class="fa-solid fa-bars"></i>';
+    }
+
+
+    // ------------------------------------------
+    // OPEN AND CLOSE MENU BUTTON
+    // ------------------------------------------
+
+    menuBtn.addEventListener('click', function () {
+
+        const isOpening = mobileMenu.classList.contains('hidden');
+
+        mobileMenu.classList.toggle('hidden');
+
+        menuBtn.setAttribute(
+            'aria-expanded',
+            String(isOpening)
+        );
+
+        // Change hamburger icon to close icon
+        menuBtn.innerHTML = isOpening
+            ? '<i class="fa-solid fa-xmark"></i>'
+            : '<i class="fa-solid fa-bars"></i>';
+    });
+
+
+    // ------------------------------------------
+    // CLOSE MENU AFTER CLICKING A NAV LINK
+    // ------------------------------------------
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+
+        link.addEventListener('click', function () {
+            closeMobileMenu();
+        });
+
+    });
+
+
+    // ------------------------------------------
+    // AUTO-CLOSE MENU WHEN USER SCROLLS
+    // ------------------------------------------
+
+    window.addEventListener('scroll', function () {
+
+        if (
+            window.innerWidth < 1280 &&
+            window.scrollY > 0 &&
+            !mobileMenu.classList.contains('hidden')
+        ) {
+            closeMobileMenu();
+        }
+
+    }, { passive: true });
+
+
+    // ------------------------------------------
+    // CLOSE MENU WHEN SWITCHING TO DESKTOP
+    // ------------------------------------------
+
+    window.addEventListener('resize', function () {
+
+        if (window.innerWidth >= 1280) {
+            closeMobileMenu();
+        }
+
+    });
+
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1616 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | Saptshree iWealth – Financial Planning & Wealth Management</title>
+
+    <meta name="description" content="Contact Saptshree iWealth in Kandivali West, Mumbai, for enquiries about mutual funds, wealth planning, financial planning and insurance solutions.">
+    <meta name="keywords" content="Contact Saptshree iWealth, financial advisor Kandivali West, wealth management Mumbai, mutual fund guidance Mumbai, insurance advisory Mumbai">
+    <meta name="author" content="Saptshree iWealth">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#352044">
+
+    <link rel="canonical" href="https://saptshreeiwealth.vercel.app/contact.html">
+
+    <meta property="og:title" content="Contact Saptshree iWealth | Let's Connect">
+    <meta property="og:description" content="Get in touch with Saptshree iWealth to discuss your financial planning and insurance requirements.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://saptshreeiwealth.vercel.app/contact.html">
+    <meta property="og:image" content="https://ik.imagekit.io/iuiy6mihw/saptshree/saptshree_iwealth_home.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            DEFAULT: '#684780',
+                            dark: '#352044',
+                            deep: '#281832',
+                            light: '#8B6BA0',
+                            pale: '#F0EAF5',
+                            soft: '#FAF8FC'
+                        },
+                        leaf: {
+                            DEFAULT: '#7C9D59',
+                            dark: '#607D3F',
+                            pale: '#EEF3E7'
+                        },
+                        ink: '#29232D',
+                        muted: '#716A76'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif']
+                    },
+                    boxShadow: {
+                        soft: '0 15px 45px rgba(53,32,68,.08)',
+                        card: '0 12px 35px rgba(53,32,68,.07)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --purple: #684780;
+            --dark: #352044;
+            --gold: #C49A45;
+            --lavender: #F0EAF5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 110px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #29232D;
+            background: #FAF8FC;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .19em;
+            text-transform: uppercase;
+        }
+
+        .section-label::before {
+            content: "";
+            width: 25px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: rgba(255,255,255,.96);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(104,71,128,.10);
+            transition: box-shadow .3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 8px 30px rgba(53,32,68,.08);
+        }
+
+        .nav-link {
+            color: #514858;
+            font-size: 13px;
+            font-weight: 600;
+            transition: color .2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--gold);
+        }
+
+        .nav-more {
+            position: relative;
+        }
+
+        .nav-dropdown {
+            position: absolute;
+            top: calc(100% + 18px);
+            right: 0;
+            width: 205px;
+            padding: 9px;
+            background: #fff;
+            border: 1px solid #E9E1EF;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(53,32,68,.13);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: all .25s ease;
+            z-index: 100;
+        }
+
+        .nav-more:hover .nav-dropdown,
+        .nav-more:focus-within .nav-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .nav-dropdown a {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 12px;
+            border-radius: 7px;
+            color: #514858;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all .2s ease;
+        }
+
+        .nav-dropdown a i {
+            color: #C49A45;
+            width: 15px;
+            text-align: center;
+        }
+
+        .nav-dropdown a:hover {
+            background: #F0EAF5;
+            color: #684780;
+        }
+
+        .mobile-nav-link {
+            display: block;
+            padding: 13px 10px;
+            color: #514858;
+            font-size: 13px;
+            font-weight: 600;
+            border-bottom: 1px solid #F0EAF5;
+            transition: all .2s ease;
+        }
+
+        .mobile-nav-link:hover {
+            color: #684780;
+            background: #FAF8FC;
+            padding-left: 16px;
+        }
+
+        /* CONTACT HERO */
+
+        .contact-hero {
+            position: relative;
+            background:
+                radial-gradient(circle at 90% 15%, rgba(196,154,69,.15), transparent 28%),
+                radial-gradient(circle at 5% 90%, rgba(139,107,160,.13), transparent 30%),
+                #FAF8FC;
+        }
+
+        .contact-hero-pattern {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border: 1px solid rgba(104,71,128,.10);
+            border-radius: 50%;
+            right: -170px;
+            top: 30px;
+            pointer-events: none;
+        }
+
+        .contact-hero-pattern::after {
+            content: "";
+            position: absolute;
+            inset: 35px;
+            border: 1px solid rgba(196,154,69,.22);
+            border-radius: 50%;
+        }
+
+        /* CONTACT INFORMATION */
+
+        .contact-info-card {
+            background: #fff;
+            border: 1px solid #EDE7F1;
+            transition: all .3s ease;
+        }
+
+        .contact-info-card:hover {
+            transform: translateY(-5px);
+            border-color: #D8C9E3;
+            box-shadow: 0 15px 35px rgba(53,32,68,.08);
+        }
+
+        .contact-icon {
+            width: 49px;
+            height: 49px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 13px;
+            background: #F0EAF5;
+            color: #684780;
+            font-size: 18px;
+        }
+
+        /* FORM */
+
+        .contact-form-wrap {
+            background: #fff;
+            border: 1px solid #EDE7F1;
+            box-shadow: 0 18px 55px rgba(53,32,68,.07);
+        }
+
+        .form-field {
+            width: 100%;
+            min-height: 52px;
+            padding: 14px 16px;
+            border: 1px solid #E5DDEB;
+            border-radius: 7px;
+            background: #FCFAFD;
+            color: #29232D;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            outline: none;
+            transition: border-color .25s ease, box-shadow .25s ease;
+        }
+
+        .form-field::placeholder {
+            color: #A39AA9;
+        }
+
+        .form-field:focus {
+            border-color: #8B6BA0;
+            box-shadow: 0 0 0 3px rgba(104,71,128,.09);
+            background: #fff;
+        }
+
+        textarea.form-field {
+            min-height: 135px;
+            resize: vertical;
+        }
+
+        .form-label {
+            display: block;
+            color: #514858;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .form-submit {
+            background: #352044;
+            transition: all .3s ease;
+        }
+
+        .form-submit:hover {
+            background: #684780;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(53,32,68,.16);
+        }
+
+        /* MAP */
+
+        .map-frame {
+            width: 100%;
+            height: 390px;
+            border: 0;
+            display: block;
+            filter: saturate(.82);
+        }
+
+        /* CONTACT CTA */
+
+        .contact-cta {
+            background:
+                radial-gradient(circle at 90% 10%, rgba(196,154,69,.19), transparent 28%),
+                linear-gradient(120deg, #281832, #503762);
+        }
+
+        /* FLOATING BUTTONS */
+
+        .wa-float {
+            position: fixed;
+            z-index: 80;
+            bottom: 24px;
+            right: 24px;
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #25D366;
+            color: white;
+            font-size: 26px;
+            box-shadow: 0 8px 25px rgba(0,0,0,.15);
+            transition: transform .25s ease;
+        }
+
+        .wa-float:hover {
+            transform: translateY(-4px);
+        }
+
+        .back-top {
+            position: fixed;
+            z-index: 79;
+            right: 31px;
+            bottom: 91px;
+            width: 42px;
+            height: 42px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #352044;
+            color: white;
+            box-shadow: 0 5px 18px rgba(53,32,68,.2);
+        }
+
+        .back-top.show {
+            display: flex;
+        }
+
+        @media(max-width: 768px) {
+            .map-frame {
+                height: 320px;
+            }
+        }
+
+        @media(max-width: 640px) {
+            .contact-hero {
+                padding-top: 125px;
+            }
+
+            .wa-float {
+                right: 17px;
+                bottom: 18px;
+            }
+
+            .back-top {
+                right: 24px;
+                bottom: 82px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+
+<!-- ==========================================
+     PREMIUM RESPONSIVE NAVBAR
+=========================================== -->
+
+<header id="navbar" class="navbar fixed top-0 left-0 w-full z-50">
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 h-[96px] flex items-center justify-between">
+
+        <!-- LOGO -->
+        <a href="index.html" class="flex items-center shrink-0">
+            <img
+                src="https://ik.imagekit.io/iuiy6mihw/saptshree/iwealth_logo.png"
+                alt="Saptshree iWealth - Financial Planning"
+                class="h-[78px] md:h-[88px] w-auto object-contain">
+        </a>
+
+        <!-- DESKTOP NAVIGATION -->
+        <nav class="hidden xl:flex items-center gap-5 2xl:gap-7">
+
+            <a href="index.html" class="nav-link text-[14px] 2xl:text-[15px]">
+                Home
+            </a>
+
+            <a href="about-us.html" class="nav-link text-[14px] 2xl:text-[15px]">
+                About Us
+            </a>
+
+            <a href="services.html" class="nav-link text-[14px] 2xl:text-[15px]">
+                Services
+            </a>
+
+            <a href="index.html#team" class="nav-link text-[14px] 2xl:text-[15px]">
+                Our Team
+            </a>
+
+            <!-- FINANCIAL CALCULATORS -->
+            <a href="financial-calculators.html"
+               class="nav-link text-[14px] 2xl:text-[15px] whitespace-nowrap">
+                Calculators
+            </a>
+
+            <!-- MORE DROPDOWN -->
+            <div class="nav-more relative">
+
+                <button
+                    type="button"
+                    class="nav-link flex items-center gap-2 text-[14px] 2xl:text-[15px]"
+                    aria-haspopup="true">
+
+                    More
+                    <i class="fa-solid fa-chevron-down text-[10px]"></i>
+
+                </button>
+
+                <div class="nav-dropdown">
+
+                    <a href="index.html#wealth-dimensions">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        Wealth Philosophy
+                    </a>
+
+                    <a href="index.html#ceo-talk">
+                        <i class="fa-solid fa-message"></i>
+                        CEO Message
+                    </a>
+
+                    <a href="index.html#faq">
+                        <i class="fa-solid fa-circle-question"></i>
+                        FAQs
+                    </a>
+
+                    <a href="index.html#testimonials">
+                        <i class="fa-solid fa-star"></i>
+                        Client Reviews
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- CONTACT BUTTON -->
+            <a href="contact.html"
+               class="inline-flex items-center gap-3 bg-brand-dark hover:bg-brand text-white text-[13px] 2xl:text-sm font-bold px-5 2xl:px-7 py-4 rounded-md transition duration-300 whitespace-nowrap">
+
+                Let's Connect
+                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+
+            </a>
+
+        </nav>
+
+        <!-- MOBILE MENU BUTTON -->
+        <button
+            id="menuBtn"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+            class="xl:hidden w-12 h-12 rounded-lg bg-brand-pale text-brand-dark text-xl flex items-center justify-center transition hover:bg-brand hover:text-white">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+    </div>
+
+    <!-- MOBILE / TABLET MENU -->
+    <div id="mobileMenu"
+         class="hidden xl:hidden bg-white border-t border-purple-100 shadow-lg max-h-[calc(100vh-96px)] overflow-y-auto">
+
+        <nav class="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-2">
+
+            <a href="index.html" class="mobile-nav-link mobile-link">
+                Home
+            </a>
+
+            <a href="about-us.html" class="mobile-nav-link mobile-link">
+                About Us
+            </a>
+
+            <a href="services.html" class="mobile-nav-link mobile-link">
+                Services
+            </a>
+
+            <a href="index.html#team" class="mobile-nav-link mobile-link">
+                Our Team
+            </a>
+
+            <!-- FINANCIAL CALCULATORS -->
+            <a href="financial-calculators.html" class="mobile-nav-link mobile-link">
+                <i class="fa-solid fa-calculator mr-2 text-[#C49A45]"></i>
+                Financial Calculators
+            </a>
+
+            <!-- EXPLORE MORE -->
+            <div class="pt-4 pb-2">
+                <span class="text-[11px] font-bold uppercase tracking-[2px] text-brand-light px-3">
+                    Explore More
+                </span>
+            </div>
+
+            <a href="index.html#wealth-dimensions" class="mobile-nav-link mobile-link">
+                Wealth Philosophy
+            </a>
+
+            <a href="index.html#ceo-talk" class="mobile-nav-link mobile-link">
+                CEO Message
+            </a>
+
+            <a href="index.html#faq" class="mobile-nav-link mobile-link">
+                FAQs
+            </a>
+
+            <a href="index.html#testimonials" class="mobile-nav-link mobile-link">
+                Client Reviews
+            </a>
+
+            <!-- MOBILE CONTACT BUTTON -->
+            <a href="contact.html"
+               class="bg-brand-dark hover:bg-brand text-white text-center py-4 rounded-lg text-sm font-bold mt-5 transition mobile-link">
+
+                Let's Connect
+                <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+
+<!-- ==========================================
+     CONTACT HERO
+=========================================== -->
+
+<section class="contact-hero relative pt-36 lg:pt-44 pb-20 lg:pb-24 overflow-hidden">
+
+    <div class="contact-hero-pattern"></div>
+
+    <div class="absolute bottom-0 left-0 w-72 h-72 bg-brand-pale rounded-full blur-3xl opacity-60"></div>
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 relative">
+
+        <div class="max-w-4xl mx-auto text-center" data-aos="fade-up">
+
+            <div class="inline-flex items-center gap-3 px-4 py-2 bg-white border border-purple-100 rounded-full shadow-sm mb-8">
+
+                <span class="w-2 h-2 rounded-full bg-[#C49A45]"></span>
+
+                <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[.18em] text-brand-dark">
+                    Connect With Saptshree iWealth
+                </span>
+
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[64px] font-extrabold text-brand-dark leading-[1.13] tracking-tight">
+
+                Let's Start a
+
+                <span class="serif italic font-semibold text-brand block mt-3">
+                    Meaningful Conversation.
+                </span>
+
+            </h1>
+
+            <p class="text-muted text-sm sm:text-base leading-8 max-w-2xl mx-auto mt-8">
+
+                Whether you have a question about financial planning, mutual funds or insurance, we welcome the opportunity to understand your requirements.
+
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-4 mt-9">
+
+                <a href="#enquiry"
+                   class="inline-flex items-center gap-3 bg-brand-dark hover:bg-brand text-white px-7 py-4 rounded-md text-sm font-bold transition">
+
+                    Send an Enquiry
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+
+                </a>
+
+                <a href="https://wa.me/918693020123?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Saptshree%20iWealth."
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center gap-3 border border-brand/25 hover:bg-brand-pale text-brand-dark px-7 py-4 rounded-md text-sm font-bold transition">
+
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    WhatsApp Us
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     CONTACT INFORMATION
+=========================================== -->
+
+<section class="py-16 lg:py-20 bg-white">
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+        <div class="max-w-3xl mb-12" data-aos="fade-up">
+
+            <span class="section-label">Get in Touch</span>
+
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-dark mt-6">
+                We're Here to Help You Connect.
+            </h2>
+
+            <p class="text-muted text-sm leading-8 mt-5">
+                Reach out to us through your preferred channel. Our office details and contact information are provided below.
+            </p>
+
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5">
+
+            <!-- ADDRESS -->
+
+            <div class="contact-info-card p-7 rounded-xl" data-aos="fade-up">
+
+                <div class="contact-icon">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+
+                <h3 class="font-display text-lg font-bold text-brand-dark mt-6">
+                    Visit Our Office
+                </h3>
+
+                <p class="text-muted text-sm leading-7 mt-3">
+                    Ground Floor, Raghu Leela Mega Mall, 278, Behind Poisar Depot, Kandivali West, Mumbai, Maharashtra – 400067.
+                </p>
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Ground+Floor+Raghu+Leela+Mega+Mall+278+Kandivali+West+Mumbai+400067"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 text-brand text-xs font-bold mt-5 hover:text-[#A98032] transition">
+
+                    Get Directions
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                </a>
+
+            </div>
+
+            <!-- PHONE -->
+
+            <div class="contact-info-card p-7 rounded-xl" data-aos="fade-up" data-aos-delay="100">
+
+                <div class="contact-icon">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+
+                <h3 class="font-display text-lg font-bold text-brand-dark mt-6">
+                    Call Us
+                </h3>
+
+                <p class="text-muted text-sm leading-7 mt-3">
+                    Have a question or want to discuss your requirements? You can reach us by phone.
+                </p>
+
+                <a href="tel:+918693020123"
+                   class="inline-flex items-center gap-2 text-brand text-sm font-bold mt-5 hover:text-[#A98032] transition">
+
+                    +91 86930 20123
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+
+                </a>
+
+            </div>
+
+            <!-- HOURS -->
+
+            <div class="contact-info-card p-7 rounded-xl" data-aos="fade-up" data-aos-delay="200">
+
+                <div class="contact-icon">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+
+                <h3 class="font-display text-lg font-bold text-brand-dark mt-6">
+                    Consulting Hours
+                </h3>
+
+                <p class="text-muted text-sm leading-7 mt-3">
+                    Plan your visit or get in touch during our consulting hours.
+                </p>
+
+                <p class="text-brand-dark text-sm font-bold mt-5">
+                    10:00 AM – 7:00 PM
+                </p>
+
+                <p class="text-[#A98032] text-xs font-bold mt-2">
+                    By Appointment Only
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     ENQUIRY FORM
+=========================================== -->
+
+<section id="enquiry" class="py-20 lg:py-28 bg-brand-soft">
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+            <!-- LEFT CONTENT -->
+
+            <div class="lg:col-span-5 lg:sticky lg:top-32" data-aos="fade-right">
+
+                <span class="section-label">Your Enquiry</span>
+
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-brand-dark leading-tight mt-6">
+
+                    Tell Us What You're Looking For.
+
+                </h2>
+
+                <p class="text-muted text-sm leading-8 mt-6">
+
+                    Every financial requirement is different. Share a few details about what you would like to discuss, and connect with us through WhatsApp.
+
+                </p>
+
+                <div class="mt-10 space-y-6">
+
+                    <div class="flex items-start gap-4">
+
+                        <div class="w-10 h-10 shrink-0 rounded-xl bg-white flex items-center justify-center text-brand shadow-sm">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+
+                        <div>
+                            <h3 class="font-display text-sm font-bold text-brand-dark">
+                                Personalised Discussion
+                            </h3>
+
+                            <p class="text-muted text-xs leading-6 mt-2">
+                                Start by sharing your questions and requirements.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="flex items-start gap-4">
+
+                        <div class="w-10 h-10 shrink-0 rounded-xl bg-white flex items-center justify-center text-brand shadow-sm">
+                            <i class="fa-solid fa-handshake"></i>
+                        </div>
+
+                        <div>
+                            <h3 class="font-display text-sm font-bold text-brand-dark">
+                                A Conversation That Matters
+                            </h3>
+
+                            <p class="text-muted text-xs leading-6 mt-2">
+                                Discuss relevant financial solutions based on your needs.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="flex items-start gap-4">
+
+                        <div class="w-10 h-10 shrink-0 rounded-xl bg-white flex items-center justify-center text-brand shadow-sm">
+                            <i class="fa-solid fa-shield-heart"></i>
+                        </div>
+
+                        <div>
+                            <h3 class="font-display text-sm font-bold text-brand-dark">
+                                Relationship-Focused Approach
+                            </h3>
+
+                            <p class="text-muted text-xs leading-6 mt-2">
+                                We value clear communication and meaningful relationships.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="mt-10 p-6 bg-brand-pale border-l-2 border-[#C49A45]">
+
+                    <p class="serif text-xl text-brand-dark leading-relaxed">
+                        "Every meaningful financial conversation begins with understanding."
+                    </p>
+
+                    <p class="text-[10px] text-muted font-bold uppercase tracking-[.15em] mt-4">
+                        Saptshree iWealth
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT FORM -->
+
+            <div class="lg:col-span-7" data-aos="fade-left">
+
+                <div class="contact-form-wrap rounded-2xl p-6 sm:p-9 lg:p-11">
+
+                    <div class="mb-8">
+
+                        <span class="text-[#A98032] text-[10px] font-extrabold uppercase tracking-[.18em]">
+                            Contact Form
+                        </span>
+
+                        <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-brand-dark mt-3">
+                            Send Us Your Enquiry
+                        </h3>
+
+                        <p class="text-muted text-xs leading-6 mt-3">
+                            Fill in the details below. You will be redirected to WhatsApp to send your enquiry.
+                        </p>
+
+                    </div>
+
+                    <form id="contactForm" class="space-y-6">
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+
+                            <div>
+                                <label for="fullName" class="form-label">
+                                    Full Name <span class="text-red-500">*</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="fullName"
+                                    name="fullName"
+                                    class="form-field"
+                                    placeholder="Enter your full name"
+                                    autocomplete="name"
+                                    required>
+                            </div>
+
+                            <div>
+                                <label for="phone" class="form-label">
+                                    Phone Number <span class="text-red-500">*</span>
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="phone"
+                                    name="phone"
+                                    class="form-field"
+                                    placeholder="Enter your phone number"
+                                    autocomplete="tel"
+                                    inputmode="tel"
+                                    pattern="[0-9+\-\s()]{7,20}"
+                                    required>
+                            </div>
+
+                        </div>
+
+                        <div>
+
+                            <label for="email" class="form-label">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                class="form-field"
+                                placeholder="Enter your email address"
+                                autocomplete="email">
+
+                        </div>
+
+                        <div>
+
+                            <label for="interest" class="form-label">
+                                What Would You Like to Discuss?
+                                <span class="text-red-500">*</span>
+                            </label>
+
+                            <select
+                                id="interest"
+                                name="interest"
+                                class="form-field"
+                                required>
+
+                                <option value="" disabled selected>
+                                    Select a service
+                                </option>
+
+                                <option value="Mutual Funds & Wealth Planning">
+                                    Mutual Funds & Wealth Planning
+                                </option>
+
+                                <option value="Goal-Based Financial Planning">
+                                    Goal-Based Financial Planning
+                                </option>
+
+                                <option value="Wealth Creation & Progression">
+                                    Wealth Creation & Progression
+                                </option>
+
+                                <option value="Wealth Protection & Life Insurance">
+                                    Wealth Protection & Life Insurance
+                                </option>
+
+                                <option value="Income Generation & Intergenerational Wealth Planning">
+                                    Income Generation & Intergenerational Wealth Planning
+                                </option>
+
+                                <option value="Health Insurance">
+                                    Health Insurance
+                                </option>
+
+                                <option value="General Insurance">
+                                    General Insurance
+                                </option>
+
+                                <option value="Two-Wheeler & Four-Wheeler Insurance">
+                                    Two-Wheeler & Four-Wheeler Insurance
+                                </option>
+
+                                <option value="General Enquiry">
+                                    General Enquiry
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div>
+
+                            <label for="message" class="form-label">
+                                Your Message <span class="text-red-500">*</span>
+                            </label>
+
+                            <textarea
+                                id="message"
+                                name="message"
+                                class="form-field"
+                                placeholder="Tell us briefly about your requirements..."
+                                required></textarea>
+
+                        </div>
+
+                        <div class="flex items-start gap-3">
+
+                            <i class="fa-solid fa-lock text-[#A98032] mt-1 text-sm"></i>
+
+                            <p class="text-[11px] text-muted leading-6">
+                                Your details will be included in the WhatsApp message you choose to send. Please avoid sharing sensitive financial or personal account information.
+                            </p>
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="form-submit w-full flex items-center justify-center gap-3 text-white font-bold text-sm px-6 py-4 rounded-lg">
+
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+
+                            Submit Enquiry via WhatsApp
+
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     LOCATION / GOOGLE MAP
+=========================================== -->
+
+<section class="py-20 lg:py-24 bg-white">
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+
+            <div class="lg:col-span-4" data-aos="fade-right">
+
+                <span class="section-label">Find Us</span>
+
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-dark leading-tight mt-6">
+                    Visit Our Office in Mumbai.
+                </h2>
+
+                <p class="text-muted text-sm leading-8 mt-5">
+                    We welcome you to connect with us at our office in Raghu Leela Mega Mall, Kandivali West.
+                </p>
+
+                <div class="flex items-start gap-4 mt-8">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+
+                    <div>
+
+                        <h3 class="font-display text-sm font-bold text-brand-dark">
+                            Saptshree iWealth
+                        </h3>
+
+                        <p class="text-muted text-xs leading-7 mt-2">
+                            Ground Floor, Raghu Leela Mega Mall, 278, Behind Poisar Depot, Kandivali West, Mumbai, Maharashtra – 400067.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Ground+Floor+Raghu+Leela+Mega+Mall+278+Kandivali+West+Mumbai+400067"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center gap-3 mt-8 bg-brand-dark hover:bg-brand text-white px-6 py-4 rounded-md text-xs font-bold transition">
+
+                    Open in Google Maps
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                </a>
+
+            </div>
+
+            <div class="lg:col-span-8" data-aos="fade-left">
+
+                <div class="rounded-xl overflow-hidden border border-purple-100 shadow-soft">
+
+                    <iframe
+                        class="map-frame"
+                        src="https://maps.google.com/maps?q=Ground%20Floor%2C%20Raghu%20Leela%20Mega%20Mall%2C%20278%2C%20Behind%20Poisar%20Depot%2C%20Kandivali%20West%2C%20Mumbai%2C%20Maharashtra%20400067&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                        title="Saptshree iWealth Office Location"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen>
+                    </iframe>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     CLOSING CTA
+=========================================== -->
+
+<section class="contact-cta relative py-20 lg:py-24 overflow-hidden">
+
+    <div class="absolute -right-20 -top-20 w-80 h-80 border border-white/10 rounded-full"></div>
+    <div class="absolute -right-10 -top-10 w-60 h-60 border border-white/10 rounded-full"></div>
+
+    <div class="relative max-w-5xl mx-auto px-5 text-center" data-aos="fade-up">
+
+        <span class="text-[#E2C98F] text-[11px] font-bold uppercase tracking-[.22em]">
+            Your Next Step Starts Here
+        </span>
+
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl text-white font-extrabold leading-tight mt-6">
+            Let's Connect and Begin the Conversation.
+        </h2>
+
+        <p class="text-white/65 text-sm sm:text-base leading-8 max-w-2xl mx-auto mt-6">
+            Have a question or want to understand your options? Reach out to Saptshree iWealth and let's take the first step together.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-4 mt-9">
+
+            <a href="tel:+918693020123"
+               class="inline-flex items-center gap-3 bg-[#C49A45] hover:bg-[#A98032] text-white px-7 py-4 rounded-md text-sm font-bold transition">
+
+                <i class="fa-solid fa-phone text-xs"></i>
+                Call Us
+
+            </a>
+
+            <a href="https://wa.me/918693020123?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Saptshree%20iWealth."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center gap-3 border border-white/35 hover:bg-white hover:text-brand-dark text-white px-7 py-4 rounded-md text-sm font-semibold transition">
+
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                WhatsApp Us
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     PREMIUM RESPONSIVE FOOTER
+     SAME FOOTER AS ABOUT PAGE
+=========================================== -->
+
+<footer class="relative bg-brand-deep text-white overflow-hidden">
+
+    <div class="absolute top-0 right-0 w-80 h-80 bg-brand/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-5 lg:px-8 pt-16 pb-8">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-14 border-b border-white/10">
+
+            <!-- BRAND COLUMN -->
+
+            <div class="lg:col-span-4">
+
+                <a href="index.html"
+                   class="inline-flex items-center justify-center bg-white rounded-xl px-5 py-3 shadow-lg">
+
+                    <img
+                        src="https://ik.imagekit.io/iuiy6mihw/saptshree/iwealth_logo.png"
+                        alt="Saptshree iWealth"
+                        class="h-[75px] md:h-[85px] w-auto max-w-[280px] object-contain">
+
+                </a>
+
+                <p class="text-sm text-white/65 leading-7 mt-7 max-w-sm">
+                    With a professional journey beginning in 2006, Saptshree iWealth brings together mutual fund guidance, wealth planning and insurance solutions through a relationship-focused approach.
+                </p>
+
+                <div class="mt-7">
+
+                    <p class="text-xs uppercase tracking-[.18em] font-bold text-leaf mb-4">
+                        Our Values
+                    </p>
+
+                    <div class="flex flex-wrap gap-2">
+
+                        <span class="border border-white/15 bg-white/5 rounded-full px-3 py-2 text-[11px] text-white/75">Trust</span>
+                        <span class="border border-white/15 bg-white/5 rounded-full px-3 py-2 text-[11px] text-white/75">Honesty</span>
+                        <span class="border border-white/15 bg-white/5 rounded-full px-3 py-2 text-[11px] text-white/75">Commitment</span>
+                        <span class="border border-white/15 bg-white/5 rounded-full px-3 py-2 text-[11px] text-white/75">Personalisation</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- QUICK LINKS -->
+
+            <div class="lg:col-span-2">
+
+                <h4 class="text-sm font-bold text-white mb-7">
+                    Explore
+                    <span class="block w-9 h-[3px] bg-leaf mt-3 rounded-full"></span>
+                </h4>
+
+                <ul class="space-y-4 text-sm text-white/60">
+
+                    <li><a href="home.html" class="hover:text-leaf transition">Home</a></li>
+                    <li><a href="about.html" class="hover:text-leaf transition">About Us</a></li>
+                    <li><a href="about.html#founder" class="hover:text-leaf transition">Our Founder</a></li>
+                    <li><a href="about.html#journey" class="hover:text-leaf transition">Our Journey</a></li>
+                    <li><a href="home.html#wealth-dimensions" class="hover:text-leaf transition">Wealth Philosophy</a></li>
+                    <li><a href="home.html#ceo-talk" class="hover:text-leaf transition">CEO Message</a></li>
+                    <li><a href="home.html#services" class="hover:text-leaf transition">Our Services</a></li>
+                    <li><a href="home.html#team" class="hover:text-leaf transition">Our Team</a></li>
+                    <li><a href="home.html#faq" class="hover:text-leaf transition">FAQs</a></li>
+                    <li><a href="home.html#testimonials" class="hover:text-leaf transition">Client Reviews</a></li>
+                    <li><a href="contact.html" class="hover:text-leaf transition">Contact Us</a></li>
+
+                </ul>
+
+            </div>
+
+            <!-- SERVICES -->
+
+            <div class="lg:col-span-3">
+
+                <h4 class="text-sm font-bold text-white mb-7">
+                    Our Services
+                    <span class="block w-9 h-[3px] bg-leaf mt-3 rounded-full"></span>
+                </h4>
+
+                <ul class="space-y-4 text-sm text-white/60">
+
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-chart-line text-leaf mt-1"></i>
+                        <span>Mutual Funds & Wealth Planning</span>
+                    </li>
+
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-bullseye text-leaf mt-1"></i>
+                        <span>Goal-Based Financial Planning</span>
+                    </li>
+
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-arrow-trend-up text-leaf mt-1"></i>
+                        <span>Wealth Creation & Progression</span>
+                    </li>
+
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-shield-heart text-leaf mt-1"></i>
+                        <span>Wealth Protection & Life Insurance</span>
+                    </li>
+
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-wallet text-leaf mt-1"></i>
+                        <span>Income Generation & Intergenerational Wealth Planning</span>
+                    </li>
+
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-heart-pulse text-leaf mt-1"></i>
+                        <span>Health Insurance</span>
+                    </li>
+
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-shield-halved text-leaf mt-1"></i>
+                        <span>General Insurance</span>
+                    </li>
+
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-car text-leaf mt-1"></i>
+                        <span>Two-Wheeler & Four-Wheeler Insurance</span>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- CONTACT DETAILS -->
+
+            <div class="lg:col-span-3">
+
+                <h4 class="text-sm font-bold text-white mb-7">
+                    Get in Touch
+                    <span class="block w-9 h-[3px] bg-leaf mt-3 rounded-full"></span>
+                </h4>
+
+                <div class="space-y-6">
+
+                    <div class="flex items-start gap-4">
+
+                        <div class="w-10 h-10 shrink-0 rounded-xl bg-white/10 flex items-center justify-center text-leaf">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="flex-1 min-w-0">
+
+                            <p class="text-xs font-bold text-white mb-2">Office Address</p>
+
+                            <p class="text-sm text-white/60 leading-6">
+                                Ground Floor, Raghu Leela Mega Mall,
+                                278, Behind Poisar Depot,
+                                Kandivali West, Mumbai,
+                                Maharashtra – 400067.
+                            </p>
+
+                            <a
+                                href="https://www.google.com/maps/search/?api=1&query=Ground+Floor+Raghu+Leela+Mega+Mall+278+Kandivali+West+Mumbai+400067"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 text-leaf text-xs font-semibold mt-3 hover:text-white transition">
+
+                                Get Directions
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="flex items-center gap-4">
+
+                        <div class="w-10 h-10 shrink-0 rounded-xl bg-white/10 flex items-center justify-center text-leaf">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+
+                        <div class="flex-1 min-w-0">
+
+                            <p class="text-xs font-bold text-white mb-1">Phone Number</p>
+
+                            <a href="tel:+918693020123" class="text-sm text-white/60 hover:text-leaf transition">
+                                +91 86930 20123
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="flex items-start gap-4">
+
+                        <div class="w-10 h-10 shrink-0 rounded-xl bg-white/10 flex items-center justify-center text-leaf">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+
+                        <div class="flex-1 min-w-0">
+
+                            <p class="text-xs font-bold text-white mb-2">Consulting Hours</p>
+
+                            <p class="text-sm text-white/65 leading-6">10:00 AM – 7:00 PM</p>
+
+                            <p class="text-xs text-leaf font-semibold mt-1">By Appointment Only</p>
+
+                        </div>
+
+                    </div>
+
+                    <a
+                        href="https://wa.me/918693020123?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Saptshree%20iWealth."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1DA851] text-white font-bold text-xs px-4 py-4 rounded-xl transition-all duration-300">
+
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        Connect on WhatsApp
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER BOTTOM -->
+
+        <div class="pt-7 flex flex-col lg:flex-row items-center justify-between gap-5">
+
+            <p class="text-[11px] text-white/45 text-center lg:text-left">
+                © 2026 Saptshree iWealth. All Rights Reserved.
+            </p>
+
+            <p class="text-[10px] text-white/45 text-center max-w-2xl leading-6">
+                Mutual Fund investments are subject to market risks.
+                Read all scheme-related documents carefully.
+            </p>
+
+            <a href="#top"
+               class="text-xs text-white/60 hover:text-leaf transition flex items-center gap-2">
+
+                Back to Top
+                <i class="fa-solid fa-arrow-up"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- FLOATING WHATSAPP -->
+
+<a href="https://wa.me/918693020123?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Saptshree%20iWealth."
+   target="_blank"
+   rel="noopener noreferrer"
+   class="wa-float"
+   aria-label="Chat with Saptshree iWealth on WhatsApp">
+
+    <i class="fa-brands fa-whatsapp"></i>
+
+</a>
+
+
+<!-- BACK TO TOP -->
+
+<a href="#top" class="back-top" id="backTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+</a>
+
+
+<!-- ==========================================
+     JAVASCRIPT
+=========================================== -->
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+
+    // AOS INITIALIZATION
+
+    AOS.init({
+        duration: 850,
+        once: true,
+        offset: 70,
+        easing: 'ease-out-cubic'
+    });
+
+
+
+
+    // BACK TO TOP
+
+    const backTop = document.getElementById('backTop');
+
+    window.addEventListener('scroll', function() {
+
+        if (window.scrollY > 450) {
+            backTop.classList.add('show');
+        } else {
+            backTop.classList.remove('show');
+        }
+
+    });
+
+
+    // CONTACT FORM - WHATSAPP SUBMISSION
+
+    const contactForm = document.getElementById('contactForm');
+
+    contactForm.addEventListener('submit', function(event) {
+
+        event.preventDefault();
+
+        if (!contactForm.reportValidity()) {
+            return;
+        }
+
+        const name = document.getElementById('fullName').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const interest = document.getElementById('interest').value;
+        const message = document.getElementById('message').value.trim();
+
+        const whatsappMessage =
+`Hello, I would like to enquire about Saptshree iWealth.
+
+Name: ${name}
+Phone: ${phone}
+Email: ${email || 'Not provided'}
+Interested In: ${interest}
+
+Message:
+${message}`;
+
+        const whatsappURL =
+            'https://wa.me/918693020123?text=' +
+            encodeURIComponent(whatsappMessage);
+
+        window.open(whatsappURL, '_blank', 'noopener,noreferrer');
+
+    });
+
+</script>
+
+
+<!-- MOBILE NAVBAR AUTO-CLOSE ON SCROLL DOWN -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuBtn = document.getElementById('menuBtn');
+
+    if (!mobileMenu || !menuBtn) return;
+
+    const menuIcon = menuBtn.querySelector('i');
+
+    let lastScrollY = window.scrollY;
+
+    // Close mobile navbar
+    function closeMobileMenu() {
+        mobileMenu.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+
+        if (menuIcon) {
+            menuIcon.className = 'fa-solid fa-bars';
+        }
+    }
+
+    // Toggle mobile navbar
+    function toggleMobileMenu() {
+
+        const isOpen = !mobileMenu.classList.contains('hidden');
+
+        if (isOpen) {
+            closeMobileMenu();
+        } else {
+            mobileMenu.classList.remove('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+
+            if (menuIcon) {
+                menuIcon.className = 'fa-solid fa-xmark';
+            }
+        }
+    }
+
+    // Hamburger button
+    menuBtn.addEventListener('click', toggleMobileMenu);
+
+    // Close after clicking navigation links
+    document.querySelectorAll('.mobile-link').forEach(function (link) {
+        link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Auto-close when scrolling DOWN on mobile/tablet
+    window.addEventListener('scroll', function () {
+
+        const currentScrollY = window.scrollY;
+
+        if (
+            window.innerWidth < 1280 &&
+            currentScrollY > lastScrollY &&
+            currentScrollY > 80
+        ) {
+            closeMobileMenu();
+        }
+
+        lastScrollY = currentScrollY;
+
+    }, { passive: true });
+
+    // Close when switching to desktop
+    window.addEventListener('resize', function () {
+
+        if (window.innerWidth >= 1280) {
+            closeMobileMenu();
+        }
+
+    });
+
+});
+</script>
+</body>
+</html>

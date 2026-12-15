@@ -393,59 +393,77 @@
 
 
 
-<!-- PREMIUM RESPONSIVE NAVBAR -->
+
+
+<!-- PREMIUM RESPONSIVE MULTI-PAGE NAVBAR -->
 <header id="navbar" class="navbar fixed top-0 left-0 w-full z-50">
 
-    <div class="max-w-7xl mx-auto px-5 lg:px-8 h-[88px] flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 h-[96px] flex items-center justify-between">
 
         <!-- LOGO -->
-        <a href="#home" class="flex items-center shrink-0">
+        <a href="index.html" class="flex items-center shrink-0">
             <img
                 src="https://ik.imagekit.io/iuiy6mihw/saptshree/iwealth_logo.png"
-                alt="Saptshree iWealth"
-                class="h-[72px] md:h-[82px] w-auto object-contain">
+                alt="Saptshree iWealth - Financial Planning"
+                class="h-[78px] md:h-[88px] w-auto object-contain">
         </a>
 
-
         <!-- DESKTOP NAVIGATION -->
-        <nav class="hidden xl:flex items-center gap-5 2xl:gap-6">
+        <nav class="hidden xl:flex items-center gap-5 2xl:gap-7">
 
-            <a href="#about" class="nav-link">About Us</a>
+            <a href="index.html" class="nav-link text-[14px] 2xl:text-[15px]">
+                Home
+            </a>
 
-            <a href="#founder-story" class="nav-link">Our Founder</a>
+            <a href="about-us.html" class="nav-link text-[14px] 2xl:text-[15px]">
+                About Us
+            </a>
 
-            <a href="#milestones" class="nav-link">Our Journey</a>
+            <a href="services.html" class="nav-link text-[14px] 2xl:text-[15px]">
+                Services
+            </a>
 
-            <a href="#wealth-dimensions" class="nav-link">Wealth Philosophy</a>
+            <a href="#team" class="nav-link text-[14px] 2xl:text-[15px]">
+                Our Team
+            </a>
 
-            <a href="#services" class="nav-link">Services</a>
-
-            <a href="#team" class="nav-link">Our Team</a>
-
+            <!-- FINANCIAL CALCULATORS -->
+            <a href="financial-calculators.html"
+               class="nav-link text-[14px] 2xl:text-[15px] whitespace-nowrap">
+                Calculators
+            </a>
 
             <!-- MORE DROPDOWN -->
             <div class="nav-more relative">
 
-                <button type="button"
-                        class="nav-link flex items-center gap-2"
-                        aria-haspopup="true">
+                <button
+                    type="button"
+                    class="nav-link flex items-center gap-2 text-[14px] 2xl:text-[15px]"
+                    aria-haspopup="true">
+
                     More
-                    <i class="fa-solid fa-chevron-down text-[9px]"></i>
+                    <i class="fa-solid fa-chevron-down text-[10px]"></i>
+
                 </button>
 
                 <div class="nav-dropdown">
 
-                    <a href="#ceo-talk">
+                    <a href="index.html#wealth-dimensions">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        Wealth Philosophy
+                    </a>
+
+                    <a href="index.html#ceo-talk">
                         <i class="fa-solid fa-message"></i>
                         CEO Message
                     </a>
 
-                    <a href="#faq">
+                    <a href="index.html#faq">
                         <i class="fa-solid fa-circle-question"></i>
                         FAQs
                     </a>
 
-                    <a href="#testimonials">
+                    <a href="index.html#testimonials">
                         <i class="fa-solid fa-star"></i>
                         Client Reviews
                     </a>
@@ -454,18 +472,16 @@
 
             </div>
 
-
             <!-- CONTACT BUTTON -->
-            <a href="#contact"
-               class="inline-flex items-center gap-2 bg-brand-dark hover:bg-brand text-white text-xs font-bold px-5 py-3.5 rounded-md transition duration-300 whitespace-nowrap">
+            <a href="contact.html"
+               class="inline-flex items-center gap-3 bg-brand-dark hover:bg-brand text-white text-[13px] 2xl:text-sm font-bold px-5 2xl:px-7 py-4 rounded-md transition duration-300 whitespace-nowrap">
 
                 Let's Connect
-                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                <i class="fa-solid fa-arrow-right text-[11px]"></i>
 
             </a>
 
         </nav>
-
 
         <!-- MOBILE MENU BUTTON -->
         <button
@@ -474,7 +490,7 @@
             aria-label="Toggle navigation"
             aria-expanded="false"
             aria-controls="mobileMenu"
-            class="xl:hidden w-11 h-11 rounded-lg bg-brand-pale text-brand-dark text-lg flex items-center justify-center transition hover:bg-brand hover:text-white">
+            class="xl:hidden w-12 h-12 rounded-lg bg-brand-pale text-brand-dark text-xl flex items-center justify-center transition hover:bg-brand hover:text-white">
 
             <i class="fa-solid fa-bars"></i>
 
@@ -482,34 +498,21 @@
 
     </div>
 
-
     <!-- MOBILE / TABLET MENU -->
     <div id="mobileMenu"
-         class="hidden xl:hidden bg-white border-t border-purple-100 shadow-lg max-h-[calc(100vh-88px)] overflow-y-auto">
+         class="hidden xl:hidden bg-white border-t border-purple-100 shadow-lg max-h-[calc(100vh-96px)] overflow-y-auto">
 
-        <nav class="max-w-7xl mx-auto px-6 py-5 flex flex-col gap-1">
+        <nav class="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-2">
 
-            <a href="#about" class="mobile-nav-link mobile-link">
+            <a href="index.html" class="mobile-nav-link mobile-link">
+                Home
+            </a>
+
+            <a href="about-us.html" class="mobile-nav-link mobile-link">
                 About Us
             </a>
 
-            <a href="#founder-story" class="mobile-nav-link mobile-link">
-                Our Founder
-            </a>
-
-            <a href="#milestones" class="mobile-nav-link mobile-link">
-                Our Journey
-            </a>
-
-            <a href="#wealth-dimensions" class="mobile-nav-link mobile-link">
-                Wealth Philosophy
-            </a>
-
-            <a href="#ceo-talk" class="mobile-nav-link mobile-link">
-                CEO Message
-            </a>
-
-            <a href="#services" class="mobile-nav-link mobile-link">
+            <a href="services.html" class="mobile-nav-link mobile-link">
                 Services
             </a>
 
@@ -517,18 +520,38 @@
                 Our Team
             </a>
 
-            <a href="#faq" class="mobile-nav-link mobile-link">
+            <!-- FINANCIAL CALCULATORS -->
+            <a href="financial-calculators.html" class="mobile-nav-link mobile-link">
+                <i class="fa-solid fa-calculator mr-2 text-[#C49A45]"></i>
+                Financial Calculators
+            </a>
+
+            <!-- EXPLORE MORE -->
+            <div class="pt-4 pb-2">
+                <span class="text-[11px] font-bold uppercase tracking-[2px] text-brand-light px-3">
+                    Explore More
+                </span>
+            </div>
+
+            <a href="index.html#wealth-dimensions" class="mobile-nav-link mobile-link">
+                Wealth Philosophy
+            </a>
+
+            <a href="index.html#ceo-talk" class="mobile-nav-link mobile-link">
+                CEO Message
+            </a>
+
+            <a href="index.html#faq" class="mobile-nav-link mobile-link">
                 FAQs
             </a>
 
-            <a href="#testimonials" class="mobile-nav-link mobile-link">
+            <a href="index.html#testimonials" class="mobile-nav-link mobile-link">
                 Client Reviews
             </a>
 
-
             <!-- MOBILE CONTACT BUTTON -->
-            <a href="#contact"
-               class="bg-brand-dark hover:bg-brand text-white text-center py-3.5 rounded-lg text-sm font-bold mt-4 transition mobile-link">
+            <a href="contact.html"
+               class="bg-brand-dark hover:bg-brand text-white text-center py-4 rounded-lg text-sm font-bold mt-5 transition mobile-link">
 
                 Let's Connect
                 <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
@@ -544,158 +567,238 @@
 
 
 
-<!-- HERO -->
+
+<!-- HERO (CONTINUOUS AMBIENT IMAGE MOTION + LETTER-BY-LETTER HEADING) -->
 <section id="home" class="hero relative text-white pt-32 lg:pt-40 pb-20 lg:pb-28 overflow-hidden">
+
+    <style>
+        @keyframes heroFloatDrift {
+            0% {
+                transform: translate3d(0px, 0px, 0) scale(1);
+            }
+            33% {
+                transform: translate3d(-6px, -8px, 0) scale(1.03);
+            }
+            66% {
+                transform: translate3d(6px, -4px, 0) scale(1.045);
+            }
+            100% {
+                transform: translate3d(0px, 0px, 0) scale(1);
+            }
+        }
+
+        .hero-ambient-motion {
+            animation: heroFloatDrift 11s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-ambient-motion {
+                animation: none !important;
+            }
+        }
+    </style>
 
     <div class="hero-pattern absolute inset-0 pointer-events-none"></div>
 
-    <!-- Subtle Background Decoration -->
-    <div class="absolute -top-32 -left-32 w-80 h-80 bg-[#C49A45]/10 rounded-full blur-[100px] pointer-events-none"></div>
-    <div class="absolute bottom-0 right-0 w-72 h-72 bg-[#684780]/20 rounded-full blur-[100px] pointer-events-none"></div>
+    <!-- Ambient Depth Glows -->
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-[#C49A45]/12 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute -bottom-24 right-0 w-96 h-96 bg-[#684780]/25 rounded-full blur-[120px] pointer-events-none"></div>
 
     <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10">
 
-        <div class="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-12 items-center">
 
-            <!-- Hero Content -->
+            <!-- Left Column: Typewriter Editorial Typography + Value Pillars -->
             <div class="lg:col-span-7" data-aos="fade-right" data-aos-duration="1000">
 
-                <div class="flex items-center gap-3 mb-7" data-aos="fade-down" data-aos-delay="150">
-
-                    <span class="w-10 h-px bg-[#C49A45]"></span>
-
-                    <span class="text-[#D6B66F] text-[11px] tracking-[.22em] font-bold uppercase">
+                <!-- Eyebrow -->
+                <div class="flex items-center gap-3.5 mb-7" data-aos="fade-down" data-aos-delay="150">
+                    <span class="w-10 h-[1.5px] bg-gradient-to-r from-[#C49A45] to-[#E2C98F]"></span>
+                    <span class="text-[#D6B66F] text-[11px] sm:text-xs tracking-[.28em] font-bold uppercase">
                         A Journey Built on Trust Since 2005
                     </span>
-
                 </div>
 
-                <h1 class="font-display text-[38px] sm:text-5xl lg:text-[58px] leading-[1.13] font-extrabold tracking-tight max-w-3xl"
-                    data-aos="fade-up" data-aos-delay="250">
+                <!-- Letter-by-Letter Typewriter Display + Serif Headline -->
+                <h1 id="hero-type-heading"
+                    class="font-display text-[40px] sm:text-5xl lg:text-[62px] leading-[1.1] font-extrabold tracking-[-0.025em] max-w-3xl"
+                    aria-label="Financial Guidance. Lasting Relationships. A Secure Future.">
 
-                    Financial Guidance.
+                    <span class="block text-white min-h-[1.15em]" data-type-text="Financial Guidance."></span>
 
-                    <span class="serif italic font-semibold text-[#E2C98F] block">
-                        Lasting Relationships.
-                    </span>
+                    <span class="serif italic font-normal text-[#E2C98F] tracking-normal text-[42px] sm:text-[54px] lg:text-[66px] leading-[1.14] inline-block border-b border-[#C49A45]/40 pb-1 my-1 min-h-[1.2em]"
+                          data-type-text="Lasting Relationships."></span>
 
-                    <span class="block sm:whitespace-nowrap">
-                        A Secure Future.
-                    </span>
+                    <span class="block sm:whitespace-nowrap text-white/95 mt-1 min-h-[1.15em]"
+                          data-type-text="A Secure Future."></span>
+
+                    <span id="hero-type-caret"
+                          class="inline-block w-[3px] h-[0.82em] bg-[#E2C98F] align-middle ml-1 animate-pulse transition-opacity duration-300"
+                          aria-hidden="true"></span>
 
                 </h1>
 
                 <p class="text-white/75 text-sm sm:text-base leading-8 max-w-xl mt-7"
                    data-aos="fade-up" data-aos-delay="350">
-
                     At Saptshree iWealth, we provide personalised financial planning, wealth management, mutual fund guidance and insurance solutions with an approach rooted in trust, transparency and long-term relationships.
-
                 </p>
 
-                <p class="text-white/90 text-sm mt-5"
-                   data-aos="fade-up" data-aos-delay="450">
+                <!-- Founder Byline -->
+                <div class="mt-6 flex items-center gap-3 text-sm"
+                     data-aos="fade-up" data-aos-delay="450">
+                    <span class="text-[11px] uppercase tracking-[.2em] text-white/55 font-semibold">
+                        Founded by
+                    </span>
+                    <span class="serif italic text-lg sm:text-xl text-[#E2C98F] font-medium">
+                        Mrs. Reshma Dalvi
+                    </span>
+                </div>
 
-                    Founded by <strong class="text-white">Mrs. Reshma Dalvi</strong>
-
-                </p>
-
-                <!-- Buttons -->
+                <!-- Primary & Secondary CTAs -->
                 <div class="flex flex-wrap gap-4 mt-9"
                      data-aos="fade-up" data-aos-delay="550">
-
                     <a href="#services"
-                       class="inline-flex items-center gap-3 bg-[#C49A45] hover:bg-[#A98032] text-white px-7 py-4 rounded-md text-sm font-bold transition-all duration-300 shadow-lg">
-
+                       class="group inline-flex items-center gap-3 bg-[#C49A45] hover:bg-[#A98032] text-white px-7 py-4 rounded-md text-sm font-bold tracking-wide transition-all duration-300 shadow-lg shadow-[#C49A45]/20">
                         Explore Our Services
-
-                        <i class="fa-solid fa-arrow-right text-xs"></i>
-
+                        <i class="fa-solid fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
                     </a>
 
                     <a href="#founder-story"
-                       class="inline-flex items-center gap-3 border border-white/30 hover:bg-white hover:text-brand-dark px-7 py-4 rounded-md text-sm font-semibold transition-all duration-300">
-
+                       class="inline-flex items-center gap-3 border border-white/30 hover:bg-white hover:text-brand-dark px-7 py-4 rounded-md text-sm font-semibold tracking-wide transition-all duration-300">
                         Discover Our Story
-
                     </a>
-
                 </div>
 
-                <!-- Statistics -->
+                <!-- Animated Trust Counters -->
                 <div class="grid grid-cols-3 gap-4 sm:gap-6 border-t border-white/15 mt-12 pt-7 max-w-xl"
                      data-aos="fade-up" data-aos-delay="650">
-
                     <div>
-                        <p class="text-3xl sm:text-4xl font-display font-extrabold">2005</p>
-
-                        <p class="text-[10px] sm:text-xs text-white/55 mt-2">
+                        <p class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight text-[#E2C98F]">
+                            <span class="hero-counter" data-target="2005" data-start="1992">2005</span>
+                        </p>
+                        <p class="text-[10px] sm:text-xs uppercase tracking-[.16em] text-white/55 mt-2">
                             Journey Began
                         </p>
                     </div>
 
                     <div class="border-l border-white/15 pl-4 sm:pl-6">
-                        <p class="text-3xl sm:text-4xl font-display font-extrabold">1,000+</p>
-
-                        <p class="text-[10px] sm:text-xs text-white/55 mt-2">
+                        <p class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight">
+                            <span class="hero-counter" data-target="1000" data-start="0">1,000</span>+
+                        </p>
+                        <p class="text-[10px] sm:text-xs uppercase tracking-[.16em] text-white/55 mt-2">
                             Families Served
                         </p>
                     </div>
 
                     <div class="border-l border-white/15 pl-4 sm:pl-6">
-                        <p class="text-3xl sm:text-4xl font-display font-extrabold">5</p>
-
-                        <p class="text-[10px] sm:text-xs text-white/55 mt-2">
+                        <p class="text-3xl sm:text-4xl font-display font-extrabold tracking-tight">
+                            <span class="hero-counter" data-target="5" data-start="0">5</span>
+                        </p>
+                        <p class="text-[10px] sm:text-xs uppercase tracking-[.16em] text-white/55 mt-2">
                             Team Members
                         </p>
                     </div>
-
                 </div>
 
             </div>
 
-
-            <!-- Hero Image -->
+            <!-- Right Column: Interactive Glass Showcase Card with Continuously Moving Office Visual -->
             <div class="lg:col-span-5"
                  data-aos="fade-left"
-                 data-aos-duration="1200"
+                 data-aos-duration="1100"
                  data-aos-delay="300">
 
-                <div class="hero-photo max-w-lg mx-auto">
+                <div id="hero-tilt-card"
+                     class="max-w-md mx-auto relative transition-transform duration-300 ease-out will-change-transform">
 
-                    <div class="relative overflow-hidden rounded-sm bg-white/10">
+                    <!-- Ambient Gold & Plum Halo Behind Card -->
+                    <div class="absolute -inset-3 rounded-xl bg-gradient-to-tr from-[#C49A45]/25 via-transparent to-[#684780]/35 blur-xl opacity-80 pointer-events-none"></div>
 
-                        <img
-                            src="https://ik.imagekit.io/iuiy6mihw/saptshree/saptshree_iwealth_home.png"
-                            alt="Saptshree iWealth office"
-                            class="w-full h-auto min-h-[340px] sm:min-h-[430px] object-contain">
+                    <!-- Main Interactive Card -->
+                    <div class="relative rounded-xl border border-white/20 bg-gradient-to-b from-white/[0.10] to-brand-deep/90 backdrop-blur-md p-4 sm:p-5 shadow-2xl overflow-hidden">
 
-                        <div class="absolute bottom-0 left-0 right-0 z-10 bg-gradient-to-t from-brand-deep/95 via-brand-deep/65 to-transparent p-7">
+                        <!-- Top Card Header Bar -->
+                        <div class="flex items-center justify-between pb-3.5 mb-3.5 border-b border-white/15">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-[#C49A45] animate-pulse"></span>
+                                <span class="text-[10px] uppercase tracking-[.22em] text-[#E2C98F] font-bold">
+                                    Saptshree iWealth
+                                </span>
+                            </div>
 
-                            <span class="text-[#E2C98F] text-[10px] tracking-[.2em] uppercase font-bold">
-                                Our Philosophy
+                            <span class="text-[10px] uppercase tracking-[.18em] text-white/60 font-semibold">
+                                Est. 2005
                             </span>
+                        </div>
 
-                            <p class="serif text-2xl sm:text-3xl text-white mt-2 leading-snug">
-                                Relationships first.<br>
-                                Solutions with purpose.
-                            </p>
+                        <!-- Office Visual Stage with Continuous Motion -->
+                        <div class="relative rounded-lg overflow-hidden bg-brand-deep/60 border border-white/10">
+
+                            <div id="hero-motion-wrapper" class="hero-ambient-motion">
+                                <img
+                                    id="hero-showcase-img"
+                                    src="https://ik.imagekit.io/iuiy6mihw/saptshree/saptshree_iwealth_home.png"
+                                    alt="Saptshree iWealth office"
+                                    class="w-full h-auto min-h-[300px] sm:min-h-[360px] object-contain transition-transform duration-500 ease-out">
+                            </div>
+
+                            <!-- Dynamic Philosophy Overlay -->
+                            <div id="hero-overlay-text"
+                                 class="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-brand-deep via-brand-deep/85 to-transparent pt-12 pb-5 px-5 transition-opacity duration-200">
+
+                                <span id="hero-overlay-kicker"
+                                      class="text-[#E2C98F] text-[10px] tracking-[.24em] uppercase font-bold block">
+                                    Our Philosophy
+                                </span>
+
+                                <p id="hero-overlay-quote"
+                                   class="serif italic text-xl sm:text-2xl text-white mt-1 leading-snug">
+                                    “Relationships first.<br>
+                                    Solutions with purpose.”
+                                </p>
+
+                            </div>
 
                         </div>
 
+                        <!-- Interactive Pillar Switcher Tabs Inside Card -->
+                        <div class="mt-4">
+                            <div class="grid grid-cols-3 gap-1.5 bg-brand-deep/70 p-1 rounded-lg border border-white/10" role="tablist">
+                                <button type="button"
+                                        onclick="setHeroFocus('philosophy', this)"
+                                        class="hero-focus-btn py-2 px-2 rounded-md text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-[#C49A45] text-white transition-all duration-200 cursor-pointer">
+                                    Philosophy
+                                </button>
+
+                                <button type="button"
+                                        onclick="setHeroFocus('wealth', this)"
+                                        class="hero-focus-btn py-2 px-2 rounded-md text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-white/70 hover:text-white transition-all duration-200 cursor-pointer">
+                                    Wealth
+                                </button>
+
+                                <button type="button"
+                                        onclick="setHeroFocus('insurance', this)"
+                                        class="hero-focus-btn py-2 px-2 rounded-md text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-white/70 hover:text-white transition-all duration-200 cursor-pointer">
+                                    Insurance
+                                </button>
+                            </div>
+
+                            <!-- Dynamic Action Summary Row -->
+                            <div id="hero-card-detail"
+                                 class="mt-3.5 pt-3 border-t border-white/10 flex items-center justify-between gap-3 transition-opacity duration-200">
+                                <p id="hero-detail-text" class="text-xs text-white/75 leading-relaxed">
+                                    Guided by Mrs. Reshma Dalvi with transparent, family-first advice.
+                                </p>
+                                <a href="#services"
+                                   class="shrink-0 w-8 h-8 rounded-full border border-[#C49A45]/50 bg-[#C49A45]/15 hover:bg-[#C49A45] text-[#E2C98F] hover:text-white flex items-center justify-center transition-colors duration-200"
+                                   aria-label="Explore Services">
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                                </a>
+                            </div>
+                        </div>
+
                     </div>
-
-                </div>
-
-                <div class="mt-8 flex items-center justify-center gap-3 text-[10px] sm:text-xs text-white/65"
-                     data-aos="fade-up" data-aos-delay="500">
-
-                    <span class="w-8 h-px bg-[#C49A45]"></span>
-
-                    Wealth Management
-                    <span class="text-[#C49A45]">+</span>
-                    Insurance Solutions
-
-                    <span class="w-8 h-px bg-[#C49A45]"></span>
 
                 </div>
 
@@ -703,10 +806,190 @@
 
         </div>
 
+        <!-- Subtle Scroll-Down Prompt -->
+        <div class="mt-14 flex justify-center">
+            <a href="#services"
+               class="group inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[.24em] text-white/55 hover:text-[#E2C98F] transition-colors duration-300">
+                <span>Scroll to Explore</span>
+                <i class="fa-solid fa-chevron-down text-[10px] text-[#C49A45] transition-transform duration-300 group-hover:translate-y-1"></i>
+            </a>
+        </div>
+
     </div>
 </section>
 
+<script>
+    // Slower letter-by-letter typewriter animation for heading
+    (function typeHeadingLetters() {
+        const heading = document.getElementById("hero-type-heading");
+        const caret = document.getElementById("hero-type-caret");
+        if (!heading) return;
 
+        const lines = Array.from(heading.querySelectorAll("[data-type-text]"));
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (reducedMotion) {
+            lines.forEach((line, idx) => {
+                const text = line.dataset.typeText || "";
+                if (idx === lines.length - 1 && text.endsWith(".")) {
+                    line.innerHTML = `${text.slice(0, -1)}<span class="text-[#C49A45]">.</span>`;
+                } else {
+                    line.textContent = text;
+                }
+            });
+            if (caret) caret.style.display = "none";
+            return;
+        }
+
+        const charQueue = [];
+
+        lines.forEach((line, lineIdx) => {
+            const text = (line.dataset.typeText || "").trim();
+            const words = text.split(/\s+/);
+            line.innerHTML = "";
+
+            words.forEach((word, wIdx) => {
+                const wordWrapper = document.createElement("span");
+                wordWrapper.className = "inline-block whitespace-nowrap";
+                line.appendChild(wordWrapper);
+
+                for (let c = 0; c < word.length; c++) {
+                    const ch = word[c];
+                    const charSpan = document.createElement("span");
+                    const isFinalPeriod = (lineIdx === lines.length - 1 && wIdx === words.length - 1 && c === word.length - 1 && ch === ".");
+                    const isEndOfLine = (wIdx === words.length - 1 && c === word.length - 1);
+
+                    charSpan.textContent = ch;
+                    charSpan.className = isFinalPeriod ? "hidden text-[#C49A45]" : "hidden";
+
+                    wordWrapper.appendChild(charSpan);
+                    charQueue.push({ line, charSpan, isEndOfLine });
+                }
+
+                if (wIdx < words.length - 1) {
+                    const spaceSpan = document.createElement("span");
+                    spaceSpan.innerHTML = "&nbsp;";
+                    spaceSpan.className = "hidden";
+                    line.appendChild(spaceSpan);
+                    charQueue.push({ line, charSpan: spaceSpan, isEndOfLine: false });
+                }
+            });
+        });
+
+        let i = 0;
+        const letterSpeed = 75;
+        const linePause = 280;
+
+        function typeNextChar() {
+            if (i >= charQueue.length) {
+                setTimeout(() => {
+                    if (caret) caret.style.opacity = "0";
+                }, 900);
+                return;
+            }
+
+            const { line, charSpan, isEndOfLine } = charQueue[i];
+            if (caret && caret.parentNode !== line) {
+                line.appendChild(caret);
+            }
+
+            charSpan.classList.remove("hidden");
+            i++;
+            setTimeout(typeNextChar, isEndOfLine ? linePause : letterSpeed);
+        }
+
+        setTimeout(typeNextChar, 320);
+    })();
+
+    // Interactive Card Switcher
+    const heroFocusStates = {
+        philosophy: {
+            kicker: "Our Philosophy",
+            quote: "“Relationships first.<br>Solutions with purpose.”",
+            detail: "Guided by Mrs. Reshma Dalvi with transparent, family-first advice.",
+            scale: "scale(1)"
+        },
+        wealth: {
+            kicker: "Wealth & Mutual Funds",
+            quote: "“Disciplined investing.<br>Steady long-term growth.”",
+            detail: "Goal-aligned SIPs and mutual fund portfolios built for every milestone.",
+            scale: "scale(1.04)"
+        },
+        insurance: {
+            kicker: "Insurance Solutions",
+            quote: "“Complete protection.<br>Peace of mind for family.”",
+            detail: "Right-sized life and health coverage so your loved ones stay secure.",
+            scale: "scale(1.02)"
+        }
+    };
+
+    function setHeroFocus(mode, btn) {
+        const state = heroFocusStates[mode];
+        const img = document.getElementById("hero-showcase-img");
+        const overlay = document.getElementById("hero-overlay-text");
+        const detailBox = document.getElementById("hero-card-detail");
+
+        document.querySelectorAll(".hero-focus-btn").forEach(el => {
+            el.classList.remove("bg-[#C49A45]", "text-white", "font-bold");
+            el.classList.add("text-white/70", "font-semibold");
+        });
+        btn.classList.remove("text-white/70", "font-semibold");
+        btn.classList.add("bg-[#C49A45]", "text-white", "font-bold");
+
+        overlay.style.opacity = "0.25";
+        detailBox.style.opacity = "0.25";
+        if (img) img.style.transform = state.scale;
+
+        setTimeout(() => {
+            document.getElementById("hero-overlay-kicker").textContent = state.kicker;
+            document.getElementById("hero-overlay-quote").innerHTML = state.quote;
+            document.getElementById("hero-detail-text").textContent = state.detail;
+            overlay.style.opacity = "1";
+            detailBox.style.opacity = "1";
+        }, 150);
+    }
+
+    // Animated Trust Counters
+    document.addEventListener("DOMContentLoaded", () => {
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        document.querySelectorAll(".hero-counter").forEach(counter => {
+            const target = parseInt(counter.dataset.target, 10);
+            const start = parseInt(counter.dataset.start || "0", 10);
+            if (reducedMotion) {
+                counter.textContent = target >= 1000 ? target.toLocaleString("en-IN") : target;
+                return;
+            }
+            const duration = 1500;
+            const startTime = performance.now();
+
+            function update(now) {
+                const progress = Math.min((now - startTime) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = Math.floor(start + (target - start) * eased);
+                counter.textContent = target >= 1000 ? current.toLocaleString("en-IN") : current;
+                if (progress < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+        });
+    });
+
+    // Subtle Pointer Tilt on Showcase Card
+    (function initHeroTilt() {
+        const card = document.getElementById("hero-tilt-card");
+        if (!card || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        card.addEventListener("mousemove", (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `perspective(1000px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+            card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+        });
+    })();
+</script>
 
 
 <!-- INTRODUCTION STRIP -->
@@ -1167,7 +1450,7 @@
                         "Beyond Money. Building the Seven Dimensions of Wealth."
                     </p>
 
-                    <a href="#contact"
+                    <a href="/contact.html"
                        class="inline-flex items-center gap-3 mt-5
                               bg-brand-dark hover:bg-brand text-white
                               px-6 py-3.5 rounded-md text-xs font-bold
@@ -2305,7 +2588,7 @@
                 <p class="text-muted text-sm leading-7 mt-5">
                     Find answers to common questions about our financial planning, mutual fund guidance and insurance services.
                 </p>
-                <a href="#contact" class="inline-flex items-center gap-3 bg-brand-dark text-white px-6 py-3.5 rounded-md text-xs font-bold mt-7 hover:bg-brand transition">
+                <a href="/contact.html" class="inline-flex items-center gap-3 bg-brand-dark text-white px-6 py-3.5 rounded-md text-xs font-bold mt-7 hover:bg-brand transition">
                     Ask Us a Question <i class="fa-solid fa-arrow-right"></i>
                 </a>
             </div>
@@ -2714,225 +2997,90 @@
 </script>
 
 
-<!-- CONTACT -->
-<section id="contact" class="py-20 lg:py-28 bg-white relative overflow-hidden">
+<!-- PREMIUM CONTACT CTA -->
+<section class="relative py-20 lg:py-24 bg-white overflow-hidden">
 
     <div class="max-w-7xl mx-auto px-5 lg:px-8">
 
-        <div class="grid lg:grid-cols-12 gap-12 items-start">
+        <!-- CTA CARD -->
+        <div class="relative bg-[#E9E1EF] border border-[#DED2E6] rounded-2xl px-6 py-12 sm:px-12 lg:px-16 lg:py-14 overflow-hidden"
+             data-aos="fade-up">
 
-            <!-- CONTACT INFORMATION -->
-            <div class="lg:col-span-5" data-aos="fade-right">
+            <!-- DECORATIVE ELEMENTS -->
+            <div class="absolute -top-24 -right-20 w-72 h-72 bg-[#8B6BA0]/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 left-1/3 w-64 h-64 bg-[#C49A45]/10 rounded-full blur-3xl pointer-events-none"></div>
 
-                <span class="section-label">Let's Start a Conversation</span>
+            <div class="relative z-10 grid lg:grid-cols-12 gap-10 items-center">
 
-                <h2 class="font-display text-3xl sm:text-4xl lg:text-[42px] text-brand-dark font-extrabold leading-tight mt-5">
-                    We're Here to Help You Take the Next Step.
-                </h2>
+                <!-- CTA CONTENT -->
+                <div class="lg:col-span-8">
 
-                <p class="text-muted text-sm leading-7 mt-5">
-                    Whether you need guidance on financial planning, mutual funds, wealth creation or insurance, connect with Saptshree iWealth to discuss your requirements.
-                </p>
+                    <span class="inline-flex items-center gap-2 text-[#A98032] text-[10px] font-bold uppercase tracking-[.22em]">
+                        <span class="w-7 h-[2px] bg-[#C49A45]"></span>
+                        Let's Connect
+                    </span>
 
-                <div class="mt-9 space-y-7">
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-[42px] text-[#352044] font-extrabold leading-tight mt-5">
+                        Let's Take the Next Step
+                        <span class="text-[#684780]">Towards Your Financial Goals.</span>
+                    </h2>
 
-                    <!-- OFFICE -->
-                    <div class="flex gap-4" data-aos="fade-up" data-aos-delay="100">
-
-                        <div class="w-11 h-11 rounded-full bg-brand-pale text-brand flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-location-dot"></i>
-                        </div>
-
-                        <div>
-                            <h3 class="text-sm font-bold text-brand-dark">Our Office</h3>
-                            <p class="text-xs text-muted leading-6 mt-1">
-                                Kandivali West, Mumbai, Maharashtra
-                            </p>
-                        </div>
-
-                    </div>
-
-                    <!-- CONSULTATION HOURS -->
-                    <div class="flex gap-4" data-aos="fade-up" data-aos-delay="200">
-
-                        <div class="w-11 h-11 rounded-full bg-[#F0EAF5] text-brand flex items-center justify-center shrink-0">
-                            <i class="fa-regular fa-clock"></i>
-                        </div>
-
-                        <div>
-                            <h3 class="text-sm font-bold text-brand-dark">Consultation Hours</h3>
-
-                            <p class="text-sm text-brand font-extrabold mt-1">
-                                10:00 AM – 7:00 PM
-                            </p>
-
-                            <p class="text-xs text-muted mt-1">
-                                By appointment only
-                            </p>
-
-                            <p class="text-[10px] text-muted mt-1">
-                                Please schedule your appointment before visiting.
-                            </p>
-                        </div>
-
-                    </div>
-
-                    <!-- SERVICE AREAS -->
-                    <div class="flex gap-4" data-aos="fade-up" data-aos-delay="300">
-
-                        <div class="w-11 h-11 rounded-full bg-brand-pale text-brand flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-chart-line"></i>
-                        </div>
-
-                        <div>
-                            <h3 class="text-sm font-bold text-brand-dark">Our Services</h3>
-                            <p class="text-xs text-muted leading-6 mt-1">
-                                Financial planning, mutual funds, wealth creation, wealth protection, income generation, life insurance, health insurance and general insurance.
-                            </p>
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- PERSONAL APPROACH -->
-                <div class="bg-brand-dark text-white p-6 mt-10 rounded-xl"
-                     data-aos="zoom-in-up" data-aos-delay="200">
-
-                    <p class="text-[#C49A45] text-[10px] uppercase font-bold tracking-[.2em]">
-                        A Personal Approach
+                    <p class="text-[#716A76] text-sm leading-7 mt-5 max-w-2xl">
+                        Every financial journey is different. Connect with Saptshree iWealth
+                        to discuss your requirements and explore financial planning solutions
+                        aligned with your goals and priorities.
                     </p>
 
-                    <p class="serif italic text-xl leading-relaxed mt-3">
-                        Every requirement deserves attention. Every relationship deserves trust.
-                    </p>
+                    <!-- TRUST POINTS -->
+                    <div class="flex flex-wrap gap-x-6 gap-y-3 mt-7">
 
-                </div>
-
-            </div>
-
-
-            <!-- ENQUIRY FORM -->
-            <div class="lg:col-span-7" data-aos="fade-left" data-aos-delay="150">
-
-                <div class="bg-[#F0EAF5] border border-[#E4D9EA] p-6 sm:p-10 rounded-xl">
-
-                    <div class="mb-8" data-aos="fade-up">
-
-                        <span class="text-brand text-[10px] font-bold uppercase tracking-[.2em]">
-                            Send An Enquiry
+                        <span class="flex items-center gap-2 text-xs font-semibold text-[#684780]">
+                            <i class="fa-solid fa-circle-check text-[#A98032]"></i>
+                            Personalised Guidance
                         </span>
 
-                        <h3 class="font-display text-2xl font-extrabold text-brand-dark mt-2">
-                            How Can We Assist You?
-                        </h3>
+                        <span class="flex items-center gap-2 text-xs font-semibold text-[#684780]">
+                            <i class="fa-solid fa-circle-check text-[#A98032]"></i>
+                            Goal-Oriented Planning
+                        </span>
 
-                        <p class="text-xs text-muted mt-2">
-                            Share a few details and continue your enquiry through WhatsApp.
-                        </p>
+                        <span class="flex items-center gap-2 text-xs font-semibold text-[#684780]">
+                            <i class="fa-solid fa-circle-check text-[#A98032]"></i>
+                            Long-Term Perspective
+                        </span>
 
                     </div>
 
-                    <form id="enquiryForm" class="space-y-5">
+                </div>
 
-                        <!-- NAME & PHONE -->
-                        <div class="grid sm:grid-cols-2 gap-5" data-aos="fade-up" data-aos-delay="100">
+                <!-- CTA ACTION CARD -->
+                <div class="lg:col-span-4 flex lg:justify-end"
+                     data-aos="fade-left"
+                     data-aos-delay="150">
 
-                            <div>
-                                <label for="clientName" class="block text-xs font-bold text-brand-dark mb-2">
-                                    Full Name *
-                                </label>
+                    <div class="w-full lg:max-w-[260px] bg-white border border-[#E9E1EF] rounded-xl p-7 text-center shadow-sm">
 
-                                <input type="text" id="clientName" name="name"
-                                       class="form-input"
-                                       placeholder="Enter your name" required>
-                            </div>
-
-                            <div>
-                                <label for="clientPhone" class="block text-xs font-bold text-brand-dark mb-2">
-                                    Mobile Number *
-                                </label>
-
-                                <input type="tel" id="clientPhone" name="phone"
-                                       class="form-input"
-                                       placeholder="Enter mobile number"
-                                       pattern="[0-9+\-\s]{10,16}"
-                                       title="Please enter a valid contact number"
-                                       required>
-                            </div>
-
+                        <div class="w-14 h-14 mx-auto rounded-full bg-[#F8F0DF] text-[#A98032] flex items-center justify-center text-xl">
+                            <i class="fa-regular fa-comments"></i>
                         </div>
 
-                        <!-- SERVICE SELECT -->
-                        <div data-aos="fade-up" data-aos-delay="150">
+                        <h3 class="text-[#352044] font-bold text-lg mt-5">
+                            Have a Question?
+                        </h3>
 
-                            <label for="serviceSelect" class="block text-xs font-bold text-brand-dark mb-2">
-                                Service Required *
-                            </label>
+                        <p class="text-[#716A76] text-xs leading-6 mt-2">
+                            We're here to understand your requirements and help you get started.
+                        </p>
 
-                            <select id="serviceSelect" name="service" class="form-input" required>
+                        <a href="contact.html"
+                           class="inline-flex w-full items-center justify-center gap-3 mt-6 bg-[#352044] hover:bg-[#684780] text-white px-5 py-4 rounded-md text-sm font-bold transition duration-300">
 
-                                <option value="">Select a service</option>
-
-                                <optgroup label="Wealth & Financial Planning">
-                                    <option value="Mutual Funds">Mutual Funds & Wealth Planning</option>
-                                    <option value="Goal-Based Financial Planning">Goal-Based Financial Planning</option>
-                                    <option value="Wealth Creation">Wealth Creation</option>
-                                    <option value="Wealth Protection">Wealth Protection</option>
-                                    <option value="Wealth Progression">Wealth Progression</option>
-                                    <option value="Income Generation">Income Generation</option>
-                                    <option value="Intergenerational Wealth Planning">Intergenerational Wealth Planning</option>
-                                </optgroup>
-
-                                <optgroup label="Insurance & Protection">
-                                    <option value="Life Insurance">Life Insurance</option>
-                                    <option value="Health Insurance">Health Insurance</option>
-                                    <option value="General Insurance">General Insurance</option>
-                                    <option value="Vehicle Insurance">Two-Wheeler & Four-Wheeler Insurance</option>
-                                </optgroup>
-
-                                <option value="Other Enquiry">Other Enquiry</option>
-
-                            </select>
-
-                        </div>
-
-                        <!-- MESSAGE -->
-                        <div data-aos="fade-up" data-aos-delay="200">
-
-                            <label for="clientMessage" class="block text-xs font-bold text-brand-dark mb-2">
-                                Your Message
-                            </label>
-
-                            <textarea id="clientMessage" name="message"
-                                      rows="4"
-                                      class="form-input resize-none"
-                                      placeholder="Tell us a little about your requirement..."></textarea>
-
-                        </div>
-
-                        <!-- SUBMIT BUTTON -->
-                        <button type="submit"
-                                class="w-full bg-brand-dark hover:bg-brand text-white py-4 px-6 rounded-md text-sm font-bold flex items-center justify-center gap-3 transition"
-                                data-aos="fade-up" data-aos-delay="250">
-
-                            <i class="fa-brands fa-whatsapp text-lg text-[#B7D29A]"></i>
-
-                            Send Enquiry on WhatsApp
-
+                            Contact Us
                             <i class="fa-solid fa-arrow-right text-xs"></i>
 
-                        </button>
+                        </a>
 
-                        <p class="text-[10px] text-muted leading-5" data-aos="fade-up" data-aos-delay="300">
-                            By submitting, you will be redirected to WhatsApp with your enquiry details. Please review the message before sending.
-                        </p>
-
-                        <p id="formFeedback" class="hidden bg-leaf-pale text-leaf-dark p-3 text-xs rounded-md">
-                            Opening WhatsApp with your enquiry.
-                        </p>
-
-                    </form>
+                    </div>
 
                 </div>
 
@@ -2943,7 +3091,6 @@
     </div>
 
 </section>
-
 
 
 
@@ -3274,7 +3421,6 @@
 
 
 
-
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -3415,20 +3561,18 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 
-
-
-
-<!-- MOBILE NAVBAR SCRIPT -->
+<!-- MOBILE NAVBAR AUTO-CLOSE ON SCROLL DOWN -->
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
     const mobileMenu = document.getElementById('mobileMenu');
     const menuBtn = document.getElementById('menuBtn');
 
-    // Prevent errors if navbar elements are missing
     if (!mobileMenu || !menuBtn) return;
 
     const menuIcon = menuBtn.querySelector('i');
+
+    let lastScrollY = window.scrollY;
 
     // Close mobile navbar
     function closeMobileMenu() {
@@ -3440,7 +3584,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Open and close mobile navbar
+    // Toggle mobile navbar
     function toggleMobileMenu() {
 
         const isOpen = !mobileMenu.classList.contains('hidden');
@@ -3457,24 +3601,32 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Hamburger button click
+    // Hamburger button
     menuBtn.addEventListener('click', toggleMobileMenu);
 
-    // Close menu after clicking any navigation link
+    // Close after clicking navigation links
     document.querySelectorAll('.mobile-link').forEach(function (link) {
         link.addEventListener('click', closeMobileMenu);
     });
 
-    // Close menu when scrolling on mobile/tablet
+    // Auto-close when scrolling DOWN on mobile/tablet
     window.addEventListener('scroll', function () {
 
-        if (window.innerWidth < 1280 && window.scrollY > 0) {
+        const currentScrollY = window.scrollY;
+
+        if (
+            window.innerWidth < 1280 &&
+            currentScrollY > lastScrollY &&
+            currentScrollY > 80
+        ) {
             closeMobileMenu();
         }
 
+        lastScrollY = currentScrollY;
+
     }, { passive: true });
 
-    // Close menu when switching to desktop
+    // Close when switching to desktop
     window.addEventListener('resize', function () {
 
         if (window.innerWidth >= 1280) {
@@ -3485,10 +3637,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
 });
 </script>
-
-
-
-
 
 
 

@@ -1,0 +1,1813 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Services | Saptshree iWealth – Financial Planning & Wealth Management</title>
+
+    <meta name="description" content="Explore Saptshree iWealth services including mutual fund guidance, goal-based financial planning, wealth management and insurance solutions.">
+
+    <meta name="keywords" content="Saptshree iWealth services, mutual funds, wealth planning, financial planning, life insurance, health insurance, general insurance, second generation wealth planning">
+
+    <meta name="author" content="Saptshree iWealth">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#352044">
+
+    <link rel="canonical" href="https://saptshreeiwealth.vercel.app/services.html">
+
+    <meta property="og:title" content="Our Services | Saptshree iWealth">
+    <meta property="og:description" content="Explore financial planning, mutual fund guidance and insurance solutions with Saptshree iWealth.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://saptshreeiwealth.vercel.app/services.html">
+    <meta property="og:image" content="https://ik.imagekit.io/iuiy6mihw/saptshree/saptshree_iwealth_home.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            DEFAULT: '#684780',
+                            dark: '#352044',
+                            deep: '#281832',
+                            light: '#8B6BA0',
+                            pale: '#F0EAF5',
+                            soft: '#FAF8FC'
+                        },
+                        leaf: {
+                            DEFAULT: '#7C9D59',
+                            dark: '#607D3F',
+                            pale: '#EEF3E7'
+                        },
+                        ink: '#29232D',
+                        muted: '#716A76'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif']
+                    },
+                    boxShadow: {
+                        soft: '0 15px 45px rgba(53,32,68,.08)',
+                        card: '0 12px 35px rgba(53,32,68,.07)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+:root {
+    --purple: #684780;
+    --dark: #352044;
+    --green: #C49A45;
+    --lavender: #F0EAF5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #29232D;
+    background: #FAF8FC;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.serif {
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+.section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .19em;
+    text-transform: uppercase;
+}
+
+.section-label::before {
+    content: "";
+    height: 2px;
+    width: 25px;
+    background: var(--green);
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: rgba(255,255,255,.96);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(104,71,128,.10);
+    transition: box-shadow .3s ease;
+}
+
+.navbar.scrolled {
+    box-shadow: 0 8px 30px rgba(53,32,68,.08);
+}
+
+.nav-link {
+    color: #514858;
+    font-size: 13px;
+    font-weight: 600;
+    transition: color .2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--green);
+}
+
+.nav-more {
+    position: relative;
+}
+
+.nav-dropdown {
+    position: absolute;
+    top: calc(100% + 18px);
+    right: 0;
+    width: 205px;
+    padding: 9px;
+    background: #fff;
+    border: 1px solid #E9E1EF;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(53,32,68,.13);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: all .25s ease;
+    z-index: 100;
+}
+
+.nav-more:hover .nav-dropdown,
+.nav-more:focus-within .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.nav-dropdown a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px;
+    border-radius: 7px;
+    color: #514858;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all .2s ease;
+}
+
+.nav-dropdown a i {
+    color: #C49A45;
+    width: 15px;
+    text-align: center;
+}
+
+.nav-dropdown a:hover {
+    background: #F0EAF5;
+    color: #684780;
+}
+
+.mobile-nav-link {
+    display: block;
+    padding: 13px 10px;
+    color: #514858;
+    font-size: 13px;
+    font-weight: 600;
+    border-bottom: 1px solid #F0EAF5;
+    transition: all .2s ease;
+}
+
+.mobile-nav-link:hover {
+    color: #684780;
+    background: #FAF8FC;
+    padding-left: 16px;
+}
+
+/* SERVICES HERO */
+
+.services-hero {
+    position: relative;
+    background:
+        radial-gradient(circle at 88% 15%, rgba(196,154,69,.14), transparent 27%),
+        radial-gradient(circle at 5% 90%, rgba(139,107,160,.12), transparent 30%),
+        #FAF8FC;
+    overflow: hidden;
+}
+
+.hero-circle {
+    position: absolute;
+    border: 1px solid rgba(104,71,128,.10);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* INTRO HIGHLIGHTS */
+
+.service-highlight {
+    background: white;
+    border: 1px solid #EDE7F1;
+    transition: .3s ease;
+}
+
+.service-highlight:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(53,32,68,.08);
+}
+
+.service-highlight-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    background: var(--lavender);
+    color: var(--purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+/* SERVICE CARDS */
+
+.service-card {
+    position: relative;
+    height: 100%;
+    padding: 32px;
+    background: white;
+    border: 1px solid #EDE7F1;
+    border-radius: 13px;
+    transition: all .35s ease;
+    overflow: hidden;
+}
+
+.service-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: var(--green);
+    transition: width .35s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    border-color: #D9CBE3;
+    box-shadow: 0 18px 40px rgba(53,32,68,.09);
+}
+
+.service-card:hover::before {
+    width: 100%;
+}
+
+.service-icon {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: var(--lavender);
+    color: var(--purple);
+    font-size: 21px;
+    margin-bottom: 25px;
+    transition: all .3s ease;
+}
+
+.service-card:hover .service-icon {
+    background: var(--purple);
+    color: white;
+}
+
+.service-card h3 {
+    color: var(--dark);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px;
+    line-height: 1.4;
+    font-weight: 700;
+    margin-bottom: 13px;
+}
+
+.service-card p {
+    color: #716A76;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.service-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 23px;
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: 700;
+    transition: .3s ease;
+}
+
+.service-card-link:hover {
+    color: #A98032;
+    gap: 14px;
+}
+
+/* FEATURED SERVICE */
+
+.featured-service {
+    background: #F0EAF5;
+    position: relative;
+    overflow: hidden;
+}
+
+.featured-number {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(75px, 12vw, 145px);
+    line-height: 1;
+    color: rgba(104,71,128,.08);
+    font-weight: 700;
+}
+
+/* PROCESS */
+
+.process-section {
+    background: var(--dark);
+}
+
+.process-card {
+    position: relative;
+    padding: 27px;
+    border: 1px solid rgba(255,255,255,.13);
+    background: rgba(255,255,255,.045);
+    height: 100%;
+    transition: .3s ease;
+}
+
+.process-card:hover {
+    background: rgba(255,255,255,.09);
+    transform: translateY(-5px);
+    border-color: rgba(196,154,69,.5);
+}
+
+.process-number {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(196,154,69,.7);
+    color: #E2C98F;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+/* SERVICE CATEGORIES */
+
+.category-card {
+    background: #fff;
+    border: 1px solid #EDE7F1;
+    padding: 26px;
+    height: 100%;
+    transition: .3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 35px rgba(53,32,68,.07);
+}
+
+.category-card i {
+    color: var(--green);
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+/* CTA */
+
+.service-cta {
+    background:
+        radial-gradient(circle at 90% 10%, rgba(196,154,69,.20), transparent 28%),
+        linear-gradient(120deg, #281832, #503762);
+    position: relative;
+    overflow: hidden;
+}
+
+.service-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 26px;
+    background: #C49A45;
+    color: white;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s ease;
+}
+
+.service-button:hover {
+    background: #A98032;
+    transform: translateY(-2px);
+}
+
+/* FLOATING BUTTONS */
+
+.wa-float {
+    position: fixed;
+    z-index: 80;
+    bottom: 24px;
+    right: 24px;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #25D366;
+    color: white;
+    font-size: 26px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.15);
+    transition: transform .25s ease;
+}
+
+.wa-float:hover {
+    transform: translateY(-4px);
+}
+
+.back-top {
+    position: fixed;
+    z-index: 79;
+    right: 31px;
+    bottom: 91px;
+    width: 42px;
+    height: 42px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #352044;
+    color: white;
+    box-shadow: 0 5px 18px rgba(53,32,68,.2);
+}
+
+.back-top.show {
+    display: flex;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1279px) {
+    .nav-link {
+        font-size: 12px;
+    }
+}
+
+@media(max-width: 768px) {
+    .service-card {
+        padding: 27px;
+    }
+
+    .service-card h3 {
+        font-size: 21px;
+    }
+}
+
+@media(max-width: 640px) {
+    .wa-float {
+        right: 17px;
+        bottom: 18px;
+    }
+
+    .back-top {
+        right: 24px;
+        bottom: 82px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body id="top">
+
+
+<!-- ==========================================
+     PREMIUM RESPONSIVE MULTI-PAGE NAVBAR
+=========================================== -->
+
+<header id="navbar" class="navbar fixed top-0 left-0 w-full z-50">
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 h-[96px] flex items-center justify-between">
+
+        <!-- LOGO -->
+        <a href="index.html" class="flex items-center shrink-0">
+            <img
+                src="https://ik.imagekit.io/iuiy6mihw/saptshree/iwealth_logo.png"
+                alt="Saptshree iWealth - Financial Planning"
+                class="h-[78px] md:h-[88px] w-auto object-contain">
+        </a>
+
+        <!-- DESKTOP NAVIGATION -->
+        <nav class="hidden xl:flex items-center gap-5 2xl:gap-7">
+
+            <a href="index.html" class="nav-link text-[14px] 2xl:text-[15px]">
+                Home
+            </a>
+
+            <a href="about-us.html" class="nav-link text-[14px] 2xl:text-[15px]">
+                About Us
+            </a>
+
+            <a href="services.html" class="nav-link text-[14px] 2xl:text-[15px]">
+                Services
+            </a>
+
+            <a href="index.html#team" class="nav-link text-[14px] 2xl:text-[15px]">
+                Our Team
+            </a>
+
+            <!-- FINANCIAL CALCULATORS -->
+            <a href="financial-calculators.html"
+               class="nav-link text-[14px] 2xl:text-[15px] whitespace-nowrap">
+                Calculators
+            </a>
+
+            <!-- MORE DROPDOWN -->
+            <div class="nav-more relative">
+
+                <button
+                    type="button"
+                    class="nav-link flex items-center gap-2 text-[14px] 2xl:text-[15px]"
+                    aria-haspopup="true">
+
+                    More
+                    <i class="fa-solid fa-chevron-down text-[10px]"></i>
+
+                </button>
+
+                <div class="nav-dropdown">
+
+                    <a href="index.html#wealth-dimensions">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        Wealth Philosophy
+                    </a>
+
+                    <a href="index.html#ceo-talk">
+                        <i class="fa-solid fa-message"></i>
+                        CEO Message
+                    </a>
+
+                    <a href="index.html#faq">
+                        <i class="fa-solid fa-circle-question"></i>
+                        FAQs
+                    </a>
+
+                    <a href="index.html#testimonials">
+                        <i class="fa-solid fa-star"></i>
+                        Client Reviews
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- CONTACT BUTTON -->
+            <a href="contact.html"
+               class="inline-flex items-center gap-3 bg-brand-dark hover:bg-brand text-white text-[13px] 2xl:text-sm font-bold px-5 2xl:px-7 py-4 rounded-md transition duration-300 whitespace-nowrap">
+
+                Let's Connect
+                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+
+            </a>
+
+        </nav>
+
+        <!-- MOBILE MENU BUTTON -->
+        <button
+            id="menuBtn"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+            class="xl:hidden w-12 h-12 rounded-lg bg-brand-pale text-brand-dark text-xl flex items-center justify-center transition hover:bg-brand hover:text-white">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+    </div>
+
+    <!-- MOBILE / TABLET MENU -->
+    <div id="mobileMenu"
+         class="hidden xl:hidden bg-white border-t border-purple-100 shadow-lg max-h-[calc(100vh-96px)] overflow-y-auto">
+
+        <nav class="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-2">
+
+            <a href="index.html" class="mobile-nav-link mobile-link">
+                Home
+            </a>
+
+            <a href="about-us.html" class="mobile-nav-link mobile-link">
+                About Us
+            </a>
+
+            <a href="services.html" class="mobile-nav-link mobile-link">
+                Services
+            </a>
+
+            <a href="index.html#team" class="mobile-nav-link mobile-link">
+                Our Team
+            </a>
+
+            <!-- FINANCIAL CALCULATORS -->
+            <a href="financial-calculators.html" class="mobile-nav-link mobile-link">
+                <i class="fa-solid fa-calculator mr-2 text-[#C49A45]"></i>
+                Financial Calculators
+            </a>
+
+            <!-- EXPLORE MORE -->
+            <div class="pt-4 pb-2">
+                <span class="text-[11px] font-bold uppercase tracking-[2px] text-brand-light px-3">
+                    Explore More
+                </span>
+            </div>
+
+            <a href="index.html#wealth-dimensions" class="mobile-nav-link mobile-link">
+                Wealth Philosophy
+            </a>
+
+            <a href="index.html#ceo-talk" class="mobile-nav-link mobile-link">
+                CEO Message
+            </a>
+
+            <a href="index.html#faq" class="mobile-nav-link mobile-link">
+                FAQs
+            </a>
+
+            <a href="index.html#testimonials" class="mobile-nav-link mobile-link">
+                Client Reviews
+            </a>
+
+            <!-- MOBILE CONTACT BUTTON -->
+            <a href="contact.html"
+               class="bg-brand-dark hover:bg-brand text-white text-center py-4 rounded-lg text-sm font-bold mt-5 transition mobile-link">
+
+                Let's Connect
+                <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+
+<!-- ==========================================
+     SERVICES HERO
+=========================================== -->
+
+<section class="services-hero pt-36 lg:pt-44 pb-20 lg:pb-24">
+
+    <div class="hero-circle w-[420px] h-[420px] -top-44 -right-24"></div>
+    <div class="hero-circle w-[300px] h-[300px] -top-28 -right-10"></div>
+    <div class="absolute -bottom-20 -left-20 w-72 h-72 bg-brand-pale rounded-full blur-3xl opacity-70"></div>
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10">
+
+        <div class="max-w-4xl mx-auto text-center" data-aos="fade-up">
+
+            <div class="inline-flex items-center gap-3 px-4 py-2 bg-white border border-purple-100 rounded-full shadow-sm mb-8">
+
+                <span class="w-2 h-2 rounded-full bg-[#C49A45]"></span>
+
+                <span class="text-[10px] sm:text-xs font-bold uppercase tracking-[.18em] text-brand-dark">
+                    Our Financial Services
+                </span>
+
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[64px] font-extrabold text-brand-dark leading-[1.13] tracking-tight">
+
+                Financial Solutions
+
+                <span class="serif italic font-semibold text-brand block mt-3">
+                    Designed Around Your Goals.
+                </span>
+
+            </h1>
+
+            <p class="text-muted text-sm sm:text-base leading-8 max-w-2xl mx-auto mt-8">
+
+                Every financial journey is different. Explore our range of financial planning, mutual fund and insurance-related services designed to address different needs and priorities.
+
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-4 mt-9">
+
+                <a href="#our-services"
+                   class="inline-flex items-center gap-3 bg-brand-dark hover:bg-brand text-white px-7 py-4 rounded-md text-sm font-bold transition">
+
+                    Explore Our Services
+                    <i class="fa-solid fa-arrow-down text-xs"></i>
+
+                </a>
+
+                <a href="home.html#contact"
+                   class="inline-flex items-center gap-3 border border-brand/25 hover:bg-brand-pale text-brand-dark px-7 py-4 rounded-md text-sm font-bold transition">
+
+                    Let's Connect
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- HIGHLIGHTS -->
+
+        <div class="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto mt-16" data-aos="fade-up" data-aos-delay="150">
+
+            <div class="service-highlight rounded-xl p-6 flex items-center gap-4">
+
+                <div class="service-highlight-icon shrink-0">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+
+                <div>
+                    <h3 class="font-display text-sm font-bold text-brand-dark">Wealth Planning</h3>
+                    <p class="text-xs text-muted mt-1">Planning around your goals</p>
+                </div>
+
+            </div>
+
+            <div class="service-highlight rounded-xl p-6 flex items-center gap-4">
+
+                <div class="service-highlight-icon shrink-0">
+                    <i class="fa-solid fa-shield-heart"></i>
+                </div>
+
+                <div>
+                    <h3 class="font-display text-sm font-bold text-brand-dark">Insurance Solutions</h3>
+                    <p class="text-xs text-muted mt-1">Understanding protection needs</p>
+                </div>
+
+            </div>
+
+            <div class="service-highlight rounded-xl p-6 flex items-center gap-4">
+
+                <div class="service-highlight-icon shrink-0">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+
+                <div>
+                    <h3 class="font-display text-sm font-bold text-brand-dark">Goal-Based Planning</h3>
+                    <p class="text-xs text-muted mt-1">A structured financial approach</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     SERVICES INTRODUCTION
+=========================================== -->
+
+<section id="our-services" class="py-20 lg:py-28 bg-white">
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-end mb-14">
+
+            <div class="lg:col-span-7" data-aos="fade-right">
+
+                <span class="section-label">What We Offer</span>
+
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-brand-dark leading-tight mt-6">
+                    A Range of Solutions for Different Financial Needs.
+                </h2>
+
+            </div>
+
+            <div class="lg:col-span-5" data-aos="fade-left">
+
+                <p class="text-muted text-sm leading-8">
+                    Financial priorities are not the same for everyone. Our service areas bring together different aspects of financial planning and protection to help you explore relevant solutions.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- SERVICE 1 -->
+
+            <div class="service-card" data-aos="fade-up">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </div>
+
+                <h3>Mutual Funds & Wealth Planning</h3>
+
+                <p>
+                    Guidance related to mutual funds and long-term wealth planning through NJ Insurance Brokers Pvt. Ltd., with a focus on understanding financial goals and investment choices.
+                </p>
+
+                <a href="home.html#contact" class="service-card-link">
+                    Discuss Your Requirements
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <!-- SERVICE 2 -->
+
+            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+
+                <h3>Goal-Based Financial Planning</h3>
+
+                <p>
+                    Financial planning built around your life goals, priorities and time horizons. Bring clarity to your financial priorities with a structured approach.
+                </p>
+
+                <a href="home.html#contact" class="service-card-link">
+                    Discuss Your Requirements
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <!-- SERVICE 3 -->
+
+            <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+                </div>
+
+                <h3>Wealth Creation & Progression</h3>
+
+                <p>
+                    A long-term perspective towards wealth creation, supported by financial planning discussions around individual goals and changing priorities.
+                </p>
+
+                <a href="home.html#contact" class="service-card-link">
+                    Discuss Your Requirements
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <!-- SERVICE 4 -->
+
+            <div class="service-card" data-aos="fade-up">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-shield-heart"></i>
+                </div>
+
+                <h3>Wealth Protection & Life Insurance</h3>
+
+                <p>
+                    Explore life insurance-related options and understand how financial protection can form part of your broader financial planning.
+                </p>
+
+                <a href="home.html#contact" class="service-card-link">
+                    Discuss Your Requirements
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <!-- SERVICE 5 -->
+
+            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+
+                <h3>Income Generation & Intergenerational Wealth Planning</h3>
+
+                <p>
+                    Consider income-related financial priorities and the importance of planning for wealth continuity across generations.
+                </p>
+
+                <a href="home.html#contact" class="service-card-link">
+                    Discuss Your Requirements
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <!-- SERVICE 6 -->
+
+            <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+
+                <h3>Health Insurance</h3>
+
+                <p>
+                    Understand health insurance options and consider how health-related financial protection may fit into your family's requirements.
+                </p>
+
+                <a href="home.html#contact" class="service-card-link">
+                    Discuss Your Requirements
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <!-- SERVICE 7 -->
+
+            <div class="service-card" data-aos="fade-up">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <h3>General Insurance</h3>
+
+                <p>
+                    Explore general insurance options based on your personal circumstances and the protection requirements you wish to consider.
+                </p>
+
+                <a href="home.html#contact" class="service-card-link">
+                    Discuss Your Requirements
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <!-- SERVICE 8 -->
+
+            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-car"></i>
+                </div>
+
+                <h3>Vehicle Insurance</h3>
+
+                <p>
+                    Explore two-wheeler and four-wheeler insurance options to understand the protection available for your vehicles.
+                </p>
+
+                <a href="home.html#contact" class="service-card-link">
+                    Discuss Your Requirements
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <!-- SERVICE 9 -->
+
+            <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-people-roof"></i>
+                </div>
+
+                <h3>Second-Generation Wealth Planning</h3>
+
+                <p>
+                    Encourage financial awareness across generations and help families consider the continuity and future direction of their wealth.
+                </p>
+
+                <a href="home.html#contact" class="service-card-link">
+                    Discuss Your Requirements
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     FEATURED SERVICE / WEALTH PLANNING
+=========================================== -->
+
+<section class="featured-service py-20 lg:py-28">
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+            <div class="lg:col-span-7" data-aos="fade-right">
+
+                <span class="section-label">A Thoughtful Perspective</span>
+
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-brand-dark leading-tight mt-6">
+                    Financial Planning Is About More Than Numbers.
+                </h2>
+
+                <p class="text-muted text-sm leading-8 mt-6">
+                    It is about understanding what matters to you, identifying your priorities and exploring financial solutions that reflect your circumstances.
+                </p>
+
+                <p class="text-muted text-sm leading-8 mt-4">
+                    Whether you are considering investments, protection or long-term financial goals, a thoughtful conversation can help bring clarity to the decisions ahead.
+                </p>
+
+                <a href="home.html#contact"
+                   class="inline-flex items-center gap-3 bg-brand-dark hover:bg-brand text-white px-7 py-4 rounded-md text-sm font-bold mt-8 transition">
+
+                    Start a Conversation
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+
+                </a>
+
+            </div>
+
+            <div class="lg:col-span-5" data-aos="fade-left">
+
+                <div class="relative bg-white p-8 sm:p-10 shadow-soft rounded-xl overflow-hidden">
+
+                    <div class="featured-number absolute -right-2 -top-3">01</div>
+
+                    <div class="relative z-10">
+
+                        <div class="w-14 h-14 rounded-xl bg-brand-pale text-brand flex items-center justify-center text-2xl mb-8">
+                            <i class="fa-solid fa-compass"></i>
+                        </div>
+
+                        <span class="text-[#A98032] text-[10px] font-extrabold tracking-[.2em] uppercase">
+                            Our Perspective
+                        </span>
+
+                        <h3 class="font-display text-2xl font-extrabold text-brand-dark mt-4 leading-snug">
+                            Your Goals. Your Priorities. Your Financial Journey.
+                        </h3>
+
+                        <div class="w-12 h-[3px] bg-[#C49A45] mt-7 mb-7"></div>
+
+                        <p class="text-muted text-sm leading-8">
+                            Every financial journey begins with a different set of needs. Understanding those needs is an important part of meaningful financial planning.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     OUR PROCESS
+=========================================== -->
+
+<section class="process-section py-20 lg:py-28">
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+        <div class="max-w-3xl mx-auto text-center mb-14" data-aos="fade-up">
+
+            <span class="text-[#E2C98F] text-[11px] font-bold tracking-[.2em] uppercase">
+                How We Approach Your Needs
+            </span>
+
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-[43px] font-extrabold text-white leading-tight mt-6">
+                A Conversation-Led Approach to Financial Planning.
+            </h2>
+
+            <p class="text-white/60 text-sm leading-8 mt-5">
+                Understanding comes first. Our approach focuses on discussing your requirements before exploring relevant financial solutions.
+            </p>
+
+        </div>
+
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+            <div class="process-card rounded-xl" data-aos="fade-up">
+
+                <div class="process-number">01</div>
+
+                <h3 class="font-display text-lg font-bold text-white">
+                    Understand
+                </h3>
+
+                <p class="text-white/60 text-xs leading-7 mt-4">
+                    Begin with a conversation about your current financial situation, goals and expectations.
+                </p>
+
+            </div>
+
+
+            <div class="process-card rounded-xl" data-aos="fade-up" data-aos-delay="100">
+
+                <div class="process-number">02</div>
+
+                <h3 class="font-display text-lg font-bold text-white">
+                    Evaluate
+                </h3>
+
+                <p class="text-white/60 text-xs leading-7 mt-4">
+                    Consider your priorities, responsibilities and the financial requirements relevant to you.
+                </p>
+
+            </div>
+
+
+            <div class="process-card rounded-xl" data-aos="fade-up" data-aos-delay="200">
+
+                <div class="process-number">03</div>
+
+                <h3 class="font-display text-lg font-bold text-white">
+                    Explore
+                </h3>
+
+                <p class="text-white/60 text-xs leading-7 mt-4">
+                    Discuss relevant investment, financial planning and insurance-related options.
+                </p>
+
+            </div>
+
+
+            <div class="process-card rounded-xl" data-aos="fade-up" data-aos-delay="300">
+
+                <div class="process-number">04</div>
+
+                <h3 class="font-display text-lg font-bold text-white">
+                    Review
+                </h3>
+
+                <p class="text-white/60 text-xs leading-7 mt-4">
+                    Revisit financial priorities as your circumstances, responsibilities and goals evolve.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     SERVICE CATEGORIES
+=========================================== -->
+
+<section class="py-20 lg:py-28 bg-brand-soft">
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+        <div class="grid lg:grid-cols-12 gap-10 items-end mb-14">
+
+            <div class="lg:col-span-7" data-aos="fade-right">
+
+                <span class="section-label">Financial Priorities</span>
+
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-brand-dark leading-tight mt-6">
+                    Different Needs. Different Financial Considerations.
+                </h2>
+
+            </div>
+
+            <div class="lg:col-span-5" data-aos="fade-left">
+
+                <p class="text-muted text-sm leading-8">
+                    From financial growth to protection and future planning, explore the different areas that may form part of your financial journey.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+            <div class="category-card rounded-xl" data-aos="fade-up">
+
+                <i class="fa-solid fa-chart-column"></i>
+
+                <h3 class="font-display font-bold text-brand-dark text-base">
+                    Financial Growth
+                </h3>
+
+                <p class="text-muted text-xs leading-7 mt-3">
+                    Explore investment-related guidance and financial planning around your long-term aspirations.
+                </p>
+
+            </div>
+
+
+            <div class="category-card rounded-xl" data-aos="fade-up" data-aos-delay="100">
+
+                <i class="fa-solid fa-bullseye"></i>
+
+                <h3 class="font-display font-bold text-brand-dark text-base">
+                    Life Goals
+                </h3>
+
+                <p class="text-muted text-xs leading-7 mt-3">
+                    Consider financial priorities in the context of important personal and family milestones.
+                </p>
+
+            </div>
+
+
+            <div class="category-card rounded-xl" data-aos="fade-up" data-aos-delay="200">
+
+                <i class="fa-solid fa-shield-heart"></i>
+
+                <h3 class="font-display font-bold text-brand-dark text-base">
+                    Financial Protection
+                </h3>
+
+                <p class="text-muted text-xs leading-7 mt-3">
+                    Understand insurance-related options that may help address different protection requirements.
+                </p>
+
+            </div>
+
+
+            <div class="category-card rounded-xl" data-aos="fade-up">
+
+                <i class="fa-solid fa-house-user"></i>
+
+                <h3 class="font-display font-bold text-brand-dark text-base">
+                    Family Planning
+                </h3>
+
+                <p class="text-muted text-xs leading-7 mt-3">
+                    Consider the financial responsibilities and priorities that come with family life.
+                </p>
+
+            </div>
+
+
+            <div class="category-card rounded-xl" data-aos="fade-up" data-aos-delay="100">
+
+                <i class="fa-solid fa-people-arrows-left-right"></i>
+
+                <h3 class="font-display font-bold text-brand-dark text-base">
+                    Generational Planning
+                </h3>
+
+                <p class="text-muted text-xs leading-7 mt-3">
+                    Think about financial awareness, family wealth continuity and future generations.
+                </p>
+
+            </div>
+
+
+            <div class="category-card rounded-xl" data-aos="fade-up" data-aos-delay="200">
+
+                <i class="fa-solid fa-calendar-check"></i>
+
+                <h3 class="font-display font-bold text-brand-dark text-base">
+                    Long-Term Priorities
+                </h3>
+
+                <p class="text-muted text-xs leading-7 mt-3">
+                    Reconsider financial goals as your circumstances and expectations change over time.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     CLOSING CTA
+=========================================== -->
+
+<section class="py-16 lg:py-24 bg-white">
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+        <div class="service-cta rounded-2xl px-7 py-14 md:px-14 md:py-16 text-center" data-aos="fade-up">
+
+            <div class="absolute -right-20 -top-20 w-80 h-80 border border-white/10 rounded-full pointer-events-none"></div>
+
+            <div class="absolute -right-10 -top-10 w-60 h-60 border border-white/10 rounded-full pointer-events-none"></div>
+
+            <div class="relative z-10">
+
+                <span class="text-[#E2C98F] text-[11px] font-bold uppercase tracking-[.22em]">
+                    Let's Start a Conversation
+                </span>
+
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl text-white font-extrabold leading-tight mt-6 max-w-3xl mx-auto">
+                    Take a Thoughtful Step Towards Your Financial Goals.
+                </h2>
+
+                <p class="text-white/65 text-sm sm:text-base leading-8 max-w-2xl mx-auto mt-6">
+                    Connect with Saptshree iWealth to discuss your financial priorities and explore the services relevant to your needs.
+                </p>
+
+                <div class="flex flex-wrap justify-center gap-4 mt-9">
+
+                    <a href="home.html#contact" class="service-button">
+                        Get in Touch
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+
+                    <a href="about.html"
+                       class="inline-flex items-center gap-3 border border-white/35 hover:bg-white hover:text-brand-dark text-white px-7 py-4 rounded-md text-sm font-semibold transition">
+
+                        Discover Our Story
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     FOOTER
+     SAME FOOTER AS PROVIDED
+=========================================== -->
+
+<footer class="relative bg-brand-deep text-white overflow-hidden">
+
+    <div class="absolute top-0 right-0 w-80 h-80 bg-brand/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="absolute bottom-0 left-0 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-5 lg:px-8 pt-16 pb-8">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-14 border-b border-white/10">
+
+            <!-- BRAND COLUMN -->
+
+            <div class="lg:col-span-4">
+
+                <a href="index.html"
+                   class="inline-flex items-center justify-center bg-white rounded-xl px-5 py-3 shadow-lg">
+
+                    <img
+                        src="https://ik.imagekit.io/iuiy6mihw/saptshree/iwealth_logo.png"
+                        alt="Saptshree iWealth"
+                        class="h-[75px] md:h-[85px] w-auto max-w-[280px] object-contain">
+
+                </a>
+
+                <p class="text-sm text-white/65 leading-7 mt-7 max-w-sm">
+                    With a professional journey beginning in 2006, Saptshree iWealth brings together mutual fund guidance, wealth planning and insurance solutions through a relationship-focused approach.
+                </p>
+
+                <div class="mt-7">
+
+                    <p class="text-xs uppercase tracking-[.18em] font-bold text-leaf mb-4">
+                        Our Values
+                    </p>
+
+                    <div class="flex flex-wrap gap-2">
+
+                        <span class="border border-white/15 bg-white/5 rounded-full px-3 py-2 text-[11px] text-white/75">Trust</span>
+
+                        <span class="border border-white/15 bg-white/5 rounded-full px-3 py-2 text-[11px] text-white/75">Honesty</span>
+
+                        <span class="border border-white/15 bg-white/5 rounded-full px-3 py-2 text-[11px] text-white/75">Commitment</span>
+
+                        <span class="border border-white/15 bg-white/5 rounded-full px-3 py-2 text-[11px] text-white/75">Personalisation</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK LINKS -->
+
+            <div class="lg:col-span-2">
+
+                <h4 class="text-sm font-bold text-white mb-7">
+                    Explore
+                    <span class="block w-9 h-[3px] bg-leaf mt-3 rounded-full"></span>
+                </h4>
+
+                <ul class="space-y-4 text-sm text-white/60">
+
+                    <li><a href="home.html" class="hover:text-leaf transition">Home</a></li>
+
+                    <li><a href="about.html" class="hover:text-leaf transition">About Us</a></li>
+
+                    <li><a href="about.html#founder" class="hover:text-leaf transition">Our Founder</a></li>
+
+                    <li><a href="about.html#journey" class="hover:text-leaf transition">Our Journey</a></li>
+
+                    <li><a href="home.html#wealth-dimensions" class="hover:text-leaf transition">Wealth Philosophy</a></li>
+
+                    <li><a href="home.html#ceo-talk" class="hover:text-leaf transition">CEO Message</a></li>
+
+                    <li><a href="services.html" class="hover:text-leaf transition">Our Services</a></li>
+
+                    <li><a href="home.html#team" class="hover:text-leaf transition">Our Team</a></li>
+
+                    <li><a href="home.html#faq" class="hover:text-leaf transition">FAQs</a></li>
+
+                    <li><a href="home.html#testimonials" class="hover:text-leaf transition">Client Reviews</a></li>
+
+                    <li><a href="home.html#contact" class="hover:text-leaf transition">Contact Us</a></li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- SERVICES -->
+
+            <div class="lg:col-span-3">
+
+                <h4 class="text-sm font-bold text-white mb-7">
+                    Our Services
+                    <span class="block w-9 h-[3px] bg-leaf mt-3 rounded-full"></span>
+                </h4>
+
+                <ul class="space-y-4 text-sm text-white/60">
+
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-chart-line text-leaf mt-1"></i>
+                        <span>Mutual Funds & Wealth Planning</span>
+                    </li>
+
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-bullseye text-leaf mt-1"></i>
+                        <span>Goal-Based Financial Planning</span>
+                    </li>
+
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-arrow-trend-up text-leaf mt-1"></i>
+                        <span>Wealth Creation & Progression</span>
+                    </li>
+
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-shield-heart text-leaf mt-1"></i>
+                        <span>Wealth Protection & Life Insurance</span>
+                    </li>
+
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-wallet text-leaf mt-1"></i>
+                        <span>Income Generation & Intergenerational Wealth Planning</span>
+                    </li>
+
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-heart-pulse text-leaf mt-1"></i>
+                        <span>Health Insurance</span>
+                    </li>
+
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-shield-halved text-leaf mt-1"></i>
+                        <span>General Insurance</span>
+                    </li>
+
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-car text-leaf mt-1"></i>
+                        <span>Two-Wheeler & Four-Wheeler Insurance</span>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- CONTACT DETAILS -->
+
+            <div class="lg:col-span-3">
+
+                <h4 class="text-sm font-bold text-white mb-7">
+                    Get in Touch
+                    <span class="block w-9 h-[3px] bg-leaf mt-3 rounded-full"></span>
+                </h4>
+
+                <div class="space-y-6">
+
+                    <div class="flex items-start gap-4">
+
+                        <div class="w-10 h-10 shrink-0 rounded-xl bg-white/10 flex items-center justify-center text-leaf">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div class="flex-1 min-w-0">
+
+                            <p class="text-xs font-bold text-white mb-2">Office Address</p>
+
+                            <p class="text-sm text-white/60 leading-6">
+                                Ground Floor, Raghu Leela Mega Mall,
+                                278, Behind Poisar Depot,
+                                Kandivali West, Mumbai,
+                                Maharashtra – 400067.
+                            </p>
+
+                            <a
+                                href="https://www.google.com/maps/search/?api=1&query=Ground+Floor+Raghu+Leela+Mega+Mall+278+Kandivali+West+Mumbai+400067"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 text-leaf text-xs font-semibold mt-3 hover:text-white transition">
+
+                                Get Directions
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="flex items-center gap-4">
+
+                        <div class="w-10 h-10 shrink-0 rounded-xl bg-white/10 flex items-center justify-center text-leaf">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+
+                        <div class="flex-1 min-w-0">
+
+                            <p class="text-xs font-bold text-white mb-1">Phone Number</p>
+
+                            <a href="tel:+918693020123" class="text-sm text-white/60 hover:text-leaf transition">
+                                +91 86930 20123
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="flex items-start gap-4">
+
+                        <div class="w-10 h-10 shrink-0 rounded-xl bg-white/10 flex items-center justify-center text-leaf">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+
+                        <div class="flex-1 min-w-0">
+
+                            <p class="text-xs font-bold text-white mb-2">Consulting Hours</p>
+
+                            <p class="text-sm text-white/65 leading-6">10:00 AM – 7:00 PM</p>
+
+                            <p class="text-xs text-leaf font-semibold mt-1">By Appointment Only</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <a
+                        href="https://wa.me/918693020123?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Saptshree%20iWealth."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1DA851] text-white font-bold text-xs px-4 py-4 rounded-xl transition-all duration-300">
+
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        Connect on WhatsApp
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER BOTTOM -->
+
+        <div class="pt-7 flex flex-col lg:flex-row items-center justify-between gap-5">
+
+            <p class="text-[11px] text-white/45 text-center lg:text-left">
+                © 2026 Saptshree iWealth. All Rights Reserved.
+            </p>
+
+            <p class="text-[10px] text-white/45 text-center max-w-2xl leading-6">
+                Mutual Fund investments are subject to market risks.
+                Read all scheme-related documents carefully.
+            </p>
+
+            <a href="#top"
+               class="text-xs text-white/60 hover:text-leaf transition flex items-center gap-2">
+
+                Back to Top
+                <i class="fa-solid fa-arrow-up"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- FLOATING WHATSAPP -->
+
+<a href="https://wa.me/918693020123?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Saptshree%20iWealth."
+   target="_blank"
+   rel="noopener noreferrer"
+   class="wa-float"
+   aria-label="Chat with Saptshree iWealth on WhatsApp">
+
+    <i class="fa-brands fa-whatsapp"></i>
+
+</a>
+
+
+<!-- BACK TO TOP -->
+
+<a href="#top" class="back-top" id="backTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+</a>
+
+
+<!-- ==========================================
+     JAVASCRIPT
+=========================================== -->
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+AOS.init({
+    duration: 850,
+    once: true,
+    offset: 70,
+    easing: 'ease-out-cubic'
+});
+
+
+
+
+
+// BACK TO TOP
+
+const backTop = document.getElementById('backTop');
+
+window.addEventListener('scroll', function() {
+
+    if (window.scrollY > 450) {
+        backTop.classList.add('show');
+    } else {
+        backTop.classList.remove('show');
+    }
+
+});
+</script>
+
+<!-- MOBILE NAVBAR AUTO-CLOSE ON SCROLL DOWN -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuBtn = document.getElementById('menuBtn');
+
+    if (!mobileMenu || !menuBtn) return;
+
+    const menuIcon = menuBtn.querySelector('i');
+
+    let lastScrollY = window.scrollY;
+
+    // Close mobile navbar
+    function closeMobileMenu() {
+        mobileMenu.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+
+        if (menuIcon) {
+            menuIcon.className = 'fa-solid fa-bars';
+        }
+    }
+
+    // Toggle mobile navbar
+    function toggleMobileMenu() {
+
+        const isOpen = !mobileMenu.classList.contains('hidden');
+
+        if (isOpen) {
+            closeMobileMenu();
+        } else {
+            mobileMenu.classList.remove('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+
+            if (menuIcon) {
+                menuIcon.className = 'fa-solid fa-xmark';
+            }
+        }
+    }
+
+    // Hamburger button
+    menuBtn.addEventListener('click', toggleMobileMenu);
+
+    // Close after clicking navigation links
+    document.querySelectorAll('.mobile-link').forEach(function (link) {
+        link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Auto-close when scrolling DOWN on mobile/tablet
+    window.addEventListener('scroll', function () {
+
+        const currentScrollY = window.scrollY;
+
+        if (
+            window.innerWidth < 1280 &&
+            currentScrollY > lastScrollY &&
+            currentScrollY > 80
+        ) {
+            closeMobileMenu();
+        }
+
+        lastScrollY = currentScrollY;
+
+    }, { passive: true });
+
+    // Close when switching to desktop
+    window.addEventListener('resize', function () {
+
+        if (window.innerWidth >= 1280) {
+            closeMobileMenu();
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>
