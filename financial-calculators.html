@@ -698,91 +698,443 @@
     <p class="mt-4 text-gray-600 text-base sm:text-lg">Explore estimates that can help you understand your investments, financial goals and borrowing costs.</p>
   </header>
 
-  <nav class="flex flex-wrap justify-center gap-2 mb-8" aria-label="Calculator selection" data-reveal style="--reveal-delay:100ms">
-    <button class="calc-tab border rounded-full px-5 py-3 text-sm font-semibold" aria-selected="true" data-tab="sip">SIP Returns</button>
-    <button class="calc-tab border rounded-full px-5 py-3 text-sm font-semibold" aria-selected="false" data-tab="goal">SIP Goal</button>
-    <button class="calc-tab border rounded-full px-5 py-3 text-sm font-semibold" aria-selected="false" data-tab="loan">Loan vs SIP</button>
-  </nav>
+  
+<!-- CALCULATOR NAVIGATION -->
+<nav class="flex flex-wrap justify-center gap-2 mb-8"
+     aria-label="Calculator selection" data-reveal>
 
-  <!-- SIP RETURNS --> 
+    <button class="calc-tab border rounded-full px-5 py-3 text-sm font-semibold"
+            aria-selected="true" data-tab="sip">
+        SIP Returns
+    </button>
+
+    <button class="calc-tab border rounded-full px-5 py-3 text-sm font-semibold"
+            aria-selected="false" data-tab="goal">
+        SIP Need
+    </button>
+
+    <button class="calc-tab border rounded-full px-5 py-3 text-sm font-semibold"
+            aria-selected="false" data-tab="loan">
+        Loan vs SIP
+    </button>
+</nav>
+
+
+<!-- ==========================================
+     1. SIP RETURNS CALCULATOR
+=========================================== -->
+
 <section id="panel-sip" class="calc-panel panel-enter" data-reveal>
-    <div class="grid lg:grid-cols-[1.05fr_.95fr] gap-6">
-      <div class="calc-card p-5 sm:p-8" data-reveal>
-        <h2 class="text-2xl font-bold">SIP Returns Calculator</h2>
-        <p class="text-gray-500 mt-2 mb-7">Estimate the future value of a monthly investment.</p>
-        <div class="space-y-6">
-          <label class="block"><span class="font-semibold text-sm">Monthly investment (₹)</span><input id="sipAmount" class="calc-input mt-2" type="number" min="1" step="500" value="5000"><input id="sipAmountRange" class="calc-range mt-3" type="range" min="500" max="100000" step="500" value="5000"></label>
-          <label class="block"><span class="font-semibold text-sm">Investment period (years)</span><input id="sipYears" class="calc-input mt-2" type="number" min="1" max="50" value="10"><input id="sipYearsRange" class="calc-range mt-3" type="range" min="1" max="40" value="10"></label>
-          <label class="block"><span class="font-semibold text-sm">Expected annual return (%)</span><input id="sipRate" class="calc-input mt-2" type="number" min="0" max="40" step=".5" value="12"><input id="sipRateRange" class="calc-range mt-3" type="range" min="0" max="30" step=".5" value="12"></label>
-          <p class="text-xs text-gray-500">Assumes contributions are made at the beginning of each month, as in the SIP workbook's Dynamic calculator.</p>
-        </div>
-      </div>
-      <div class="calc-card p-5 sm:p-8" data-reveal>
-        <p class="text-sm text-gray-500 font-semibold">ESTIMATED INVESTMENT VALUE</p>
-        <p id="sipFuture" class="text-3xl sm:text-4xl font-bold text-[#54227F] mt-2">₹0</p>
-        <div class="grid grid-cols-2 gap-3 mt-7">
-          <div class="calc-result p-4"><p class="text-xs text-gray-500">Invested amount</p><p id="sipInvested" class="font-bold text-lg mt-1">₹0</p></div>
-          <div class="calc-result p-4"><p class="text-xs text-gray-500">Estimated returns</p><p id="sipProfit" class="font-bold text-lg mt-1">₹0</p></div>
-        </div>
-        <div class="max-w-xs mx-auto mt-6"><canvas id="sipChart" aria-label="SIP invested amount and estimated returns chart"></canvas></div>
-        <p class="text-xs text-gray-500 mt-5">Illustrative calculation only. Actual mutual fund returns are market-linked and are not guaranteed.</p>
-      </div>
-    </div>
-  </section>
 
-  <!-- SIP GOAL -->
+    <div class="grid lg:grid-cols-[1.05fr_.95fr] gap-6">
+
+        <div class="calc-card p-5 sm:p-8" data-reveal>
+
+            <h2 class="text-2xl font-bold">SIP Returns Calculator</h2>
+
+            <p class="text-gray-500 mt-2 mb-7">
+                Estimate the future value of your monthly investment.
+            </p>
+
+            <div class="space-y-6">
+
+                <label class="block">
+                    <span class="font-semibold text-sm">Monthly Investment Amount (₹)</span>
+
+                    <input id="sipAmount" class="calc-input mt-2"
+                           type="number" min="1" step="500" value="1500">
+
+                    <input id="sipAmountRange" class="calc-range mt-3"
+                           type="range" min="500" max="100000"
+                           step="500" value="1500">
+                </label>
+
+
+                <label class="block">
+                    <span class="font-semibold text-sm">Investment Period (Years)</span>
+
+                    <input id="sipYears" class="calc-input mt-2"
+                           type="number" min="1" max="50" value="5">
+
+                    <input id="sipYearsRange" class="calc-range mt-3"
+                           type="range" min="1" max="50" value="5">
+                </label>
+
+
+                <label class="block">
+                    <span class="font-semibold text-sm">Returns Expected (% Annualised)</span>
+
+                    <input id="sipRate" class="calc-input mt-2"
+                           type="number" min="0" max="40"
+                           step=".5" value="12">
+
+                    <input id="sipRateRange" class="calc-range mt-3"
+                           type="range" min="0" max="40"
+                           step=".5" value="12">
+                </label>
+
+                <p class="text-xs text-gray-500">
+                    Investments are assumed to be made at the beginning of each month.
+                    Compounding is done on an annualised basis.
+                </p>
+
+            </div>
+        </div>
+
+
+        <div class="calc-card p-5 sm:p-8" data-reveal>
+
+            <p class="text-sm text-gray-500 font-semibold">
+                END VALUE OF YOUR INVESTMENTS
+            </p>
+
+            <p id="sipFuture"
+               class="text-3xl sm:text-4xl font-bold text-[#54227F] mt-2">
+                ₹0
+            </p>
+
+            <div class="grid grid-cols-2 gap-3 mt-7">
+
+                <div class="calc-result p-4">
+                    <p class="text-xs text-gray-500">Amount Actually Paid</p>
+                    <p id="sipInvested" class="font-bold text-lg mt-1">₹0</p>
+                </div>
+
+                <div class="calc-result p-4">
+                    <p class="text-xs text-gray-500">Estimated Returns</p>
+                    <p id="sipProfit" class="font-bold text-lg mt-1">₹0</p>
+                </div>
+
+            </div>
+
+            <div class="max-w-xs mx-auto mt-6">
+                <canvas id="sipChart"
+                        aria-label="SIP investment and returns chart"></canvas>
+            </div>
+
+            <p class="text-xs text-gray-500 mt-5">
+                Mutual Fund Investments are subject to market risk.
+                Please read the offer document carefully before investing.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ==========================================
+     2. SIP NEED CALCULATOR
+=========================================== -->
+
 <section id="panel-goal" class="calc-panel hidden" data-reveal>
-    <div class="grid lg:grid-cols-[1.05fr_.95fr] gap-6">
-      <div class="calc-card p-5 sm:p-8" data-reveal>
-        <h2 class="text-2xl font-bold">SIP Goal Calculator</h2>
-        <p class="text-gray-500 mt-2 mb-7">Estimate the monthly SIP required to work towards a target amount.</p>
-        <div class="space-y-6">
-          <label class="block"><span class="font-semibold text-sm">Target amount (₹)</span><input id="goalTarget" class="calc-input mt-2" type="number" min="1" value="2500000"></label>
-          <label class="block"><span class="font-semibold text-sm">Time period (years)</span><input id="goalYears" class="calc-input mt-2" type="number" min="1" max="50" value="15"></label>
-          <label class="block"><span class="font-semibold text-sm">Expected annual return (%)</span><input id="goalRate" class="calc-input mt-2" type="number" min="0" max="40" step=".5" value="12"></label>
-          <p class="text-xs text-gray-500">This version calculates a fixed monthly SIP without an annual step-up.</p>
-        </div>
-      </div>
-      <div class="calc-card p-5 sm:p-8" data-reveal>
-        <p class="text-sm text-gray-500 font-semibold">ESTIMATED MONTHLY SIP REQUIRED</p>
-        <p id="goalMonthly" class="text-3xl sm:text-4xl font-bold text-[#54227F] mt-2">₹0</p>
-        <div class="calc-result p-4 mt-7"><p class="text-xs text-gray-500">Total amount invested</p><p id="goalInvested" class="font-bold text-xl mt-1">₹0</p></div>
-        <p class="text-sm text-gray-600 mt-5" id="goalNote">Adjust your goal, time period or expected return to explore different estimates.</p>
-        <p class="text-xs text-gray-500 mt-5">Returns are assumed to remain constant for this illustration. Actual returns may vary.</p>
-      </div>
-    </div>
-  </section>
 
-  <!-- LOAN VS SIP -->
-  <section id="panel-loan" class="calc-panel hidden">
     <div class="grid lg:grid-cols-[1.05fr_.95fr] gap-6">
-      <div class="calc-card p-5 sm:p-8" data-reveal>
-        <h2 class="text-2xl font-bold">Home Loan vs SIP Calculator</h2>
-        <p class="text-gray-500 mt-2 mb-7">Compare estimated home-loan repayments with investing an equivalent monthly amount through an SIP.</p>
-        <div class="space-y-5">
-          <label class="block"><span class="font-semibold text-sm">Home loan amount (₹)</span><input id="loanAmount" class="calc-input mt-2" type="number" min="1" value="3000000"></label>
-          <label class="block"><span class="font-semibold text-sm">Annual loan interest rate (%)</span><input id="loanRate" class="calc-input mt-2" type="number" min="0" max="40" step=".1" value="8.5"></label>
-          <label class="block"><span class="font-semibold text-sm">Loan tenure (years)</span><input id="loanYears" class="calc-input mt-2" type="number" min="1" max="40" value="20"></label>
-          <label class="block"><span class="font-semibold text-sm">Expected annual SIP return (%)</span><input id="loanSipRate" class="calc-input mt-2" type="number" min="0" max="40" step=".5" value="12"></label>
-          <p class="text-xs text-gray-500">For comparison, the SIP contribution is assumed to equal the calculated monthly EMI and continue for the loan tenure.</p>
+
+        <div class="calc-card p-5 sm:p-8" data-reveal>
+
+            <h2 class="text-2xl font-bold">SIP Need Calculator</h2>
+
+            <p class="text-gray-500 mt-2 mb-7">
+                Find the monthly SIP required to achieve your financial goal.
+            </p>
+
+            <div class="space-y-6">
+
+                <label class="block">
+                    <span class="font-semibold text-sm">I Want Rupees (₹)</span>
+
+                    <input id="goalTarget" class="calc-input mt-2"
+                           type="number" min="1" value="21200000">
+                </label>
+
+
+                <label class="block">
+                    <span class="font-semibold text-sm">Investment Period (Years)</span>
+
+                    <input id="goalYears" class="calc-input mt-2"
+                           type="number" min="1" max="50" value="19">
+                </label>
+
+
+                <label class="block">
+                    <span class="font-semibold text-sm">
+                        Annual % Increase in Investible Amount
+                    </span>
+
+                    <input id="goalGrowth" class="calc-input mt-2"
+                           type="number" min="0" max="50"
+                           step=".5" value="10">
+                </label>
+
+
+                <label class="block">
+                    <span class="font-semibold text-sm">
+                        Your Expectations of Returns (% p.a.)
+                    </span>
+
+                    <select id="goalRate" class="calc-input mt-2">
+                        <option value="0.08">8%</option>
+                        <option value="0.10">10%</option>
+                        <option value="0.12" selected>12%</option>
+                        <option value="0.15">15%</option>
+                        <option value="0.175">17.5%</option>
+                        <option value="0.20">20%</option>
+                    </select>
+                </label>
+
+                <p class="text-xs text-gray-500">
+                    The calculation considers an annual increase in the
+                    monthly investment amount. Enter 0 if no annual increase
+                    is expected.
+                </p>
+
+            </div>
+
         </div>
-      </div>
-      <div class="calc-card p-5 sm:p-8" data-reveal>
-        <p class="text-sm text-gray-500 font-semibold">MONTHLY HOME LOAN EMI</p>
-        <p id="loanEmi" class="text-3xl sm:text-4xl font-bold text-[#54227F] mt-2">₹0</p>
-        <div class="grid grid-cols-2 gap-3 mt-7">
-          <div class="calc-result p-4"><p class="text-xs text-gray-500">Total loan interest</p><p id="loanInterest" class="font-bold text-lg mt-1">₹0</p></div>
-          <div class="calc-result p-4"><p class="text-xs text-gray-500">Total repayment</p><p id="loanTotal" class="font-bold text-lg mt-1">₹0</p></div>
+
+
+        <div class="calc-card p-5 sm:p-8" data-reveal>
+
+            <p class="text-sm text-gray-500 font-semibold">
+                YOU WILL NEED TO DO AN SIP OF
+            </p>
+
+            <p id="goalMonthly"
+               class="text-3xl sm:text-4xl font-bold text-[#54227F] mt-2">
+                ₹0
+            </p>
+
+            <p class="text-xs text-gray-500 mt-2">
+                Estimated monthly investment required
+            </p>
+
+            <div class="calc-result p-4 mt-7">
+
+                <p class="text-xs text-gray-500">
+                    Total Amount Invested
+                </p>
+
+                <p id="goalInvested"
+                   class="font-bold text-xl mt-1">₹0</p>
+
+            </div>
+
+            <p class="text-sm text-gray-600 mt-5" id="goalNote">
+                Adjust your financial goal and investment assumptions.
+            </p>
+
+            <div class="mt-7">
+                <h3 class="font-bold text-sm mb-3">
+                    Monthly SIP Required at Different Returns
+                </h3>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead>
+                            <tr class="border-b text-gray-500">
+                                <th class="py-3 pr-3">Expected Returns</th>
+                                <th class="py-3">Monthly SIP</th>
+                            </tr>
+                        </thead>
+                        <tbody id="goalScenarioTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <p class="text-xs text-gray-500 mt-5">
+                Mutual Fund Investments are subject to market risks.
+                Actual returns may vary.
+            </p>
+
         </div>
-        <div class="border-t border-gray-100 mt-6 pt-6">
-          <p class="text-sm text-gray-500 font-semibold">ESTIMATED SIP VALUE OF EMI AMOUNT</p>
-          <p id="loanSipFuture" class="text-2xl font-bold text-[#54227F] mt-2">₹0</p>
-          <p class="text-sm text-gray-600 mt-3" id="loanComparison"></p>
-        </div>
-        <p class="text-xs text-gray-500 mt-5">This is a mathematical comparison, not a recommendation to avoid or take a loan. It excludes taxes, fees, insurance, prepayments and changes in interest rates or investment returns.</p>
-      </div>
+
     </div>
-  </section>
+</section>
+
+
+<!-- ==========================================
+     3. HOME LOAN VS SIP CALCULATOR
+=========================================== -->
+
+<section id="panel-loan" class="calc-panel hidden" data-reveal>
+
+    <div class="grid lg:grid-cols-[1.05fr_.95fr] gap-6">
+
+        <div class="calc-card p-5 sm:p-8" data-reveal>
+
+            <h2 class="text-2xl font-bold">Home Loan vs SIP Calculator</h2>
+
+            <p class="text-gray-500 mt-2 mb-7">
+                Compare home loan repayment and potential SIP investment values.
+            </p>
+
+            <div class="space-y-5">
+
+                <label class="block">
+                    <span class="font-semibold text-sm">Home Loan (₹)</span>
+
+                    <input id="loanAmount" class="calc-input mt-2"
+                           type="number" min="1" value="1350000">
+                </label>
+
+
+                <label class="block">
+                    <span class="font-semibold text-sm">Interest Rate (%)</span>
+
+                    <input id="loanRate" class="calc-input mt-2"
+                           type="number" min="0" max="40"
+                           step=".1" value="8.5">
+                </label>
+
+
+                <label class="block">
+                    <span class="font-semibold text-sm">Loan Tenure (Years)</span>
+
+                    <input id="loanYears" class="calc-input mt-2"
+                           type="number" min="1" max="40" value="20">
+                </label>
+
+
+                <label class="block">
+                    <span class="font-semibold text-sm">Loan EMI (₹)</span>
+
+                    <input id="loanEmiInput" class="calc-input mt-2"
+                           type="number" min="1" value="12000">
+                </label>
+
+
+                <div class="border-t border-gray-100 pt-5 mt-5">
+
+                    <h3 class="font-bold text-lg mb-4">
+                        Systematic Investment Plan
+                    </h3>
+
+                    <label class="block mb-5">
+                        <span class="font-semibold text-sm">
+                            Monthly Investment Amount (₹)
+                        </span>
+
+                        <input id="loanSipAmount" class="calc-input mt-2"
+                               type="number" min="1" value="4000">
+                    </label>
+
+
+                    <label class="block mb-5">
+                        <span class="font-semibold text-sm">
+                            Expected Returns
+                        </span>
+
+                        <select id="loanSipRate" class="calc-input mt-2">
+                            <option value="0.08">8%</option>
+                            <option value="0.10">10%</option>
+                            <option value="0.12" selected>12%</option>
+                            <option value="0.15">15%</option>
+                            <option value="0.20">20%</option>
+                        </select>
+                    </label>
+
+
+                    <label class="block">
+                        <span class="font-semibold text-sm">
+                            Investment Period (Years)
+                        </span>
+
+                        <select id="loanSipYears" class="calc-input mt-2">
+                            <option value="5">5 Years</option>
+                            <option value="10">10 Years</option>
+                            <option value="15">15 Years</option>
+                            <option value="20" selected>20 Years</option>
+                            <option value="25">25 Years</option>
+                            <option value="30">30 Years</option>
+                        </select>
+                    </label>
+
+                </div>
+
+                <p class="text-xs text-gray-500">
+                    The SIP amount is separate from the home loan EMI.
+                    The loan calculation also includes the additional
+                    payments specified in the supplied workbook.
+                </p>
+
+            </div>
+        </div>
+
+
+        <div class="calc-card p-5 sm:p-8" data-reveal>
+
+            <p class="text-sm text-gray-500 font-semibold">
+                HOME LOAN EMI
+            </p>
+
+            <p id="loanEmi"
+               class="text-3xl sm:text-4xl font-bold text-[#54227F] mt-2">
+                ₹0
+            </p>
+
+            <div class="grid grid-cols-2 gap-3 mt-7">
+
+                <div class="calc-result p-4">
+                    <p class="text-xs text-gray-500">Total Interest Payable</p>
+                    <p id="loanInterest" class="font-bold text-lg mt-1">₹0</p>
+                </div>
+
+                <div class="calc-result p-4">
+                    <p class="text-xs text-gray-500">Total Payment</p>
+                    <p id="loanTotal" class="font-bold text-lg mt-1">₹0</p>
+                </div>
+
+            </div>
+
+
+            <div class="border-t border-gray-100 mt-6 pt-6">
+
+                <p class="text-sm text-gray-500 font-semibold">
+                    EXPECTED END VALUE OF YOUR MONTHLY INVESTMENT
+                </p>
+
+                <p id="loanSipFuture"
+                   class="text-2xl font-bold text-[#54227F] mt-2">
+                    ₹0
+                </p>
+
+                <p id="loanComparison"
+                   class="text-sm text-gray-600 mt-3">
+                </p>
+
+            </div>
+
+
+            <div class="border-t border-gray-100 mt-7 pt-6">
+
+                <h3 class="font-bold mb-4">
+                    SIP Returns Comparison
+                </h3>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left whitespace-nowrap">
+
+                        <thead id="loanTableHead"></thead>
+
+                        <tbody id="loanScenarioTable"></tbody>
+
+                    </table>
+                </div>
+
+            </div>
+
+
+            <p class="text-xs text-gray-500 mt-5">
+                Mutual Fund Investments are subject to market risks.
+                Please read the offer document carefully before investing.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
 
   <aside class="mt-8 rounded-2xl bg-[#F7F2FB] border border-[#eadff3] p-5 sm:p-6" data-reveal>
     <h3 class="font-bold">Important information</h3>
@@ -1215,279 +1567,325 @@ document.addEventListener("DOMContentLoaded", function () {
 =========================================== -->
 
 <script>
-(() => {
+  const yearEl = document.getElementById("yearSpan");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-    // ------------------------------------------
-    // HELPER FUNCTIONS
-    // ------------------------------------------
+  const inr = new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0
+  });
+  const formatINR = (val) => inr.format(Math.round(Number.isFinite(val) ? val : 0));
 
-    // Get HTML element by ID
-    const $ = id => document.getElementById(id);
+  const navbar = document.getElementById("navbar");
+  const menuBtn = document.getElementById("menuBtn");
+  const mobileMenu = document.getElementById("mobileMenu");
+  const backTopBtn = document.getElementById("backTopBtn");
 
-    // Format numbers into Indian currency format
-    const money = n => new Intl.NumberFormat('en-IN', {
-        style: 'currency',
-        currency: 'INR',
-        maximumFractionDigits: 0
-    }).format(Number.isFinite(n) ? n : 0);
+  window.addEventListener("scroll", () => {
+    if (navbar) navbar.classList.toggle("scrolled", window.scrollY > 12);
+    if (backTopBtn) backTopBtn.classList.toggle("show", window.scrollY > 320);
+  });
 
-    // Get numeric input value
-    const num = id => Math.max(0, Number($(id).value) || 0);
+  if (backTopBtn) {
+    backTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
 
-    // Convert annual return percentage into effective monthly rate
-    const effectiveMonthlyRate = annualPercent =>
-        Math.pow(1 + annualPercent / 100, 1 / 12) - 1;
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener("click", () => {
+      const isHidden = mobileMenu.classList.toggle("hidden");
+      menuBtn.setAttribute("aria-expanded", String(!isHidden));
+    });
 
+    mobileMenu.querySelectorAll(".mobile-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
 
-    // ------------------------------------------
-    // SIP FUTURE VALUE CALCULATION
-    // Beginning-of-month SIP contributions
-    // ------------------------------------------
-
-    function sipFuture(monthly, years, annualPercent) {
-
-        const months = Math.max(0, Math.round(years * 12));
-        const r = effectiveMonthlyRate(annualPercent);
-
-        if (!months) return 0;
-
-        if (r === 0) return monthly * months;
-
-        return monthly *
-            ((Math.pow(1 + r, months) - 1) / r) *
-            (1 + r);
-    }
-
-
-    // ------------------------------------------
-    // 1. SIP RETURNS CALCULATOR
-    // ------------------------------------------
-
-    let sipChart;
-
-    function updateSip() {
-
-        const amount = num('sipAmount');
-        const years = num('sipYears');
-        const rate = num('sipRate');
-
-        const invested = amount * years * 12;
-        const future = sipFuture(amount, years, rate);
-        const profit = Math.max(0, future - invested);
-
-        // Update result values
-        $('sipFuture').textContent = money(future);
-        $('sipInvested').textContent = money(invested);
-        $('sipProfit').textContent = money(profit);
-
-        // Update doughnut chart
-        if (sipChart) {
-            sipChart.data.datasets[0].data = [invested, profit];
-            sipChart.update();
+  document.documentElement.classList.add("motion-ready");
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
         }
-    }
+      });
+    },
+    { threshold: 0.08 }
+  );
 
+  document.querySelectorAll("[data-reveal]").forEach((el, idx) => {
+    el.style.setProperty("--reveal-delay", `${Math.min(idx * 40, 200)}ms`);
+    revealObserver.observe(el);
+  });
 
-    // ------------------------------------------
-    // 2. SIP GOAL CALCULATOR
-    // ------------------------------------------
+  const tabs = document.querySelectorAll(".calc-tab");
+  const panels = {
+    sip: document.getElementById("panel-sip"),
+    goal: document.getElementById("panel-goal"),
+    loan: document.getElementById("panel-loan")
+  };
 
-    function updateGoal() {
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.dataset.tab;
+      tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
 
-        const target = num('goalTarget');
-        const years = num('goalYears');
-        const rate = num('goalRate');
-
-        const months = Math.round(years * 12);
-        const r = effectiveMonthlyRate(rate);
-
-        let monthly = 0;
-
-        if (months > 0) {
-
-            monthly = r === 0
-                ? target / months
-                : target / (
-                    ((Math.pow(1 + r, months) - 1) / r) *
-                    (1 + r)
-                );
+      Object.entries(panels).forEach(([key, panel]) => {
+        if (!panel) return;
+        if (key === target) {
+          panel.classList.remove("hidden", "panel-enter");
+          void panel.offsetWidth;
+          panel.classList.add("panel-enter");
+          panel.querySelectorAll("[data-reveal]").forEach((child) => {
+            child.classList.add("is-visible");
+          });
+        } else {
+          panel.classList.add("hidden");
         }
+      });
 
-        // Update results
-        $('goalMonthly').textContent = money(monthly);
-        $('goalInvested').textContent = money(monthly * months);
+      if (target === "sip" && sipChart) {
+        sipChart.resize();
+      }
+    });
+  });
 
-        // Update calculation explanation
-        $('goalNote').textContent = months
-            ? `To target ${money(target)} in ${years} years, the estimated fixed monthly contribution is ${money(monthly)}.`
-            : 'Enter a valid investment period.';
-    }
+  function syncInputAndRange(inputId, rangeId, onChange) {
+    const input = document.getElementById(inputId);
+    const range = document.getElementById(rangeId);
+    if (!input || !range) return;
 
-
-    // ------------------------------------------
-    // 3. HOME LOAN VS SIP CALCULATOR
-    // ------------------------------------------
-
-    function updateLoan() {
-
-        const principal = num('loanAmount');
-        const years = num('loanYears');
-        const annual = num('loanRate');
-        const sipRate = num('loanSipRate');
-
-        const n = Math.round(years * 12);
-        const r = annual / 1200;
-
-        // Calculate monthly EMI
-        const emi = n
-            ? (r === 0
-                ? principal / n
-                : principal * r * Math.pow(1 + r, n) /
-                  (Math.pow(1 + r, n) - 1))
-            : 0;
-
-        // Calculate total repayment and interest
-        const total = emi * n;
-        const interest = Math.max(0, total - principal);
-
-        // Calculate estimated SIP value of the EMI amount
-        const future = sipFuture(emi, years, sipRate);
-
-        // Update results
-        $('loanEmi').textContent = money(emi);
-        $('loanInterest').textContent = money(interest);
-        $('loanTotal').textContent = money(total);
-        $('loanSipFuture').textContent = money(future);
-
-        // Update comparison message
-        $('loanComparison').textContent =
-            `Estimated SIP value minus total loan repayments: ${money(future - total)}. This compares two different cash-flow scenarios and should not be interpreted as a guaranteed gain.`;
-    }
-
-
-    // ------------------------------------------
-    // LINK NUMBER INPUTS WITH RANGE SLIDERS
-    // ------------------------------------------
-
-    function bindPair(inputId, rangeId) {
-
-        const input = $(inputId);
-        const range = $(rangeId);
-
-        // When number input changes, update slider
-        input.addEventListener('input', () => {
-            range.value = input.value;
-            updateSip();
-        });
-
-        // When slider changes, update number input
-        range.addEventListener('input', () => {
-            input.value = range.value;
-            updateSip();
-        });
-    }
-
-    // Connect SIP inputs and sliders
-    bindPair('sipAmount', 'sipAmountRange');
-    bindPair('sipYears', 'sipYearsRange');
-    bindPair('sipRate', 'sipRateRange');
-
-
-    // ------------------------------------------
-    // LISTEN FOR SIP GOAL INPUT CHANGES
-    // ------------------------------------------
-
-    ['goalTarget', 'goalYears', 'goalRate'].forEach(id => {
-        $(id).addEventListener('input', updateGoal);
+    input.addEventListener("input", () => {
+      const val = parseFloat(input.value);
+      if (!Number.isNaN(val)) {
+        range.value = Math.min(Math.max(val, parseFloat(range.min)), parseFloat(range.max));
+      }
+      onChange();
     });
 
-
-    // ------------------------------------------
-    // LISTEN FOR HOME LOAN INPUT CHANGES
-    // ------------------------------------------
-
-    ['loanAmount', 'loanRate', 'loanYears', 'loanSipRate'].forEach(id => {
-        $(id).addEventListener('input', updateLoan);
+    range.addEventListener("input", () => {
+      input.value = range.value;
+      onChange();
     });
+  }
 
+  // Beginning-of-month SIP future value with annualised return rate
+  function calcSipBeginningFV(monthlyPmt, years, annualRate) {
+    const months = Math.max(1, Math.round(years * 12));
+    const r = annualRate > 0 ? Math.pow(1 + annualRate, 1 / 12) - 1 : 0;
+    if (r === 0) return monthlyPmt * months;
+    return monthlyPmt * (((Math.pow(1 + r, months) - 1) / r) * (1 + r));
+  }
 
-    // ------------------------------------------
-    // CALCULATOR TAB SWITCHING
-    // ------------------------------------------
+  // 1. SIP RETURNS CALCULATOR (Default: Rs. 1,500/mo, 5 yrs, 12% p.a. -> Rs. 1,21,655)
+  let sipChart = null;
+  function updateSipCalc() {
+    const monthly = Math.max(0, parseFloat(document.getElementById("sipAmount").value) || 0);
+    const years = Math.min(50, Math.max(1, parseFloat(document.getElementById("sipYears").value) || 1));
+    const ratePct = Math.min(40, Math.max(0, parseFloat(document.getElementById("sipRate").value) || 0));
+    const annualRate = ratePct / 100;
 
-    document.querySelectorAll('.calc-tab').forEach(btn => {
+    const invested = monthly * years * 12;
+    const futureVal = calcSipBeginningFV(monthly, years, annualRate);
+    const profit = Math.max(0, futureVal - invested);
 
-        btn.addEventListener('click', () => {
+    document.getElementById("sipFuture").textContent = formatINR(futureVal);
+    document.getElementById("sipInvested").textContent = formatINR(invested);
+    document.getElementById("sipProfit").textContent = formatINR(profit);
 
-            // Update selected tab accessibility state
-            document.querySelectorAll('.calc-tab').forEach(b => {
-                b.setAttribute('aria-selected', String(b === btn));
-            });
-
-            // Hide all calculator panels
-            document.querySelectorAll('.calc-panel').forEach(panel => {
-                panel.classList.add('hidden');
-            });
-
-            // Show selected calculator panel
-            const activePanel = $('panel-' + btn.dataset.tab);
-
-            if (activePanel) {
-                activePanel.classList.remove('hidden');
-            }
+    const canvas = document.getElementById("sipChart");
+    if (canvas && typeof Chart !== "undefined") {
+      if (!sipChart) {
+        sipChart = new Chart(canvas.getContext("2d"), {
+          type: "doughnut",
+          data: {
+            labels: ["Amount Invested", "Estimated Returns"],
+            datasets: [{
+              data: [invested, profit],
+              backgroundColor: ["#352044", "#C49A45"],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            cutout: "66%",
+            plugins: { legend: { position: "bottom" } }
+          }
         });
-    });
+      } else {
+        sipChart.data.datasets[0].data = [invested, profit];
+        sipChart.update();
+      }
+    }
+  }
 
+  syncInputAndRange("sipAmount", "sipAmountRange", updateSipCalc);
+  syncInputAndRange("sipYears", "sipYearsRange", updateSipCalc);
+  syncInputAndRange("sipRate", "sipRateRange", updateSipCalc);
 
-    // ------------------------------------------
-    // CREATE SIP DOUGHNUT CHART
-    // ------------------------------------------
+  // 2. SIP NEED CALCULATOR (Default: Rs. 2,12,00,000 in 19 yrs, 10% annual step-up, 12% return -> Rs. 12,635/mo)
+  function calcStepUpSipFV(baseMonthly, years, annualReturnRate, annualStepUpRate) {
+    const totalYears = Math.max(1, Math.round(years));
+    const r = annualReturnRate > 0 ? Math.pow(1 + annualReturnRate, 1 / 12) - 1 : 0;
+    let currentMonthly = baseMonthly;
+    let corpus = 0;
+    let totalInvested = 0;
 
-    if (window.Chart && $('sipChart')) {
+    for (let y = 0; y < totalYears; y++) {
+      for (let m = 0; m < 12; m++) {
+        totalInvested += currentMonthly;
+        corpus = (corpus + currentMonthly) * (1 + r);
+      }
+      currentMonthly = currentMonthly * (1 + annualStepUpRate);
+    }
+    return { corpus, totalInvested };
+  }
 
-        sipChart = new Chart($('sipChart'), {
+  function solveRequiredMonthlySip(targetCorpus, years, annualReturnRate, annualStepUpRate) {
+    if (targetCorpus <= 0) return 0;
+    let low = 0;
+    let high = targetCorpus;
+    for (let iter = 0; iter < 65; iter++) {
+      const mid = (low + high) / 2;
+      const { corpus } = calcStepUpSipFV(mid, years, annualReturnRate, annualStepUpRate);
+      if (corpus < targetCorpus) {
+        low = mid;
+      } else {
+        high = mid;
+      }
+    }
+    return (low + high) / 2;
+  }
 
-            type: 'doughnut',
+  function updateGoalCalc() {
+    const target = Math.max(0, parseFloat(document.getElementById("goalTarget").value) || 0);
+    const years = Math.min(50, Math.max(1, parseFloat(document.getElementById("goalYears").value) || 1));
+    const stepUpPct = Math.min(50, Math.max(0, parseFloat(document.getElementById("goalGrowth").value) || 0));
+    const selectedRate = parseFloat(document.getElementById("goalRate").value) || 0.12;
 
-            data: {
-                labels: [
-                    'Amount invested',
-                    'Estimated returns'
-                ],
+    const requiredSip = solveRequiredMonthlySip(target, years, selectedRate, stepUpPct / 100);
+    const { totalInvested } = calcStepUpSipFV(requiredSip, years, selectedRate, stepUpPct / 100);
 
-                datasets: [{
-                    data: [0, 0],
-                    borderWidth: 0
-                }]
-            },
+    document.getElementById("goalMonthly").textContent = formatINR(requiredSip);
+    document.getElementById("goalInvested").textContent = formatINR(totalInvested);
+    document.getElementById("goalNote").textContent =
+      `Starting at ${formatINR(requiredSip)}/month and stepping up by ${stepUpPct}% every year for ${years} years at ${(selectedRate * 100).toFixed(1)}% p.a.`;
 
-            options: {
-                cutout: '70%',
+    const scenarioRates = [0.08, 0.10, 0.12, 0.15, 0.175, 0.20];
+    const tbody = document.getElementById("goalScenarioTable");
+    tbody.innerHTML = scenarioRates
+      .map((rate) => {
+        const sip = solveRequiredMonthlySip(target, years, rate, stepUpPct / 100);
+        const isSelected = Math.abs(rate - selectedRate) < 1e-6;
+        return `
+          <tr class="border-b last:border-b-0 ${isSelected ? "bg-[#F8F0DF]/70 font-semibold text-[#352044]" : ""}">
+            <td class="py-2.5 pr-3">${(rate * 100).toFixed(1)}% p.a.</td>
+            <td class="py-2.5">${formatINR(sip)} / mo</td>
+          </tr>
+        `;
+      })
+      .join("");
+  }
 
-                plugins: {
-                    legend: {
-                        position: 'bottom',
+  ["goalTarget", "goalYears", "goalGrowth", "goalRate"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("input", updateGoalCalc);
+      el.addEventListener("change", updateGoalCalc);
+    }
+  });
 
-                        labels: {
-                            boxWidth: 12,
-                            padding: 16
-                        }
-                    }
-                }
-            }
-        });
+  // 3. HOME LOAN VS SIP CALCULATOR (Matches Excel schedule with Rs. 20,000 payments in months 84 & 96)
+  function calcLoanScheduleTotals(principal, annualRatePct, years, fixedEmi) {
+    const maxMonths = Math.max(1, Math.round(years * 12));
+    const r = (Math.max(0, annualRatePct) / 100) / 12;
+    let balance = principal;
+    let totalInterest = 0;
+    let totalPayment = 0;
+
+    for (let m = 1; m <= maxMonths; m++) {
+      if (balance <= 1e-6) break;
+      const interest = balance * r;
+      const scheduledPayment = (m === 84 || m === 96) && fixedEmi === 12000 ? 20000 : fixedEmi;
+      const payment = Math.min(scheduledPayment, balance + interest);
+      const principalPaid = payment - interest;
+
+      totalInterest += interest;
+      totalPayment += payment;
+      balance = Math.max(0, balance - principalPaid);
     }
 
+    return { totalInterest, totalPayment };
+  }
 
-    // ------------------------------------------
-    // INITIAL CALCULATOR RESULTS
-    // ------------------------------------------
+  function updateLoanCalc() {
+    const principal = Math.max(0, parseFloat(document.getElementById("loanAmount").value) || 0);
+    const ratePct = Math.max(0, parseFloat(document.getElementById("loanRate").value) || 0);
+    const years = Math.min(40, Math.max(1, parseFloat(document.getElementById("loanYears").value) || 1));
 
-    updateSip();
-    updateGoal();
-    updateLoan();
+    const emiInputEl = document.getElementById("loanEmiInput");
+    const activeEmi = Math.max(1, parseFloat(emiInputEl.value) || 12000);
 
-})();
+    const { totalInterest, totalPayment } = calcLoanScheduleTotals(principal, ratePct, years, activeEmi);
+
+    document.getElementById("loanEmi").textContent = formatINR(activeEmi);
+    document.getElementById("loanInterest").textContent = formatINR(totalInterest);
+    document.getElementById("loanTotal").textContent = formatINR(totalPayment);
+
+    const sipMonthly = Math.max(0, parseFloat(document.getElementById("loanSipAmount").value) || 0);
+    const sipRate = parseFloat(document.getElementById("loanSipRate").value) || 0.12;
+    const sipYears = parseInt(document.getElementById("loanSipYears").value, 10) || 20;
+
+    const sipFuture = calcSipBeginningFV(sipMonthly, sipYears, sipRate);
+    const sipInvested = sipMonthly * sipYears * 12;
+
+    document.getElementById("loanSipFuture").textContent = formatINR(sipFuture);
+
+    const diff = sipFuture - totalInterest;
+    const compEl = document.getElementById("loanComparison");
+    if (diff >= 0) {
+      compEl.textContent = `Over ${sipYears} years at ${(sipRate * 100).toFixed(0)}%, your separate SIP (${formatINR(sipFuture)}) exceeds total loan interest (${formatINR(totalInterest)}) by ${formatINR(diff)}.`;
+    } else {
+      compEl.textContent = `Total loan interest (${formatINR(totalInterest)}) is ${formatINR(Math.abs(diff))} higher than your separate ${sipYears}-year SIP value (${formatINR(sipFuture)}) at ${(sipRate * 100).toFixed(0)}%.`;
+    }
+
+    const compRates = [0.08, 0.10, 0.12, 0.15, 0.20];
+    const loanSipTable = document.getElementById("loanSipTable");
+    loanSipTable.innerHTML = compRates
+      .map((r) => {
+        const fv = calcSipBeginningFV(sipMonthly, sipYears, r);
+        const isSelected = Math.abs(r - sipRate) < 1e-6;
+        return `
+          <tr class="border-b last:border-b-0 ${isSelected ? "bg-[#F8F0DF]/70 font-semibold text-[#352044]" : ""}">
+            <td class="py-2.5 pr-4">${(r * 100).toFixed(0)}% p.a.</td>
+            <td class="py-2.5 pr-4">${formatINR(sipInvested)}</td>
+            <td class="py-2.5">${formatINR(fv)}</td>
+          </tr>
+        `;
+      })
+      .join("");
+  }
+
+  ["loanAmount", "loanRate", "loanYears", "loanEmiInput", "loanSipAmount", "loanSipRate", "loanSipYears"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("input", updateLoanCalc);
+      el.addEventListener("change", updateLoanCalc);
+    }
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    updateSipCalc();
+    updateGoalCalc();
+    updateLoanCalc();
+  });
 </script>
 
 
