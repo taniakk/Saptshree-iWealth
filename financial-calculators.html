@@ -50,8 +50,9 @@
         padding-top: 96px;
     }
 
+    /* Keep .hidden working without overriding responsive desktop utilities */
     .hidden {
-        display: none !important;
+        display: none;
     }
 
     /* NAVBAR */
@@ -164,6 +165,18 @@
     .mobile-nav-link[aria-current="page"] {
         background: #F0EAF5;
         color: #684780;
+    }
+
+    /* Ensure desktop nav is visible and mobile button/drawer stay hidden at >= 1280px */
+    @media (min-width: 1280px) {
+        .navbar nav.hidden.xl\:flex {
+            display: flex !important;
+        }
+
+        #menuBtn.xl\:hidden,
+        #mobileMenu.xl\:hidden {
+            display: none !important;
+        }
     }
 
     @media (max-width: 1279px) {
