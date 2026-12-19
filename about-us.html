@@ -15,7 +15,6 @@
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#352044">
 
-    <link rel="canonical" href="https://saptshreeiwealth.vercel.app/about.html">
 
     <meta property="og:title" content="About Saptshree iWealth | Our Story & Philosophy">
     <meta property="og:description" content="A journey built on trust, personalised financial guidance and lasting relationships.">
@@ -68,6 +67,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
 
 <style>
 
@@ -160,15 +160,18 @@ h1, h2, h3, h4 {
     box-shadow: 0 15px 35px rgba(53,32,68,.13);
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
     transform: translateY(8px);
-    transition: all .25s ease;
+    transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
     z-index: 100;
 }
 
-.nav-more:hover .nav-dropdown,
-.nav-more:focus-within .nav-dropdown {
+/* OPEN DROPDOWN THROUGH JAVASCRIPT */
+
+.nav-more.dropdown-open .nav-dropdown {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
     transform: translateY(0);
 }
 
@@ -457,9 +460,12 @@ h1, h2, h3, h4 {
 }
 
 </style>
+
+
 </head>
 
 <body>
+
 
 <!-- ==========================================
      PREMIUM RESPONSIVE MULTI-PAGE NAVBAR
@@ -508,7 +514,8 @@ h1, h2, h3, h4 {
                 <button
                     type="button"
                     class="nav-link flex items-center gap-2 text-[14px] 2xl:text-[15px]"
-                    aria-haspopup="true">
+                    aria-haspopup="true"
+                    aria-expanded="false">
 
                     More
                     <i class="fa-solid fa-chevron-down text-[10px]"></i>
@@ -535,6 +542,47 @@ h1, h2, h3, h4 {
                     <a href="index.html#testimonials">
                         <i class="fa-solid fa-star"></i>
                         Client Reviews
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- CLIENT LOGIN DROPDOWN -->
+            <div class="nav-more relative">
+
+                <button
+                    type="button"
+                    class="inline-flex items-center gap-2 border border-brand text-brand-dark hover:bg-brand-pale px-4 2xl:px-5 py-3 rounded-md transition duration-300 text-[13px] 2xl:text-sm font-bold whitespace-nowrap"
+                    aria-haspopup="true"
+                    aria-expanded="false">
+
+                    <i class="fa-solid fa-user-lock"></i>
+                    Client Login
+                    <i class="fa-solid fa-chevron-down text-[10px]"></i>
+
+                </button>
+
+                <div class="nav-dropdown">
+
+                    <a href="https://cdesk.njwealth.in/cdesk/login"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <i class="fa-solid fa-laptop"></i>
+                        Client Desk
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-auto"></i>
+
+                    </a>
+
+                    <a href="https://ewa.njindiaonline.com/ewa/login"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <i class="fa-solid fa-wallet"></i>
+                        E-Wealth Account
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-auto"></i>
+
                     </a>
 
                 </div>
@@ -618,6 +666,35 @@ h1, h2, h3, h4 {
                 Client Reviews
             </a>
 
+            <!-- EXISTING CLIENT LOGIN -->
+            <div class="pt-4 pb-2">
+                <span class="text-[11px] font-bold uppercase tracking-[2px] text-brand-light px-3">
+                    Existing Clients
+                </span>
+            </div>
+
+            <a href="https://cdesk.njwealth.in/cdesk/login"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="mobile-nav-link mobile-link flex items-center gap-3">
+
+                <i class="fa-solid fa-laptop text-brand"></i>
+                Client Desk
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-auto"></i>
+
+            </a>
+
+            <a href="https://ewa.njindiaonline.com/ewa/login"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="mobile-nav-link mobile-link flex items-center gap-3">
+
+                <i class="fa-solid fa-wallet text-brand"></i>
+                E-Wealth Account
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-auto"></i>
+
+            </a>
+
             <!-- MOBILE CONTACT BUTTON -->
             <a href="contact.html"
                class="bg-brand-dark hover:bg-brand text-white text-center py-4 rounded-lg text-sm font-bold mt-5 transition mobile-link">
@@ -632,6 +709,7 @@ h1, h2, h3, h4 {
     </div>
 
 </header>
+
 
 
 
@@ -1642,7 +1720,8 @@ window.addEventListener('scroll', function() {
 
 </script>
 
-<!-- MOBILE NAVBAR AUTO-CLOSE ON SCROLL DOWN -->
+
+<!-- MOBILE NAVBAR & DROPDOWN AUTO-CLOSE -->
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -1655,14 +1734,34 @@ document.addEventListener('DOMContentLoaded', function () {
 
     let lastScrollY = window.scrollY;
 
+    // Close all dropdowns
+    function closeAllDropdowns() {
+
+        document.querySelectorAll('.nav-more').forEach(function (dropdown) {
+
+            dropdown.classList.remove('dropdown-open');
+
+            const button = dropdown.querySelector('button');
+
+            if (button) {
+                button.setAttribute('aria-expanded', 'false');
+            }
+
+        });
+
+    }
+
     // Close mobile navbar
     function closeMobileMenu() {
+
         mobileMenu.classList.add('hidden');
         menuBtn.setAttribute('aria-expanded', 'false');
 
         if (menuIcon) {
             menuIcon.className = 'fa-solid fa-bars';
         }
+
+        closeAllDropdowns();
     }
 
     // Toggle mobile navbar
@@ -1685,12 +1784,44 @@ document.addEventListener('DOMContentLoaded', function () {
     // Hamburger button
     menuBtn.addEventListener('click', toggleMobileMenu);
 
-    // Close after clicking navigation links
+    // Close after clicking mobile navigation links
     document.querySelectorAll('.mobile-link').forEach(function (link) {
+
         link.addEventListener('click', closeMobileMenu);
+
     });
 
-    // Auto-close when scrolling DOWN on mobile/tablet
+    // Toggle desktop dropdowns
+    document.querySelectorAll('.nav-more > button').forEach(function (button) {
+
+        button.addEventListener('click', function (e) {
+
+            e.stopPropagation();
+
+            const parent = button.closest('.nav-more');
+            const isOpen = parent.classList.contains('dropdown-open');
+
+            closeAllDropdowns();
+
+            if (!isOpen) {
+                parent.classList.add('dropdown-open');
+                button.setAttribute('aria-expanded', 'true');
+            }
+
+        });
+
+    });
+
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', function (e) {
+
+        if (!e.target.closest('.nav-more')) {
+            closeAllDropdowns();
+        }
+
+    });
+
+    // Auto-close navbar and dropdowns when scrolling DOWN
     window.addEventListener('scroll', function () {
 
         const currentScrollY = window.scrollY;
@@ -1701,6 +1832,10 @@ document.addEventListener('DOMContentLoaded', function () {
             currentScrollY > 80
         ) {
             closeMobileMenu();
+        }
+
+        if (Math.abs(currentScrollY - lastScrollY) > 5) {
+            closeAllDropdowns();
         }
 
         lastScrollY = currentScrollY;
@@ -1718,6 +1853,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 });
 </script>
+
 
 </body>
 </html>

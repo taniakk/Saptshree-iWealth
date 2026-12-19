@@ -15,7 +15,6 @@
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#352044">
 
-    <link rel="canonical" href="https://saptshreeiwealth.vercel.app/services.html">
 
     <meta property="og:title" content="Our Services | Saptshree iWealth">
     <meta property="og:description" content="Explore financial planning, mutual fund guidance and insurance solutions with Saptshree iWealth.">
@@ -68,6 +67,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
 
 <style>
 :root {
@@ -144,6 +144,8 @@ h1, h2, h3, h4 {
     color: var(--green);
 }
 
+/* NAVBAR DROPDOWN */
+
 .nav-more {
     position: relative;
 }
@@ -160,15 +162,18 @@ h1, h2, h3, h4 {
     box-shadow: 0 15px 35px rgba(53,32,68,.13);
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
     transform: translateY(8px);
-    transition: all .25s ease;
+    transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
     z-index: 100;
 }
 
-.nav-more:hover .nav-dropdown,
-.nav-more:focus-within .nav-dropdown {
+/* OPEN DROPDOWN THROUGH JAVASCRIPT */
+
+.nav-more.dropdown-open .nav-dropdown {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
     transform: translateY(0);
 }
 
@@ -523,9 +528,12 @@ h1, h2, h3, h4 {
     }
 }
 </style>
+
+
 </head>
 
 <body id="top">
+
 
 
 <!-- ==========================================
@@ -575,7 +583,8 @@ h1, h2, h3, h4 {
                 <button
                     type="button"
                     class="nav-link flex items-center gap-2 text-[14px] 2xl:text-[15px]"
-                    aria-haspopup="true">
+                    aria-haspopup="true"
+                    aria-expanded="false">
 
                     More
                     <i class="fa-solid fa-chevron-down text-[10px]"></i>
@@ -602,6 +611,43 @@ h1, h2, h3, h4 {
                     <a href="index.html#testimonials">
                         <i class="fa-solid fa-star"></i>
                         Client Reviews
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- CLIENT LOGIN DROPDOWN -->
+            <div class="nav-more relative">
+
+                <button
+                    type="button"
+                    class="inline-flex items-center gap-2 border border-brand text-brand-dark hover:bg-brand-pale px-4 2xl:px-5 py-3 rounded-md transition duration-300 text-[13px] 2xl:text-sm font-bold whitespace-nowrap"
+                    aria-haspopup="true"
+                    aria-expanded="false">
+
+                    <i class="fa-solid fa-user-lock"></i>
+                    Client Login
+                    <i class="fa-solid fa-chevron-down text-[10px]"></i>
+
+                </button>
+
+                <div class="nav-dropdown">
+
+                    <a href="https://cdesk.njwealth.in/cdesk/login"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <i class="fa-solid fa-laptop"></i>
+                        Client Desk
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-auto"></i>
+                    </a>
+
+                    <a href="https://ewa.njindiaonline.com/ewa/login"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <i class="fa-solid fa-wallet"></i>
+                        E-Wealth Account
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-auto"></i>
                     </a>
 
                 </div>
@@ -683,6 +729,35 @@ h1, h2, h3, h4 {
 
             <a href="index.html#testimonials" class="mobile-nav-link mobile-link">
                 Client Reviews
+            </a>
+
+            <!-- EXISTING CLIENT LOGIN -->
+            <div class="pt-4 pb-2">
+                <span class="text-[11px] font-bold uppercase tracking-[2px] text-brand-light px-3">
+                    Existing Clients
+                </span>
+            </div>
+
+            <a href="https://cdesk.njwealth.in/cdesk/login"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="mobile-nav-link mobile-link flex items-center gap-3">
+
+                <i class="fa-solid fa-laptop text-brand"></i>
+                Client Desk
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-auto"></i>
+
+            </a>
+
+            <a href="https://ewa.njindiaonline.com/ewa/login"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="mobile-nav-link mobile-link flex items-center gap-3">
+
+                <i class="fa-solid fa-wallet text-brand"></i>
+                E-Wealth Account
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-auto"></i>
+
             </a>
 
             <!-- MOBILE CONTACT BUTTON -->
@@ -861,10 +936,11 @@ h1, h2, h3, h4 {
                     Guidance related to mutual funds and long-term wealth planning through NJ Insurance Brokers Pvt. Ltd., with a focus on understanding financial goals and investment choices.
                 </p>
 
-                <a href="home.html#contact" class="service-card-link">
-                    Discuss Your Requirements
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
+                <a href="mutual-fund-planning.html"
+   class="service-card-link">
+    Explore Service
+    <i class="fa-solid fa-arrow-right"></i>
+</a>
 
             </div>
 
@@ -883,10 +959,11 @@ h1, h2, h3, h4 {
                     Financial planning built around your life goals, priorities and time horizons. Bring clarity to your financial priorities with a structured approach.
                 </p>
 
-                <a href="home.html#contact" class="service-card-link">
-                    Discuss Your Requirements
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
+                <a href="goal-based-planning.html"
+   class="service-card-link">
+    Explore Service
+    <i class="fa-solid fa-arrow-right"></i>
+</a>
 
             </div>
 
@@ -905,10 +982,11 @@ h1, h2, h3, h4 {
                     A long-term perspective towards wealth creation, supported by financial planning discussions around individual goals and changing priorities.
                 </p>
 
-                <a href="home.html#contact" class="service-card-link">
-                    Discuss Your Requirements
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
+               <a href="wealth-creation.html"
+   class="service-card-link">
+    Explore Service
+    <i class="fa-solid fa-arrow-right"></i>
+</a>
 
             </div>
 
@@ -927,10 +1005,11 @@ h1, h2, h3, h4 {
                     Explore life insurance-related options and understand how financial protection can form part of your broader financial planning.
                 </p>
 
-                <a href="home.html#contact" class="service-card-link">
-                    Discuss Your Requirements
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
+                <a href="wealth-protection.html"
+   class="service-card-link">
+    Explore Service
+    <i class="fa-solid fa-arrow-right"></i>
+</a>
 
             </div>
 
@@ -949,10 +1028,11 @@ h1, h2, h3, h4 {
                     Consider income-related financial priorities and the importance of planning for wealth continuity across generations.
                 </p>
 
-                <a href="home.html#contact" class="service-card-link">
-                    Discuss Your Requirements
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
+               <a href="income-generation.html"
+   class="service-card-link">
+    Explore Service
+    <i class="fa-solid fa-arrow-right"></i>
+</a>
 
             </div>
 
@@ -971,10 +1051,11 @@ h1, h2, h3, h4 {
                     Understand health insurance options and consider how health-related financial protection may fit into your family's requirements.
                 </p>
 
-                <a href="home.html#contact" class="service-card-link">
-                    Discuss Your Requirements
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
+                <a href="health-insurance.html"
+   class="service-card-link">
+    Explore Service
+    <i class="fa-solid fa-arrow-right"></i>
+</a>
 
             </div>
 
@@ -993,10 +1074,11 @@ h1, h2, h3, h4 {
                     Explore general insurance options based on your personal circumstances and the protection requirements you wish to consider.
                 </p>
 
-                <a href="home.html#contact" class="service-card-link">
-                    Discuss Your Requirements
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
+            <a href="general-insurance.html"
+   class="service-card-link">
+    Explore Service
+    <i class="fa-solid fa-arrow-right"></i>
+</a>
 
             </div>
 
@@ -1015,10 +1097,11 @@ h1, h2, h3, h4 {
                     Explore two-wheeler and four-wheeler insurance options to understand the protection available for your vehicles.
                 </p>
 
-                <a href="home.html#contact" class="service-card-link">
-                    Discuss Your Requirements
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
+               <a href="vehicle-insurance.html"
+   class="service-card-link">
+    Explore Service
+    <i class="fa-solid fa-arrow-right"></i>
+</a>
 
             </div>
 
@@ -1037,10 +1120,11 @@ h1, h2, h3, h4 {
                     Encourage financial awareness across generations and help families consider the continuity and future direction of their wealth.
                 </p>
 
-                <a href="home.html#contact" class="service-card-link">
-                    Discuss Your Requirements
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
+               <a href="second-generation-wealth.html"
+   class="service-card-link">
+    Explore Service
+    <i class="fa-solid fa-arrow-right"></i>
+</a>
 
             </div>
 
@@ -1077,7 +1161,7 @@ h1, h2, h3, h4 {
                     Whether you are considering investments, protection or long-term financial goals, a thoughtful conversation can help bring clarity to the decisions ahead.
                 </p>
 
-                <a href="home.html#contact"
+                <a href="/con"
                    class="inline-flex items-center gap-3 bg-brand-dark hover:bg-brand text-white px-7 py-4 rounded-md text-sm font-bold mt-8 transition">
 
                     Start a Conversation
@@ -1732,7 +1816,8 @@ window.addEventListener('scroll', function() {
 });
 </script>
 
-<!-- MOBILE NAVBAR AUTO-CLOSE ON SCROLL DOWN -->
+
+<!-- MOBILE NAVBAR & DROPDOWN AUTO-CLOSE -->
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -1744,18 +1829,51 @@ document.addEventListener('DOMContentLoaded', function () {
     const menuIcon = menuBtn.querySelector('i');
 
     let lastScrollY = window.scrollY;
+    let scrollCloseTimer;
 
-    // Close mobile navbar
+    // CLOSE ALL DROPDOWNS
+    function closeAllDropdowns() {
+
+        document.querySelectorAll('.nav-more').forEach(function (dropdown) {
+
+            dropdown.classList.remove('dropdown-open');
+
+            const button = dropdown.querySelector(':scope > button');
+
+            if (button) {
+                button.setAttribute('aria-expanded', 'false');
+                button.blur();
+            }
+
+        });
+
+    }
+
+    // CLOSE MOBILE MENU
     function closeMobileMenu() {
+
         mobileMenu.classList.add('hidden');
+
         menuBtn.setAttribute('aria-expanded', 'false');
 
         if (menuIcon) {
             menuIcon.className = 'fa-solid fa-bars';
         }
+
+        closeAllDropdowns();
     }
 
-    // Toggle mobile navbar
+    // RESET NAVBAR
+    function resetNavbar() {
+
+        closeAllDropdowns();
+        closeMobileMenu();
+
+        lastScrollY = window.scrollY;
+
+    }
+
+    // TOGGLE MOBILE MENU
     function toggleMobileMenu() {
 
         const isOpen = !mobileMenu.classList.contains('hidden');
@@ -1763,26 +1881,72 @@ document.addEventListener('DOMContentLoaded', function () {
         if (isOpen) {
             closeMobileMenu();
         } else {
+
             mobileMenu.classList.remove('hidden');
+
             menuBtn.setAttribute('aria-expanded', 'true');
 
             if (menuIcon) {
                 menuIcon.className = 'fa-solid fa-xmark';
             }
+
         }
+
     }
 
-    // Hamburger button
+    // HAMBURGER BUTTON
     menuBtn.addEventListener('click', toggleMobileMenu);
 
-    // Close after clicking navigation links
+    // MOBILE LINKS
     document.querySelectorAll('.mobile-link').forEach(function (link) {
-        link.addEventListener('click', closeMobileMenu);
+
+        link.addEventListener('click', function () {
+            closeMobileMenu();
+        });
+
     });
 
-    // Auto-close when scrolling DOWN on mobile/tablet
+    // DESKTOP DROPDOWN TOGGLE
+    document.querySelectorAll('.nav-more > button').forEach(function (button) {
+
+        button.addEventListener('click', function (e) {
+
+            e.preventDefault();
+            e.stopPropagation();
+
+            const parent = button.closest('.nav-more');
+            const isOpen = parent.classList.contains('dropdown-open');
+
+            closeAllDropdowns();
+
+            if (!isOpen) {
+
+                parent.classList.add('dropdown-open');
+
+                button.setAttribute('aria-expanded', 'true');
+
+            }
+
+        });
+
+    });
+
+    // CLOSE WHEN CLICKING OUTSIDE
+    document.addEventListener('click', function (e) {
+
+        if (!e.target.closest('.nav-more')) {
+            closeAllDropdowns();
+        }
+
+    });
+
+    // CLOSE DROPDOWNS ON EVERY SCROLL
     window.addEventListener('scroll', function () {
 
+        // Close dropdown immediately
+        closeAllDropdowns();
+
+        // Close mobile menu when scrolling down
         const currentScrollY = window.scrollY;
 
         if (
@@ -1797,7 +1961,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
     }, { passive: true });
 
-    // Close when switching to desktop
+    // ALSO DETECT WHEEL / TOUCH SCROLL
+    window.addEventListener('wheel', function () {
+
+        closeAllDropdowns();
+
+    }, { passive: true });
+
+    window.addEventListener('touchmove', function () {
+
+        closeAllDropdowns();
+
+    }, { passive: true });
+
+    // CLOSE WHEN SWITCHING TO DESKTOP
     window.addEventListener('resize', function () {
 
         if (window.innerWidth >= 1280) {
@@ -1806,8 +1983,35 @@ document.addEventListener('DOMContentLoaded', function () {
 
     });
 
+    // CLOSE WHEN RETURNING THROUGH BROWSER BACK/FORWARD
+    window.addEventListener('pageshow', function () {
+
+        resetNavbar();
+
+    });
+
+    // CLOSE WHEN RETURNING TO THE WEBSITE TAB
+    document.addEventListener('visibilitychange', function () {
+
+        if (!document.hidden) {
+            resetNavbar();
+        }
+
+    });
+
+    // CLOSE AFTER RETURNING FROM AN EXTERNAL DASHBOARD
+    window.addEventListener('focus', function () {
+
+        resetNavbar();
+
+    });
+
+    // INITIAL STATE
+    resetNavbar();
+
 });
 </script>
+
 
 </body>
 </html>

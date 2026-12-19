@@ -1,1178 +1,1003 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+  <!-- BASIC META TAGS -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Financial Calculators | Saptshree iWealth</title>
-  <meta name="description" content="Explore SIP, SIP goal and home loan versus SIP calculators to estimate investment growth, monthly contributions and loan costs.">
-  <meta name="theme-color" content="#54227F">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <script>
-    tailwind.config = {
-  theme: {
-    extend: {
-      colors: {
-        brand: '#684780',
-        'brand-dark': '#352044',
-        'brand-deep': '#281832',
-        'brand-light': '#8B6BA0',
-        'brand-pale': '#F0EAF5',
-        'brand-soft': '#FAF8FC',
-        gold: '#C49A45',
-        'gold-light': '#D6B66F',
-        'gold-dark': '#A98032',
-        'gold-pale': '#F8F0DF',
-        leaf: '#C49A45'
-      }
+
+  <title>Financial Calculators | SIP, SWP & Investment Planning – Saptshree iWealth</title>
+
+  <meta name="description"
+    content="Use Saptshree iWealth financial calculators to estimate SIP returns, step-up SIP growth, lump sum investments, retirement savings and SWP withdrawals. Plan your financial goals with easy-to-use investment calculators.">
+
+  <meta name="keywords"
+    content="Financial Calculators, SIP Calculator, SIP Returns Calculator, Step Up SIP Calculator, Lump Sum Calculator, SWP Calculator, Retirement Calculator, Mutual Fund Calculator, Investment Calculator India, Financial Planning Tools, Saptshree iWealth">
+
+  <meta name="author" content="Saptshree iWealth">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="googlebot" content="index, follow">
+  <meta name="theme-color" content="#352044">
+
+
+  <!-- FAVICON -->
+  <link rel="icon" type="image/png" href="https://ik.imagekit.io/iuiy6mihw/saptshree/iwealth_logo.png">
+  <link rel="apple-touch-icon" href="https://ik.imagekit.io/iuiy6mihw/saptshree/iwealth_logo.png">
+
+  <!-- OPEN GRAPH / FACEBOOK / LINKEDIN -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:site_name" content="Saptshree iWealth">
+  <meta property="og:title" content="Financial Calculators | SIP, SWP & Investment Planning">
+  <meta property="og:description"
+    content="Calculate SIP returns, step-up investments, lump sum growth, retirement savings and SWP withdrawals with Saptshree iWealth financial planning tools.">
+  <meta property="og:url" content="https://saptshreeiwealth.vercel.app/financial-calculators.html">
+  <meta property="og:image" content="https://ik.imagekit.io/iuiy6mihw/saptshree/saptshree_iwealth_home.png">
+  <meta property="og:image:alt" content="Saptshree iWealth Financial Planning and Investment Calculators">
+
+  <!-- TWITTER / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Financial Calculators | Saptshree iWealth">
+  <meta name="twitter:description"
+    content="Explore SIP, step-up SIP, lump sum, retirement and SWP calculators to estimate investment growth and plan financial goals.">
+  <meta name="twitter:image" content="https://ik.imagekit.io/iuiy6mihw/saptshree/saptshree_iwealth_home.png">
+
+  <!-- PERFORMANCE OPTIMISATION -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+  <!-- STRUCTURED DATA: WEBSITE PAGE -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Financial Calculators | Saptshree iWealth",
+    "url": "https://saptshreeiwealth.vercel.app/financial-calculators.html",
+    "description": "Online financial calculators for SIP returns, step-up SIP investments, lump sum growth, retirement planning and systematic withdrawal planning.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Saptshree iWealth",
+      "url": "https://saptshreeiwealth.vercel.app/"
+    },
+    "about": {
+      "@type": "Thing",
+      "name": "Financial Planning and Investment Calculations"
     }
   }
-};
   </script>
 
-<style>
+  <!-- TAILWIND CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- CHART.JS -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- TAILWIND CONFIGURATION -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#684780',
+            'brand-dark': '#352044',
+            'brand-deep': '#281832',
+            'brand-light': '#8B6BA0',
+            'brand-pale': '#F0EAF5',
+            leaf: '#C49A45',
+            purple: { 500: '#8B5BB5' }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- EXISTING PAGE STYLES -->
+  <style>
     :root {
-        --calc-primary: #684780;
-        --calc-dark: #352044;
-        --calc-soft: #F8F0DF;
-        --calc-ink: #29232D;
-        --calc-gold: #C49A45;
-        --calc-gold-light: #D6B66F;
-        --calc-gold-dark: #A98032;
+      --calc-primary: #684780;
+      --calc-dark: #352044;
+      --calc-soft: #F0EAF5;
+      --calc-ink: #261F2E
     }
 
     html {
-        scroll-behavior: smooth;
+      scroll-behavior: smooth
     }
 
     body {
-        padding-top: 96px;
+      padding-top: 96px
     }
 
-    /* Keep .hidden working without overriding responsive desktop utilities */
-    .hidden {
-        display: none;
-    }
-
-    /* NAVBAR */
     .navbar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        z-index: 50;
-        background: rgba(255,255,255,.96);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        box-shadow: 0 4px 24px rgba(53,32,68,.07);
-        transition: box-shadow .3s ease,
-                    background-color .3s ease;
-    }
-
-    .navbar.scrolled {
-        box-shadow: 0 8px 30px rgba(53,32,68,.12);
+      background: rgba(255, 255, 255, .96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 4px 24px rgba(54, 18, 84, .07)
     }
 
     .nav-link {
-        color: #352044;
-        font-weight: 600;
-        transition: color .25s ease;
+      color: #281832;
+      font-weight: 600;
+      transition: color .25s ease
     }
 
     .nav-link:hover {
-        color: #C49A45;
+      color: #C49A45
     }
 
     .nav-dropdown {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        min-width: 240px;
-        margin-top: 12px;
-        background: #fff;
-        border: 1px solid #E9E1EF;
-        border-radius: 12px;
-        padding: 9px;
-        box-shadow: 0 16px 35px rgba(41,35,45,.13);
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(8px);
-        transition: opacity .25s ease,
-                    visibility .25s ease,
-                    transform .25s ease;
-        z-index: 60;
-    }
-
-    .nav-dropdown::before {
-        content: "";
-        position: absolute;
-        top: -14px;
-        left: 0;
-        right: 0;
-        height: 14px;
+      position: absolute;
+      top: calc(100% + 18px);
+      left: 0;
+      min-width: 240px;
+      background: #fff;
+      border: 1px solid #eee5f5;
+      border-radius: 12px;
+      padding: 9px;
+      box-shadow: 0 16px 35px rgba(38, 31, 46, .13);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: .25s;
+      z-index: 60
     }
 
     .nav-more:hover .nav-dropdown,
-    .nav-more:focus-within .nav-dropdown,
-    .nav-more.open .nav-dropdown {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0);
-    }
-
-    .nav-more .fa-chevron-down {
-        transition: transform .25s ease;
-    }
-
-    .nav-more.open .fa-chevron-down {
-        transform: rotate(180deg);
+    .nav-more:focus-within .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0)
     }
 
     .nav-dropdown a {
-        display: flex;
-        align-items: center;
-        gap: 11px;
-        padding: 11px 12px;
-        border-radius: 8px;
-        color: #352044;
-        font-size: 13px;
-        font-weight: 600;
-        transition: background-color .2s ease, color .2s ease;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 12px;
+      border-radius: 8px;
+      color: #352044;
+      font-size: 13px;
+      font-weight: 600
     }
 
     .nav-dropdown a i {
-        width: 17px;
-        color: #C49A45;
+      width: 17px;
+      color: #C49A45
     }
 
     .nav-dropdown a:hover {
-        background: #F8F0DF;
-        color: #684780;
+      background: #F0EAF5;
+      color: #281832
     }
 
     .mobile-nav-link {
-        display: block;
-        padding: 12px 13px;
-        border-radius: 9px;
-        color: #352044;
-        font-size: 14px;
-        font-weight: 600;
-        transition: background-color .2s ease, color .2s ease;
+      display: block;
+      padding: 12px 13px;
+      border-radius: 9px;
+      color: #352044;
+      font-size: 14px;
+      font-weight: 600;
+      transition: .2s
     }
 
     .mobile-nav-link:hover,
     .mobile-nav-link[aria-current="page"] {
-        background: #F0EAF5;
-        color: #684780;
-    }
-
-    /* Ensure desktop nav is visible and mobile button/drawer stay hidden at >= 1280px */
-    @media (min-width: 1280px) {
-        .navbar nav.hidden.xl\:flex {
-            display: flex !important;
-        }
-
-        #menuBtn.xl\:hidden,
-        #mobileMenu.xl\:hidden {
-            display: none !important;
-        }
-    }
-
-    @media (max-width: 1279px) {
-        .nav-dropdown {
-            display: none;
-        }
-    }
-
-    /* CALCULATOR TABS */
-    .calc-tab {
-        color: #684780;
-        border-color: #E9E1EF;
-        transition: color .25s ease,
-                    background-color .25s ease,
-                    border-color .25s ease,
-                    transform .25s ease,
-                    box-shadow .25s ease;
+      background: #F0EAF5;
+      color: #684780
     }
 
     .calc-tab[aria-selected="true"] {
-        background: #352044;
-        color: #fff;
-        border-color: #352044;
-        box-shadow: 0 7px 18px rgba(53,32,68,.18);
+      background: var(--calc-dark);
+      color: #fff;
+      border-color: var(--calc-dark)
     }
 
-    .calc-tab:hover {
-        transform: translateY(-2px);
-        border-color: #C49A45;
+    .calc-tab {
+      color: #352044;
+      border-color: #e6d9ef
     }
 
-    /* INPUTS */
     .calc-input {
-        width: 100%;
-        border: 1px solid #E9E1EF;
-        border-radius: 12px;
-        padding: 12px 14px;
-        background: #fff;
-        color: #29232D;
-        outline: none;
-        transition: border-color .25s ease, box-shadow .25s ease;
+      width: 100%;
+      border: 1px solid #ddd3e8;
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #fff;
+      color: #261F2E;
+      outline: none
     }
 
     .calc-input:focus {
-        border-color: #684780;
-        box-shadow: 0 0 0 3px rgba(104,71,128,.12);
+      border-color: var(--calc-primary);
+      box-shadow: 0 0 0 3px #7135a51c
     }
 
-    /* RANGE SLIDERS */
     .calc-range {
-        width: 100%;
-        accent-color: #C49A45;
-        cursor: pointer;
+      width: 100%;
+      accent-color: var(--calc-primary)
     }
 
-    .calc-range:focus {
-        outline-color: #C49A45;
-    }
-
-    /* CALCULATOR CARDS */
     .calc-card {
-        border: 1px solid #E9E1EF;
-        border-radius: 18px;
-        background: #fff;
-        transition: transform .35s ease,
-                    box-shadow .35s ease,
-                    border-color .35s ease;
+      border: 1px solid #eee7f4;
+      border-radius: 18px;
+      background: #fff
     }
 
-    .calc-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 20px 45px rgba(53,32,68,.10);
-        border-color: #D6B66F;
-    }
-
-    /* RESULT BOXES */
     .calc-result {
-        background: #F8F0DF;
-        border: 1px solid #E8D8B5;
-        border-radius: 16px;
-        transition: transform .3s ease, background-color .3s ease;
+      background: var(--calc-soft);
+      border: 1px solid #e7d9ed;
+      border-radius: 16px
     }
 
-    .calc-result:hover {
-        transform: translateY(-3px);
-        background-color: #F5EBD5;
+    @media(max-width:1279px) {
+      .nav-dropdown {
+        display: none
+      }
     }
 
-    /* ANIMATIONS & PAGE MOTION */
+    /* SUBTLE PAGE MOTION */
     @keyframes calcFadeUp {
-        from {
-            opacity: 0;
-            transform: translateY(22px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     @keyframes calcSoftPop {
-        from {
-            opacity: 0;
-            transform: scale(.985);
-        }
-        to {
-            opacity: 1;
-            transform: scale(1);
-        }
-    }
+      from {
+        opacity: 0;
+        transform: scale(.985);
+      }
 
-    @keyframes heroFadeUp {
-        from {
-            opacity: 0;
-            transform: translateY(28px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    @keyframes panelReveal {
-        from {
-            opacity: 0;
-            transform: translateY(18px) scale(.99);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-    }
-
-    @keyframes ctaGlow {
-        0%, 100% {
-            box-shadow: 0 12px 35px rgba(196,154,69,.12);
-        }
-        50% {
-            box-shadow: 0 18px 48px rgba(196,154,69,.25);
-        }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
     }
 
     .motion-ready [data-reveal] {
-        opacity: 0;
-        transform: translateY(30px);
-        transition: opacity .75s ease,
-                    transform .75s cubic-bezier(.2,.7,.2,1);
-        transition-delay: var(--reveal-delay, 0ms);
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
+      transition-delay: var(--reveal-delay, 0ms);
     }
 
     .motion-ready [data-reveal].is-visible {
-        opacity: 1;
-        transform: translateY(0);
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    .hero-animate {
-        animation: heroFadeUp .8s ease both;
+    .calc-card {
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
     }
 
-    .hero-animate.delay-1 {
-        animation-delay: .15s;
+    .calc-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 42px rgba(54, 18, 84, .09);
+      border-color: #e3d3ef;
     }
 
-    .hero-animate.delay-2 {
-        animation-delay: .3s;
+    .calc-tab {
+      transition: color .25s ease, background-color .25s ease, border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+    }
+
+    .calc-tab:hover {
+      transform: translateY(-2px);
+    }
+
+    .calc-tab[aria-selected="true"] {
+      box-shadow: 0 7px 18px rgba(84, 34, 127, .18);
     }
 
     .calc-panel.panel-enter {
-        animation: panelReveal .55s ease both;
+      animation: calcSoftPop .42s ease both;
     }
 
-    .cta-highlight {
-        animation: ctaGlow 4s ease-in-out infinite;
+    .calc-result {
+      transition: background-color .25s ease, transform .25s ease;
     }
 
-    .cta-button {
-        transition: transform .3s ease, box-shadow .3s ease, background-color .3s ease;
+    .calc-result:hover {
+      transform: translateY(-2px);
+      background-color: #f1e8f8;
     }
 
-    .cta-button:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 12px 25px rgba(0,0,0,.15);
+    .navbar {
+      transition: box-shadow .3s ease, background-color .3s ease;
     }
 
-    /* FOOTER LINKS */
+    .navbar.scrolled {
+      box-shadow: 0 8px 30px rgba(54, 18, 84, .12);
+    }
+
     footer a {
-        transition: color .25s ease, transform .25s ease;
+      transition: color .25s ease, transform .25s ease;
     }
 
     footer a:hover {
-        transform: translateX(3px);
-        color: #D6B66F;
+      transform: translateX(3px);
     }
 
-    /* FLOATING BACK TO TOP BUTTON */
-    .back-top {
-        position: fixed;
-        right: 25px;
-        bottom: 95px;
-        width: 48px;
-        height: 48px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: #352044;
-        color: #ffffff;
-        border: none;
-        border-radius: 50%;
-        font-size: 17px;
-        cursor: pointer;
-        z-index: 9998;
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(10px);
-        transition: all 0.3s ease;
-    }
-
-    .back-top.show {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0);
-    }
-
-    .back-top:hover {
-        background: #C49A45;
-        color: #ffffff;
-    }
-
-    /* FLOATING WHATSAPP BUTTON */
-    .wa-float {
-        position: fixed;
-        right: 25px;
-        bottom: 25px;
-        width: 55px;
-        height: 55px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: #25D366;
-        color: #ffffff;
-        border-radius: 50%;
-        font-size: 29px;
-        text-decoration: none;
-        z-index: 9999;
-        box-shadow: 0 5px 18px rgba(0,0,0,0.18);
-        transition: all 0.3s ease;
-    }
-
-    .wa-float:hover {
-        transform: translateY(-4px);
-    }
-
-    /* MOBILE RESPONSIVENESS */
-    @media (max-width: 640px) {
-        .back-top {
-            right: 18px;
-            bottom: 88px;
-            width: 44px;
-            height: 44px;
-        }
-
-        .wa-float {
-            right: 18px;
-            bottom: 20px;
-            width: 50px;
-            height: 50px;
-            font-size: 26px;
-        }
-    }
-
-    /* REDUCED MOTION ACCESSIBILITY */
     @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-            animation-duration: .01ms !important;
-            animation-iteration-count: 1 !important;
-            transition-duration: .01ms !important;
-            scroll-behavior: auto !important;
-        }
 
-        .motion-ready [data-reveal] {
-            opacity: 1;
-            transform: none;
-        }
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
 
-        .calc-card:hover,
-        .calc-tab:hover,
-        .calc-result:hover,
-        .cta-button:hover,
-        footer a:hover {
-            transform: none;
-        }
+      .motion-ready [data-reveal] {
+        opacity: 1;
+        transform: none;
+      }
+
+      .calc-card:hover,
+      .calc-tab:hover,
+      .calc-result:hover,
+      footer a:hover {
+        transform: none;
+      }
     }
-</style>
+  </style>
 </head>
+
 <body class="bg-[#FCFAFE] text-[#261F2E]">
 
-<!-- ==========================================
-     PREMIUM RESPONSIVE MULTI-PAGE NAVBAR
-=========================================== -->
-<!-- PREMIUM RESPONSIVE MULTI-PAGE NAVBAR -->
-<header id="navbar" class="navbar fixed top-0 left-0 w-full z-50">
+  <!-- PREMIUM RESPONSIVE MULTI-PAGE NAVBAR -->
+  <header id="navbar" class="navbar fixed top-0 left-0 w-full z-50">
 
     <div class="max-w-7xl mx-auto px-5 lg:px-8 h-[96px] flex items-center justify-between">
 
-        <!-- LOGO -->
-        <a href="index.html" class="flex items-center shrink-0">
-            <img
-                src="https://ik.imagekit.io/iuiy6mihw/saptshree/iwealth_logo.png"
-                alt="Saptshree iWealth - Financial Planning"
-                class="h-[78px] md:h-[88px] w-auto object-contain">
+      <!-- LOGO -->
+      <a href="index.html" class="flex items-center shrink-0">
+        <img src="https://ik.imagekit.io/iuiy6mihw/saptshree/iwealth_logo.png"
+          alt="Saptshree iWealth - Financial Planning" class="h-[78px] md:h-[88px] w-auto object-contain">
+      </a>
+
+      <!-- DESKTOP NAVIGATION -->
+      <nav class="hidden xl:flex items-center gap-5 2xl:gap-7">
+
+        <a href="index.html" class="nav-link text-[14px] 2xl:text-[15px]">
+          Home
         </a>
 
-        <!-- DESKTOP NAVIGATION -->
-        <nav class="hidden xl:flex items-center gap-5 2xl:gap-7">
+        <a href="about-us.html" class="nav-link text-[14px] 2xl:text-[15px]">
+          About Us
+        </a>
 
-            <a href="index.html" class="nav-link text-[14px] 2xl:text-[15px]">
-                Home
+        <a href="services.html" class="nav-link text-[14px] 2xl:text-[15px]">
+          Services
+        </a>
+
+        <a href="/index.html#team" class="nav-link text-[14px] 2xl:text-[15px]">
+          Our Team
+        </a>
+
+        <!-- FINANCIAL CALCULATORS -->
+        <a href="financial-calculators.html" class="nav-link text-[14px] 2xl:text-[15px] whitespace-nowrap">
+          Calculators
+        </a>
+
+        <!-- MORE DROPDOWN -->
+        <div class="nav-more relative">
+
+          <button type="button" class="nav-link flex items-center gap-2 text-[14px] 2xl:text-[15px]"
+            aria-haspopup="true">
+
+            More
+            <i class="fa-solid fa-chevron-down text-[10px]"></i>
+
+          </button>
+
+          <div class="nav-dropdown">
+
+            <a href="index.html#wealth-dimensions">
+              <i class="fa-solid fa-scale-balanced"></i>
+              Wealth Philosophy
             </a>
 
-            <a href="about-us.html" class="nav-link text-[14px] 2xl:text-[15px]">
-                About Us
+            <a href="index.html#ceo-talk">
+              <i class="fa-solid fa-message"></i>
+              CEO Message
             </a>
 
-            <a href="services.html" class="nav-link text-[14px] 2xl:text-[15px]">
-                Services
+            <a href="index.html#faq">
+              <i class="fa-solid fa-circle-question"></i>
+              FAQs
             </a>
 
-            <a href="#team" class="nav-link text-[14px] 2xl:text-[15px]">
-                Our Team
+            <a href="index.html#testimonials">
+              <i class="fa-solid fa-star"></i>
+              Client Reviews
             </a>
 
-            <!-- FINANCIAL CALCULATORS -->
-            <a href="financial-calculators.html"
-               class="nav-link text-[14px] 2xl:text-[15px] whitespace-nowrap">
-                Calculators
-            </a>
+          </div>
 
-            <!-- MORE DROPDOWN -->
-            <div class="nav-more relative">
+        </div>
 
-                <button
-                    type="button"
-                    class="nav-link flex items-center gap-2 text-[14px] 2xl:text-[15px]"
-                    aria-haspopup="true"
-                    aria-expanded="false">
+        <!-- CLIENT LOGIN DROPDOWN -->
+        <div class="nav-more relative">
 
-                    More
-                    <i class="fa-solid fa-chevron-down text-[10px]"></i>
+          <button type="button"
+            class="inline-flex items-center gap-2 border border-brand px-4 2xl:px-5 py-3 rounded-md text-brand-dark hover:bg-brand-pale transition duration-300 text-[13px] 2xl:text-sm font-bold whitespace-nowrap"
+            aria-haspopup="true">
 
-                </button>
+            <i class="fa-solid fa-user-lock"></i>
+            Client Login
+            <i class="fa-solid fa-chevron-down text-[10px]"></i>
 
-                <div class="nav-dropdown">
+          </button>
 
-                    <a href="index.html#wealth-dimensions">
-                        <i class="fa-solid fa-scale-balanced"></i>
-                        Wealth Philosophy
-                    </a>
+          <div class="nav-dropdown">
 
-                    <a href="index.html#ceo-talk">
-                        <i class="fa-solid fa-message"></i>
-                        CEO Message
-                    </a>
+            <a href="https://cdesk.njwealth.in/cdesk/login" target="_blank" rel="noopener noreferrer">
 
-                    <a href="index.html#faq">
-                        <i class="fa-solid fa-circle-question"></i>
-                        FAQs
-                    </a>
-
-                    <a href="index.html#testimonials">
-                        <i class="fa-solid fa-star"></i>
-                        Client Reviews
-                    </a>
-
-                </div>
-
-            </div>
-
-            <!-- CONTACT BUTTON -->
-            <a href="contact.html"
-               class="inline-flex items-center gap-3 bg-brand-dark hover:bg-brand text-white text-[13px] 2xl:text-sm font-bold px-5 2xl:px-7 py-4 rounded-md transition duration-300 whitespace-nowrap">
-
-                Let's Connect
-                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+              <i class="fa-solid fa-laptop"></i>
+              Client Desk
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-auto"></i>
 
             </a>
 
-        </nav>
+            <a href="https://ewa.njindiaonline.com/ewa/login" target="_blank" rel="noopener noreferrer">
 
-        <!-- MOBILE MENU BUTTON -->
-        <button
-            id="menuBtn"
-            type="button"
-            aria-label="Toggle navigation"
-            aria-expanded="false"
-            aria-controls="mobileMenu"
-            class="xl:hidden w-12 h-12 rounded-lg bg-brand-pale text-brand-dark text-xl flex items-center justify-center transition hover:bg-brand hover:text-white">
+              <i class="fa-solid fa-wallet"></i>
+              E-Wealth Account
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-auto"></i>
 
-            <i class="fa-solid fa-bars"></i>
+            </a>
 
-        </button>
+          </div>
+
+        </div>
+
+        <!-- CONTACT BUTTON -->
+        <a href="contact.html"
+          class="inline-flex items-center gap-3 bg-brand-dark hover:bg-brand text-white text-[13px] 2xl:text-sm font-bold px-5 2xl:px-7 py-4 rounded-md transition duration-300 whitespace-nowrap">
+
+          Let's Connect
+          <i class="fa-solid fa-arrow-right text-[11px]"></i>
+
+        </a>
+
+      </nav>
+
+      <!-- MOBILE MENU BUTTON -->
+      <button id="menuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileMenu"
+        class="xl:hidden w-12 h-12 rounded-lg bg-brand-pale text-brand-dark text-xl flex items-center justify-center transition hover:bg-brand hover:text-white">
+
+        <i class="fa-solid fa-bars"></i>
+
+      </button>
 
     </div>
 
     <!-- MOBILE / TABLET MENU -->
     <div id="mobileMenu"
-         class="hidden xl:hidden bg-white border-t border-purple-100 shadow-lg max-h-[calc(100vh-96px)] overflow-y-auto">
+      class="hidden xl:hidden bg-white border-t border-purple-100 shadow-lg max-h-[calc(100vh-96px)] overflow-y-auto">
 
-        <nav class="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-2">
+      <nav class="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-2">
 
-            <a href="index.html" class="mobile-nav-link mobile-link">
-                Home
-            </a>
+        <a href="index.html" class="mobile-nav-link mobile-link">
+          Home
+        </a>
 
-            <a href="about-us.html" class="mobile-nav-link mobile-link">
-                About Us
-            </a>
+        <a href="about-us.html" class="mobile-nav-link mobile-link">
+          About Us
+        </a>
 
-            <a href="services.html" class="mobile-nav-link mobile-link">
-                Services
-            </a>
+        <a href="services.html" class="mobile-nav-link mobile-link">
+          Services
+        </a>
 
-            <a href="#team" class="mobile-nav-link mobile-link">
-                Our Team
-            </a>
+        <a href="/index.html#team" class="mobile-nav-link mobile-link">
+          Our Team
+        </a>
 
-            <!-- FINANCIAL CALCULATORS -->
-            <a href="financial-calculators.html" class="mobile-nav-link mobile-link">
-                <!-- <i class="fa-solid fa-calculator mr-2 text-[#C49A45]"></i> -->
-                Financial Calculators
-            </a>
+        <!-- FINANCIAL CALCULATORS -->
+        <a href="financial-calculators.html" class="mobile-nav-link mobile-link">
+          Financial Calculators
+        </a>
 
-            <!-- EXPLORE MORE -->
-            <div class="pt-4 pb-2">
-                <span class="text-[11px] font-bold uppercase tracking-[2px] text-brand-light px-3">
-                    Explore More
-                </span>
-            </div>
+        <!-- EXPLORE MORE -->
+        <div class="pt-4 pb-2">
+          <span class="text-[11px] font-bold uppercase tracking-[2px] text-brand-light px-3">
+            Explore More
+          </span>
+        </div>
 
-            <a href="index.html#wealth-dimensions" class="mobile-nav-link mobile-link">
-                Wealth Philosophy
-            </a>
+        <a href="index.html#wealth-dimensions" class="mobile-nav-link mobile-link">
+          Wealth Philosophy
+        </a>
 
-            <a href="index.html#ceo-talk" class="mobile-nav-link mobile-link">
-                CEO Message
-            </a>
+        <a href="index.html#ceo-talk" class="mobile-nav-link mobile-link">
+          CEO Message
+        </a>
 
-            <a href="index.html#faq" class="mobile-nav-link mobile-link">
-                FAQs
-            </a>
+        <a href="index.html#faq" class="mobile-nav-link mobile-link">
+          FAQs
+        </a>
 
-            <a href="index.html#testimonials" class="mobile-nav-link mobile-link">
-                Client Reviews
-            </a>
+        <a href="index.html#testimonials" class="mobile-nav-link mobile-link">
+          Client Reviews
+        </a>
 
-            <!-- MOBILE CONTACT BUTTON -->
-            <a href="contact.html"
-               class="bg-brand-dark hover:bg-brand text-white text-center py-4 rounded-lg text-sm font-bold mt-5 transition mobile-link">
+        <!-- EXISTING CLIENT LOGIN -->
+        <div class="pt-4 pb-2">
+          <span class="text-[11px] font-bold uppercase tracking-[2px] text-brand-light px-3">
+            Existing Clients
+          </span>
+        </div>
 
-                Let's Connect
-                <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+        <a href="https://cdesk.njwealth.in/cdesk/login" target="_blank" rel="noopener noreferrer"
+          class="mobile-nav-link mobile-link flex items-center gap-3">
 
-            </a>
+          <i class="fa-solid fa-laptop text-brand"></i>
+          Client Desk
+          <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-auto"></i>
 
-        </nav>
+        </a>
+
+        <a href="https://ewa.njindiaonline.com/ewa/login" target="_blank" rel="noopener noreferrer"
+          class="mobile-nav-link mobile-link flex items-center gap-3">
+
+          <i class="fa-solid fa-wallet text-brand"></i>
+          E-Wealth Account
+          <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-auto"></i>
+
+        </a>
+
+        <!-- MOBILE CONTACT BUTTON -->
+        <a href="contact.html"
+          class="bg-brand-dark hover:bg-brand text-white text-center py-4 rounded-lg text-sm font-bold mt-5 transition mobile-link">
+
+          Let's Connect
+          <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+
+        </a>
+
+      </nav>
 
     </div>
 
-</header>
-
-
-<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-  <header class="text-center max-w-3xl mx-auto mb-10" data-reveal>
-    <p class="uppercase tracking-[.22em] text-sm font-semibold text-[#7135A5] mb-3">Plan • Calculate • Grow</p>
-    <h1 class="text-3xl sm:text-5xl font-bold leading-tight">Financial Calculators</h1>
-    <p class="mt-4 text-gray-600 text-base sm:text-lg">Explore estimates that can help you understand your investments, financial goals and borrowing costs.</p>
   </header>
 
-  
-<!-- CALCULATOR NAVIGATION -->
-<nav class="flex flex-wrap justify-center gap-2 mb-8"
-     aria-label="Calculator selection" data-reveal>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <header class="text-center max-w-3xl mx-auto mb-10" data-reveal>
+      <p class="uppercase tracking-[.22em] text-sm font-semibold text-[#684780] mb-3">Plan • Calculate • Grow</p>
+      <h1 class="text-3xl sm:text-5xl font-bold leading-tight">Financial Calculators</h1>
+      <p class="mt-4 text-gray-600 text-base sm:text-lg">Explore estimates that can help you understand your
+        investments, financial goals and borrowing costs.</p>
+    </header>
 
-    <button class="calc-tab border rounded-full px-5 py-3 text-sm font-semibold"
-            aria-selected="true" data-tab="sip">
-        SIP Returns
-    </button>
+    <nav class="flex flex-wrap justify-center gap-2 mb-8" aria-label="Calculator selection" data-reveal
+      style="--reveal-delay:100ms">
+      <button class="calc-tab border rounded-full px-5 py-3 text-sm font-semibold" aria-selected="true"
+        data-tab="sip">SIP Returns</button>
+      <button class="calc-tab border rounded-full px-5 py-3 text-sm font-semibold" aria-selected="false"
+        data-tab="goal">SIP Goal</button>
+      <button class="calc-tab border rounded-full px-5 py-3 text-sm font-semibold" aria-selected="false"
+        data-tab="loan">Loan vs SIP</button>
+      <button class="calc-tab border rounded-full px-5 py-3 text-sm font-semibold" aria-selected="false"
+        data-tab="lumpsum">Lumpsum Growth</button>
+      <button class="calc-tab border rounded-full px-5 py-3 text-sm font-semibold" aria-selected="false"
+        data-tab="stepup">Step-Up SIP</button>
+      <button class="calc-tab border rounded-full px-5 py-3 text-sm font-semibold" aria-selected="false"
+        data-tab="retirement">Retirement</button>
+      <button class="calc-tab border rounded-full px-5 py-3 text-sm font-semibold" aria-selected="false"
+        data-tab="swp">SWP</button>
+    </nav>
 
-    <button class="calc-tab border rounded-full px-5 py-3 text-sm font-semibold"
-            aria-selected="false" data-tab="goal">
-        SIP Need
-    </button>
-
-    <button class="calc-tab border rounded-full px-5 py-3 text-sm font-semibold"
-            aria-selected="false" data-tab="loan">
-        Loan vs SIP
-    </button>
-</nav>
-
-
-<!-- ==========================================
-     1. SIP RETURNS CALCULATOR
-=========================================== -->
-
-<section id="panel-sip" class="calc-panel panel-enter" data-reveal>
-
-    <div class="grid lg:grid-cols-[1.05fr_.95fr] gap-6">
-
+    <!-- SIP RETURNS -->
+    <section id="panel-sip" class="calc-panel panel-enter">
+      <div class="grid lg:grid-cols-[1.05fr_.95fr] gap-6">
         <div class="calc-card p-5 sm:p-8" data-reveal>
-
-            <h2 class="text-2xl font-bold">SIP Returns Calculator</h2>
-
-            <p class="text-gray-500 mt-2 mb-7">
-                Estimate the future value of your monthly investment.
-            </p>
-
-            <div class="space-y-6">
-
-                <label class="block">
-                    <span class="font-semibold text-sm">Monthly Investment Amount (₹)</span>
-
-                    <input id="sipAmount" class="calc-input mt-2"
-                           type="number" min="1" step="500" value="1500">
-
-                    <input id="sipAmountRange" class="calc-range mt-3"
-                           type="range" min="500" max="100000"
-                           step="500" value="1500">
-                </label>
-
-
-                <label class="block">
-                    <span class="font-semibold text-sm">Investment Period (Years)</span>
-
-                    <input id="sipYears" class="calc-input mt-2"
-                           type="number" min="1" max="50" value="5">
-
-                    <input id="sipYearsRange" class="calc-range mt-3"
-                           type="range" min="1" max="50" value="5">
-                </label>
-
-
-                <label class="block">
-                    <span class="font-semibold text-sm">Returns Expected (% Annualised)</span>
-
-                    <input id="sipRate" class="calc-input mt-2"
-                           type="number" min="0" max="40"
-                           step=".5" value="12">
-
-                    <input id="sipRateRange" class="calc-range mt-3"
-                           type="range" min="0" max="40"
-                           step=".5" value="12">
-                </label>
-
-                <p class="text-xs text-gray-500">
-                    Investments are assumed to be made at the beginning of each month.
-                    Compounding is done on an annualised basis.
-                </p>
-
-            </div>
+          <h2 class="text-2xl font-bold">SIP Returns Calculator</h2>
+          <p class="text-gray-500 mt-2 mb-7">Estimate the future value of a monthly investment.</p>
+          <div class="space-y-6">
+            <label class="block"><span class="font-semibold text-sm">Monthly investment (₹)</span><input id="sipAmount"
+                class="calc-input mt-2" type="number" min="1" step="100" value="1500"><input id="sipAmountRange"
+                class="calc-range mt-3" type="range" min="500" max="100000" step="100" value="1500"></label>
+            <label class="block"><span class="font-semibold text-sm">Investment period (years)</span><input
+                id="sipYears" class="calc-input mt-2" type="number" min="1" max="50" value="5"><input id="sipYearsRange"
+                class="calc-range mt-3" type="range" min="1" max="50" value="5"></label>
+            <label class="block"><span class="font-semibold text-sm">Expected annual return (%)</span><input
+                id="sipRate" class="calc-input mt-2" type="number" min="0" max="40" step=".5" value="12"><input
+                id="sipRateRange" class="calc-range mt-3" type="range" min="0" max="40" step=".5" value="12"></label>
+            <p class="text-xs text-gray-500">Assumes contributions are made at the beginning of each month, as in the
+              SIP workbook's Dynamic calculator.</p>
+          </div>
         </div>
-
-
         <div class="calc-card p-5 sm:p-8" data-reveal>
-
-            <p class="text-sm text-gray-500 font-semibold">
-                END VALUE OF YOUR INVESTMENTS
-            </p>
-
-            <p id="sipFuture"
-               class="text-3xl sm:text-4xl font-bold text-[#54227F] mt-2">
-                ₹0
-            </p>
-
-            <div class="grid grid-cols-2 gap-3 mt-7">
-
-                <div class="calc-result p-4">
-                    <p class="text-xs text-gray-500">Amount Actually Paid</p>
-                    <p id="sipInvested" class="font-bold text-lg mt-1">₹0</p>
-                </div>
-
-                <div class="calc-result p-4">
-                    <p class="text-xs text-gray-500">Estimated Returns</p>
-                    <p id="sipProfit" class="font-bold text-lg mt-1">₹0</p>
-                </div>
-
+          <p class="text-sm text-gray-500 font-semibold">ESTIMATED INVESTMENT VALUE</p>
+          <p id="sipFuture" class="text-3xl sm:text-4xl font-bold text-[#352044] mt-2">₹0</p>
+          <div class="grid grid-cols-2 gap-3 mt-7">
+            <div class="calc-result p-4">
+              <p class="text-xs text-gray-500">Invested amount</p>
+              <p id="sipInvested" class="font-bold text-lg mt-1">₹0</p>
             </div>
-
-            <div class="max-w-xs mx-auto mt-6">
-                <canvas id="sipChart"
-                        aria-label="SIP investment and returns chart"></canvas>
+            <div class="calc-result p-4">
+              <p class="text-xs text-gray-500">Estimated returns</p>
+              <p id="sipProfit" class="font-bold text-lg mt-1">₹0</p>
             </div>
-
-            <p class="text-xs text-gray-500 mt-5">
-                Mutual Fund Investments are subject to market risk.
-                Please read the offer document carefully before investing.
-            </p>
-
+          </div>
+          <div class="max-w-xs mx-auto mt-6"><canvas id="sipChart"
+              aria-label="SIP invested amount and estimated returns chart"></canvas></div>
+          <div class="mt-7 overflow-x-auto">
+            <h3 class="font-bold text-sm mb-3">SIP Returns Comparison (Workbook Table)</h3>
+            <label class="block text-xs text-gray-500 mb-2">Comparison monthly investment (₹)
+              <input id="sipCompareAmount" class="calc-input mt-1" type="number" min="1" value="10000">
+            </label>
+            <div id="sipComparisonTable" class="overflow-x-auto"></div>
+          </div>
+          <p class="text-xs text-gray-500 mt-5">Main result uses the workbook's Dynamic calculator (beginning-of-month
+            contributions and annualised compounding). The comparison table uses the separate SIP Returns worksheet's
+            monthly FV method.</p>
         </div>
+      </div>
+    </section>
 
-    </div>
-</section>
-
-
-<!-- ==========================================
-     2. SIP NEED CALCULATOR
-=========================================== -->
-
-<section id="panel-goal" class="calc-panel hidden" data-reveal>
-
-    <div class="grid lg:grid-cols-[1.05fr_.95fr] gap-6">
-
+    <!-- SIP GOAL -->
+    <section id="panel-goal" class="calc-panel hidden">
+      <div class="grid lg:grid-cols-[1.05fr_.95fr] gap-6">
         <div class="calc-card p-5 sm:p-8" data-reveal>
-
-            <h2 class="text-2xl font-bold">SIP Need Calculator</h2>
-
-            <p class="text-gray-500 mt-2 mb-7">
-                Find the monthly SIP required to achieve your financial goal.
-            </p>
-
-            <div class="space-y-6">
-
-                <label class="block">
-                    <span class="font-semibold text-sm">I Want Rupees (₹)</span>
-
-                    <input id="goalTarget" class="calc-input mt-2"
-                           type="number" min="1" value="21200000">
-                </label>
-
-
-                <label class="block">
-                    <span class="font-semibold text-sm">Investment Period (Years)</span>
-
-                    <input id="goalYears" class="calc-input mt-2"
-                           type="number" min="1" max="50" value="19">
-                </label>
-
-
-                <label class="block">
-                    <span class="font-semibold text-sm">
-                        Annual % Increase in Investible Amount
-                    </span>
-
-                    <input id="goalGrowth" class="calc-input mt-2"
-                           type="number" min="0" max="50"
-                           step=".5" value="10">
-                </label>
-
-
-                <label class="block">
-                    <span class="font-semibold text-sm">
-                        Your Expectations of Returns (% p.a.)
-                    </span>
-
-                    <select id="goalRate" class="calc-input mt-2">
-                        <option value="0.08">8%</option>
-                        <option value="0.10">10%</option>
-                        <option value="0.12" selected>12%</option>
-                        <option value="0.15">15%</option>
-                        <option value="0.175">17.5%</option>
-                        <option value="0.20">20%</option>
-                    </select>
-                </label>
-
-                <p class="text-xs text-gray-500">
-                    The calculation considers an annual increase in the
-                    monthly investment amount. Enter 0 if no annual increase
-                    is expected.
-                </p>
-
-            </div>
-
+          <h2 class="text-2xl font-bold">SIP Goal Calculator</h2>
+          <p class="text-gray-500 mt-2 mb-7">Estimate the monthly SIP required to work towards a target amount.</p>
+          <div class="space-y-6">
+            <label class="block"><span class="font-semibold text-sm">Target amount (₹)</span><input id="goalTarget"
+                class="calc-input mt-2" type="number" min="1" value="21200000"></label>
+            <label class="block"><span class="font-semibold text-sm">Time period (years)</span><input id="goalYears"
+                class="calc-input mt-2" type="number" min="1" max="50" value="19"></label>
+            <label class="block"><span class="font-semibold text-sm">Annual increase in SIP (%)</span><input
+                id="goalGrowth" class="calc-input mt-2" type="number" min="0" max="100" step=".5" value="10"></label>
+            <label class="block"><span class="font-semibold text-sm">Expected annual return (%)</span>
+              <select id="goalRate" class="calc-input mt-2">
+                <option value="8">8%</option>
+                <option value="10">10%</option>
+                <option value="12" selected>12%</option>
+                <option value="15">15%</option>
+                <option value="17.5">17.5%</option>
+                <option value="20">20%</option>
+              </select>
+            </label>
+            <p class="text-xs text-gray-500">Uses the workbook's growing-SIP formula when an annual increase is entered.
+              Enter 0% for the non-growing SIP calculation.</p>
+          </div>
         </div>
-
-
         <div class="calc-card p-5 sm:p-8" data-reveal>
-
-            <p class="text-sm text-gray-500 font-semibold">
-                YOU WILL NEED TO DO AN SIP OF
-            </p>
-
-            <p id="goalMonthly"
-               class="text-3xl sm:text-4xl font-bold text-[#54227F] mt-2">
-                ₹0
-            </p>
-
-            <p class="text-xs text-gray-500 mt-2">
-                Estimated monthly investment required
-            </p>
-
-            <div class="calc-result p-4 mt-7">
-
-                <p class="text-xs text-gray-500">
-                    Total Amount Invested
-                </p>
-
-                <p id="goalInvested"
-                   class="font-bold text-xl mt-1">₹0</p>
-
-            </div>
-
-            <p class="text-sm text-gray-600 mt-5" id="goalNote">
-                Adjust your financial goal and investment assumptions.
-            </p>
-
-            <div class="mt-7">
-                <h3 class="font-bold text-sm mb-3">
-                    Monthly SIP Required at Different Returns
-                </h3>
-
-                <div class="overflow-x-auto">
-                    <table class="w-full text-sm text-left">
-                        <thead>
-                            <tr class="border-b text-gray-500">
-                                <th class="py-3 pr-3">Expected Returns</th>
-                                <th class="py-3">Monthly SIP</th>
-                            </tr>
-                        </thead>
-                        <tbody id="goalScenarioTable"></tbody>
-                    </table>
-                </div>
-            </div>
-
-            <p class="text-xs text-gray-500 mt-5">
-                Mutual Fund Investments are subject to market risks.
-                Actual returns may vary.
-            </p>
-
+          <p class="text-sm text-gray-500 font-semibold">ESTIMATED MONTHLY SIP REQUIRED</p>
+          <p id="goalMonthly" class="text-3xl sm:text-4xl font-bold text-[#352044] mt-2">₹0</p>
+          <div class="calc-result p-4 mt-7">
+            <p class="text-xs text-gray-500">Total amount invested</p>
+            <p id="goalInvested" class="font-bold text-xl mt-1">₹0</p>
+          </div>
+          <p class="text-sm text-gray-600 mt-5" id="goalNote">Adjust your goal, time period or expected return to
+            explore different estimates.</p>
+          <p class="text-xs text-gray-500 mt-5">The workbook returns an Excel #DIV/0! result when annual SIP growth
+            equals the expected annual return. That case is shown as not calculable, matching the source workbook.</p>
         </div>
+      </div>
+    </section>
 
-    </div>
-</section>
-
-
-<!-- ==========================================
-     3. HOME LOAN VS SIP CALCULATOR
-=========================================== -->
-
-<section id="panel-loan" class="calc-panel hidden" data-reveal>
-
-    <div class="grid lg:grid-cols-[1.05fr_.95fr] gap-6">
-
+    <!-- LOAN VS SIP -->
+    <section id="panel-loan" class="calc-panel hidden">
+      <div class="grid lg:grid-cols-[1.05fr_.95fr] gap-6">
         <div class="calc-card p-5 sm:p-8" data-reveal>
-
-            <h2 class="text-2xl font-bold">Home Loan vs SIP Calculator</h2>
-
-            <p class="text-gray-500 mt-2 mb-7">
-                Compare home loan repayment and potential SIP investment values.
-            </p>
-
-            <div class="space-y-5">
-
-                <label class="block">
-                    <span class="font-semibold text-sm">Home Loan (₹)</span>
-
-                    <input id="loanAmount" class="calc-input mt-2"
-                           type="number" min="1" value="1350000">
-                </label>
-
-
-                <label class="block">
-                    <span class="font-semibold text-sm">Interest Rate (%)</span>
-
-                    <input id="loanRate" class="calc-input mt-2"
-                           type="number" min="0" max="40"
-                           step=".1" value="8.5">
-                </label>
-
-
-                <label class="block">
-                    <span class="font-semibold text-sm">Loan Tenure (Years)</span>
-
-                    <input id="loanYears" class="calc-input mt-2"
-                           type="number" min="1" max="40" value="20">
-                </label>
-
-
-                <label class="block">
-                    <span class="font-semibold text-sm">Loan EMI (₹)</span>
-
-                    <input id="loanEmiInput" class="calc-input mt-2"
-                           type="number" min="1" value="12000">
-                </label>
-
-
-                <div class="border-t border-gray-100 pt-5 mt-5">
-
-                    <h3 class="font-bold text-lg mb-4">
-                        Systematic Investment Plan
-                    </h3>
-
-                    <label class="block mb-5">
-                        <span class="font-semibold text-sm">
-                            Monthly Investment Amount (₹)
-                        </span>
-
-                        <input id="loanSipAmount" class="calc-input mt-2"
-                               type="number" min="1" value="4000">
-                    </label>
-
-
-                    <label class="block mb-5">
-                        <span class="font-semibold text-sm">
-                            Expected Returns
-                        </span>
-
-                        <select id="loanSipRate" class="calc-input mt-2">
-                            <option value="0.08">8%</option>
-                            <option value="0.10">10%</option>
-                            <option value="0.12" selected>12%</option>
-                            <option value="0.15">15%</option>
-                            <option value="0.20">20%</option>
-                        </select>
-                    </label>
-
-
-                    <label class="block">
-                        <span class="font-semibold text-sm">
-                            Investment Period (Years)
-                        </span>
-
-                        <select id="loanSipYears" class="calc-input mt-2">
-                            <option value="5">5 Years</option>
-                            <option value="10">10 Years</option>
-                            <option value="15">15 Years</option>
-                            <option value="20" selected>20 Years</option>
-                            <option value="25">25 Years</option>
-                            <option value="30">30 Years</option>
-                        </select>
-                    </label>
-
-                </div>
-
-                <p class="text-xs text-gray-500">
-                    The SIP amount is separate from the home loan EMI.
-                    The loan calculation also includes the additional
-                    payments specified in the supplied workbook.
-                </p>
-
-            </div>
+          <h2 class="text-2xl font-bold">Home Loan vs SIP Calculator</h2>
+          <p class="text-gray-500 mt-2 mb-7">Compare estimated home-loan repayments with investing an equivalent monthly
+            amount through an SIP.</p>
+          <div class="space-y-5">
+            <label class="block"><span class="font-semibold text-sm">Home loan amount (₹)</span><input id="loanAmount"
+                class="calc-input mt-2" type="number" min="1" value="1350000"></label>
+            <label class="block"><span class="font-semibold text-sm">Annual loan interest rate (%)</span><input
+                id="loanRate" class="calc-input mt-2" type="number" min="0" max="40" step=".1" value="8.5"></label>
+            <label class="block"><span class="font-semibold text-sm">Loan tenure (years)</span><input id="loanYears"
+                class="calc-input mt-2" type="number" min="1" max="40" value="20"></label>
+            <p id="loanInstallmentsNote" class="text-xs text-gray-500 -mt-3">Number of installments: 240</p>
+            <label class="block"><span class="font-semibold text-sm">Monthly loan EMI (₹)</span><input id="loanEmiInput"
+                class="calc-input mt-2" type="number" min="1" value="12000"></label>
+            <label class="block"><span class="font-semibold text-sm">Monthly SIP investment (₹)</span><input
+                id="loanSipAmount" class="calc-input mt-2" type="number" min="1" value="4000"></label>
+            <label class="block"><span class="font-semibold text-sm">Expected annual SIP return (%)</span>
+              <select id="loanSipRate" class="calc-input mt-2">
+                <option value="8">8%</option>
+                <option value="10">10%</option>
+                <option value="12" selected>12%</option>
+                <option value="15">15%</option>
+                <option value="20">20%</option>
+              </select>
+            </label>
+            <label class="block"><span class="font-semibold text-sm">SIP investment period (years)</span>
+              <select id="loanSipYears" class="calc-input mt-2">
+                <option>5</option>
+                <option>10</option>
+                <option>15</option>
+                <option value="20" selected>20</option>
+                <option>25</option>
+                <option>30</option>
+              </select>
+            </label>
+            <p class="text-xs text-gray-500">EMI and SIP are separate inputs in the client's workbook. The loan schedule
+              follows the workbook's 300 monthly rows, including its ₹20,000 payments at installments 84 and 96.</p>
+          </div>
         </div>
-
-
         <div class="calc-card p-5 sm:p-8" data-reveal>
+          <p class="text-sm text-gray-500 font-semibold">MONTHLY HOME LOAN EMI</p>
+          <p id="loanEmi" class="text-3xl sm:text-4xl font-bold text-[#352044] mt-2">₹0</p>
+          <div class="grid grid-cols-2 gap-3 mt-7">
+            <div class="calc-result p-4">
+              <p class="text-xs text-gray-500">Total loan interest</p>
+              <p id="loanInterest" class="font-bold text-lg mt-1">₹0</p>
+            </div>
+            <div class="calc-result p-4">
+              <p class="text-xs text-gray-500">Total repayment</p>
+              <p id="loanTotal" class="font-bold text-lg mt-1">₹0</p>
+            </div>
+          </div>
+          <div class="border-t border-gray-100 mt-6 pt-6">
+            <p class="text-sm text-gray-500 font-semibold">ESTIMATED SIP VALUE OF EMI AMOUNT</p>
+            <p id="loanSipFuture" class="text-2xl font-bold text-[#352044] mt-2">₹0</p>
+            <p class="text-sm text-gray-600 mt-3" id="loanComparison"></p>
+          </div>
+          <div class="mt-7 overflow-x-auto">
+            <h3 class="font-bold text-sm mb-3">SIP Value Comparison (Workbook Table)</h3>
+            <div id="loanComparisonTable" class="overflow-x-auto"></div>
+          </div>
+          <p class="text-xs text-gray-500 mt-5">This is a mathematical comparison, not a recommendation to avoid or take
+            a loan. It excludes taxes, fees, insurance, prepayments and changes in interest rates or investment returns.
+          </p>
+        </div>
+      </div>
+    </section>
 
-            <p class="text-sm text-gray-500 font-semibold">
-                HOME LOAN EMI
-            </p>
+    <!-- LUMPSUM GROWTH -->
+    <section id="panel-lumpsum" class="calc-panel hidden">
+      <div class="grid lg:grid-cols-[1.05fr_.95fr] gap-6">
+        <div class="calc-card p-5 sm:p-8" data-reveal>
+          <h2 class="text-2xl font-bold">Lumpsum Investment Growth</h2>
+          <p class="text-gray-500 mt-2 mb-7">Estimate how a one-time investment may grow over your selected period.</p>
+          <div class="space-y-5">
+            <label class="block"><span class="font-semibold text-sm">Amount to invest now (₹)</span><input
+                id="lumpAmount" class="calc-input mt-2" type="number" min="0" step="1000" value="500000"></label>
+            <label class="block"><span class="font-semibold text-sm">Expected annual return (%)</span><input
+                id="lumpRate" class="calc-input mt-2" type="number" min="0" max="40" step=".25" value="12"></label>
+            <label class="block"><span class="font-semibold text-sm">Investment period (years)</span><input
+                id="lumpYears" class="calc-input mt-2" type="number" min="1" max="50" value="10"></label>
+            <p class="text-xs text-gray-500">Uses the workbook's annual compounding method: present investment × (1 +
+              annual return)<sup>years</sup>.</p>
+          </div>
+        </div>
+        <div class="calc-card p-5 sm:p-8" data-reveal>
+          <p class="text-sm text-gray-500 font-semibold">ESTIMATED FUTURE VALUE</p>
+          <p id="lumpFuture" class="text-3xl sm:text-4xl font-bold text-[#352044] mt-2">₹0</p>
+          <div class="grid grid-cols-2 gap-3 mt-7">
+            <div class="calc-result p-4">
+              <p class="text-xs text-gray-500">Initial investment</p>
+              <p id="lumpInvested" class="font-bold text-lg mt-1">₹0</p>
+            </div>
+            <div class="calc-result p-4">
+              <p class="text-xs text-gray-500">Estimated growth</p>
+              <p id="lumpProfit" class="font-bold text-lg mt-1">₹0</p>
+            </div>
+          </div>
+          <p id="lumpNote" class="text-sm text-gray-600 mt-6"></p>
+        </div>
+      </div>
+    </section>
 
-            <p id="loanEmi"
-               class="text-3xl sm:text-4xl font-bold text-[#54227F] mt-2">
-                ₹0
-            </p>
 
-            <div class="grid grid-cols-2 gap-3 mt-7">
+    <!-- STEP-UP SIP CALCULATOR -->
+    <section id="panel-stepup" class="calc-panel hidden">
+      <div class="grid lg:grid-cols-2 gap-8">
 
-                <div class="calc-result p-4">
-                    <p class="text-xs text-gray-500">Total Interest Payable</p>
-                    <p id="loanInterest" class="font-bold text-lg mt-1">₹0</p>
-                </div>
+        <!-- INPUTS -->
+        <div class="bg-white rounded-2xl p-6 border border-purple-100">
+          <h3 class="text-xl font-bold text-[#352044] mb-6">
+            Step-Up SIP Calculator
+          </h3>
 
-                <div class="calc-result p-4">
-                    <p class="text-xs text-gray-500">Total Payment</p>
-                    <p id="loanTotal" class="font-bold text-lg mt-1">₹0</p>
-                </div>
+          <div class="space-y-5">
 
+            <div>
+              <label class="block text-sm font-semibold mb-2">
+                Monthly SIP Amount (₹)
+              </label>
+              <input type="number" id="stepStart" value="7000" min="0" class="w-full border rounded-xl p-3">
             </div>
 
-
-            <div class="border-t border-gray-100 mt-6 pt-6">
-
-                <p class="text-sm text-gray-500 font-semibold">
-                    EXPECTED END VALUE OF YOUR MONTHLY INVESTMENT
-                </p>
-
-                <p id="loanSipFuture"
-                   class="text-2xl font-bold text-[#54227F] mt-2">
-                    ₹0
-                </p>
-
-                <p id="loanComparison"
-                   class="text-sm text-gray-600 mt-3">
-                </p>
-
+            <div>
+              <label class="block text-sm font-semibold mb-2">
+                Annual SIP Increase (₹)
+              </label>
+              <input type="number" id="stepIncrease" value="3000" min="0" class="w-full border rounded-xl p-3">
             </div>
 
-
-            <div class="border-t border-gray-100 mt-7 pt-6">
-
-                <h3 class="font-bold mb-4">
-                    SIP Returns Comparison
-                </h3>
-
-                <div class="overflow-x-auto">
-                    <table class="w-full text-sm text-left whitespace-nowrap">
-
-                        <thead id="loanTableHead"></thead>
-
-                        <tbody id="loanScenarioTable"></tbody>
-
-                    </table>
-                </div>
-
+            <div>
+              <label class="block text-sm font-semibold mb-2">
+                Expected Annual Return (%)
+              </label>
+              <input type="number" id="stepRate" value="12" min="0" step="0.1" class="w-full border rounded-xl p-3">
             </div>
 
+            <div>
+              <label class="block text-sm font-semibold mb-2">
+                Investment Duration (Years)
+              </label>
+              <input type="number" id="stepYears" value="20" min="1" max="40" class="w-full border rounded-xl p-3">
+            </div>
 
-            <p class="text-xs text-gray-500 mt-5">
-                Mutual Fund Investments are subject to market risks.
-                Please read the offer document carefully before investing.
-            </p>
-
+          </div>
         </div>
 
-    </div>
-</section>
+        <!-- RESULTS -->
+        <div class="bg-[#F0EAF5] rounded-2xl p-6">
+          <h3 class="text-xl font-bold text-[#352044] mb-6">
+            Your Investment Projection
+          </h3>
 
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-7">
 
-  <aside class="mt-8 rounded-2xl bg-[#F7F2FB] border border-[#eadff3] p-5 sm:p-6" data-reveal>
-    <h3 class="font-bold">Important information</h3>
-    <p class="text-sm text-gray-600 mt-2">These calculators provide estimates based on the inputs and assumptions selected. Mutual fund investments are subject to market risks. Please read all scheme-related documents carefully and consider your financial circumstances before making investment decisions. The calculations do not guarantee future results.</p>
-  </aside>
+            <div class="bg-white rounded-xl p-4">
+              <p class="text-xs text-gray-500 mb-2">Invested Amount</p>
+              <h4 id="stepInvested" class="font-bold text-[#352044]">₹0</h4>
+            </div>
 
-  <!-- ==========================================
-     PREMIUM FINANCIAL PLANNING CTA
-=========================================== -->
+            <div class="bg-white rounded-xl p-4">
+              <p class="text-xs text-gray-500 mb-2">Estimated Returns</p>
+              <h4 id="stepProfit" class="font-bold text-green-700">₹0</h4>
+            </div>
 
-<section
-    class="relative overflow-hidden rounded-[28px] mt-14 lg:mt-20 px-6 sm:px-10 lg:px-16 py-12 lg:py-16 bg-[#352044] text-white cta-highlight"
-    data-reveal>
+            <div class="bg-white rounded-xl p-4">
+              <p class="text-xs text-gray-500 mb-2">Total Value</p>
+              <h4 id="stepFuture" class="font-bold text-[#684780]">₹0</h4>
+            </div>
 
-    <!-- Decorative Background -->
-    <div class="absolute -top-24 -right-20 w-72 h-72 rounded-full bg-[#C49A45]/15 blur-3xl pointer-events-none"></div>
+          </div>
 
-    <div class="absolute -bottom-28 -left-16 w-72 h-72 rounded-full bg-[#8B6BA0]/20 blur-3xl pointer-events-none"></div>
+          <div class="bg-white rounded-xl p-5">
+            <h4 class="font-bold text-[#352044] mb-4">
+              Year-wise SIP Projection
+            </h4>
 
-    <div class="relative z-10 grid lg:grid-cols-[1fr_auto] items-center gap-10">
+            <label class="block text-sm font-medium mb-2">
+              Select Investment Year
+            </label>
 
-        <!-- CTA CONTENT -->
-        <div class="max-w-2xl">
+            <select id="stepYearSelect" class="w-full border border-purple-200 rounded-xl p-3 mb-5">
+            </select>
 
-            <span class="inline-flex items-center gap-2 text-[#D6B66F] text-xs sm:text-sm font-bold uppercase tracking-[.2em] mb-5">
-                <span class="w-7 h-[2px] bg-[#C49A45]"></span>
-                Your Financial Journey
-            </span>
+            <div class="grid grid-cols-2 gap-4">
 
-            <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-bold leading-tight">
-                Planning Your Financial Future Starts With
-                <span class="text-[#D6B66F]">The Right Guidance.</span>
-            </h2>
+              <div>
+                <p class="text-xs text-gray-500 mb-2">
+                  Monthly SIP for Selected Year
+                </p>
+                <h4 id="stepMonthly" class="text-lg font-bold text-[#684780]">
+                  ₹0
+                </h4>
+              </div>
 
-            <p class="text-white/70 text-sm sm:text-base leading-7 mt-5 max-w-xl">
-                Calculators offer useful estimates, but every financial journey is different.
-                Connect with Saptshree iWealth to discuss your financial goals and explore
-                solutions aligned with your needs.
-            </p>
+              <div>
+                <p class="text-xs text-gray-500 mb-2">
+                  Investment Value at Year End
+                </p>
+                <h4 id="stepYearValue" class="text-lg font-bold text-[#352044]">
+                  ₹0
+                </h4>
+              </div>
 
+            </div>
+          </div>
         </div>
 
-        <!-- CTA BUTTONS -->
-        <div class="flex flex-col sm:flex-row lg:flex-col gap-4 lg:min-w-[210px]">
+      </div>
+    </section>
 
-            <a href="contact.html"
-               class="cta-button inline-flex items-center justify-center gap-3 bg-[#C49A45] hover:bg-[#D6B66F] text-[#281832] font-bold text-sm px-7 py-4 rounded-xl">
 
-                Let's Connect
-                <i class="fa-solid fa-arrow-right text-xs"></i>
-
-            </a>
-
-            <a href="https://wa.me/918693020123?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Saptshree%20iWealth."
-               target="_blank"
-               rel="noopener noreferrer"
-               class="cta-button inline-flex items-center justify-center gap-3 border border-white/25 hover:bg-white/10 text-white font-semibold text-sm px-7 py-4 rounded-xl">
-
-                <i class="fa-brands fa-whatsapp text-lg text-[#25D366]"></i>
-                WhatsApp Us
-
-            </a>
-
+    <!-- RETIREMENT -->
+    <section id="panel-retirement" class="calc-panel hidden">
+      <div class="grid lg:grid-cols-[1.05fr_.95fr] gap-6">
+        <div class="calc-card p-5 sm:p-8" data-reveal>
+          <h2 class="text-2xl font-bold">Retirement Corpus Calculator</h2>
+          <p class="text-gray-500 mt-2 mb-7">Estimate the corpus required to support monthly household expenses after
+            retirement.</p>
+          <div class="space-y-5">
+            <label class="block"><span class="font-semibold text-sm">Current monthly household expenses (₹)</span><input
+                id="retExpense" class="calc-input mt-2" type="number" min="1" value="50000"></label>
+            <label class="block"><span class="font-semibold text-sm">Inflation rate (%)</span><input id="retInflation"
+                class="calc-input mt-2" type="number" min="0" max="30" step=".25" value="6"></label>
+            <label class="block"><span class="font-semibold text-sm">Years until retirement</span><input id="retYears"
+                class="calc-input mt-2" type="number" min="0" max="60" value="20"></label>
+            <label class="block"><span class="font-semibold text-sm">Expected annual return after retirement
+                (%)</span><input id="retReturn" class="calc-input mt-2" type="number" min="0" max="30" step=".25"
+                value="8"></label>
+            <label class="block"><span class="font-semibold text-sm">Years of retirement income required</span><input
+                id="retDuration" class="calc-input mt-2" type="number" min="1" max="50" value="25"></label>
+            <p class="text-xs text-gray-500">Follows the workbook's approach: inflate today's monthly expenses to
+              retirement, then calculate the present value of monthly withdrawals using the net monthly return after
+              inflation.</p>
+          </div>
         </div>
+        <div class="calc-card p-5 sm:p-8" data-reveal>
+          <p class="text-sm text-gray-500 font-semibold">ESTIMATED RETIREMENT CORPUS</p>
+          <p id="retCorpus" class="text-3xl sm:text-4xl font-bold text-[#352044] mt-2">₹0</p>
+          <div class="grid grid-cols-2 gap-3 mt-6">
+            <div class="calc-result p-4">
+              <p class="text-xs text-gray-500">Monthly expense at retirement</p>
+              <p id="retFutureExpense" class="font-bold text-lg mt-1">₹0</p>
+            </div>
+            <div class="calc-result p-4">
+              <p class="text-xs text-gray-500">Net monthly return</p>
+              <p id="retNetRate" class="font-bold text-lg mt-1">0%</p>
+            </div>
+          </div>
+          <p id="retNote" class="text-sm text-gray-600 mt-6"></p>
+        </div>
+      </div>
+    </section>
 
-    </div>
+    <!-- SWP -->
+    <section id="panel-swp" class="calc-panel hidden">
+      <div class="grid lg:grid-cols-[1.05fr_.95fr] gap-6">
+        <div class="calc-card p-5 sm:p-8" data-reveal>
+          <h2 class="text-2xl font-bold">Systematic Withdrawal Plan (SWP)</h2>
+          <p class="text-gray-500 mt-2 mb-7">Estimate periodic withdrawals from an invested corpus and the balance
+            remaining at the end.</p>
+          <div class="space-y-5">
+            <label class="block"><span class="font-semibold text-sm">Initial investment corpus (₹)</span><input
+                id="swpCorpus" class="calc-input mt-2" type="number" min="1" value="5000000"></label>
+            <label class="block"><span class="font-semibold text-sm">Monthly withdrawal (₹)</span><input
+                id="swpWithdrawal" class="calc-input mt-2" type="number" min="1" value="30000"></label>
+            <label class="block"><span class="font-semibold text-sm">Expected annual return (%)</span><input
+                id="swpRate" class="calc-input mt-2" type="number" min="0" max="40" step=".25" value="8"></label>
+            <label class="block"><span class="font-semibold text-sm">Withdrawal period (years)</span><input
+                id="swpYears" class="calc-input mt-2" type="number" min="1" max="50" value="15"></label>
+            <p class="text-xs text-gray-500">Assumes monthly withdrawals at the end of each month, with the annual
+              return converted to an effective monthly rate. No tax, exit load or fees are included.</p>
+          </div>
+        </div>
+        <div class="calc-card p-5 sm:p-8" data-reveal>
+          <p class="text-sm text-gray-500 font-semibold">ESTIMATED BALANCE AFTER WITHDRAWALS</p>
+          <p id="swpBalance" class="text-3xl sm:text-4xl font-bold text-[#352044] mt-2">₹0</p>
+          <div class="grid grid-cols-2 gap-3 mt-6">
+            <div class="calc-result p-4">
+              <p class="text-xs text-gray-500">Total withdrawn</p>
+              <p id="swpTotal" class="font-bold text-lg mt-1">₹0</p>
+            </div>
+            <div class="calc-result p-4">
+              <p class="text-xs text-gray-500">Corpus exhausted in</p>
+              <p id="swpExhausted" class="font-bold text-lg mt-1">—</p>
+            </div>
+          </div>
+          <p id="swpNote" class="text-sm text-gray-600 mt-6"></p>
+        </div>
+      </div>
+    </section>
 
-    <div class="relative z-10 border-t border-white/10 mt-10 pt-5">
-        <p class="text-xs text-white/45 leading-6">
-            Investment decisions should be based on your individual financial circumstances
-            and risk profile. Calculator results are illustrative and do not guarantee returns.
-        </p>
-    </div>
+    <aside class="mt-8 rounded-2xl bg-[#F0EAF5] border border-[#e7d9ed] p-5 sm:p-6" data-reveal>
+      <h3 class="font-bold">Important information</h3>
+      <p class="text-sm text-gray-600 mt-2">These calculators provide estimates based on the inputs and assumptions
+        selected. Mutual fund investments are subject to market risks. Please read all scheme-related documents
+        carefully and consider your financial circumstances before making investment decisions. The calculations do not
+        guarantee future results.</p>
+    </aside>
+  </main>
 
-</section>
-</main>
 
-
-<!-- PREMIUM RESPONSIVE FOOTER -->
-<footer class="relative bg-brand-deep text-white overflow-hidden" data-reveal>
+  <!-- PREMIUM RESPONSIVE FOOTER -->
+  <footer class="relative bg-brand-deep text-white overflow-hidden" data-reveal>
 
     <!-- Decorative Background -->
     <div class="absolute top-0 right-0 w-80 h-80 bg-brand/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -1180,761 +1005,767 @@
 
     <div class="relative max-w-7xl mx-auto px-5 lg:px-8 pt-16 pb-8">
 
-        <!-- FOOTER MAIN CONTENT -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-14 border-b border-white/10">
+      <!-- FOOTER MAIN CONTENT -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-14 border-b border-white/10">
 
-            <!-- BRAND COLUMN -->
-            <div class="lg:col-span-4">
+        <!-- BRAND COLUMN -->
+        <div class="lg:col-span-4">
 
-                <a href="index.html"
-                   class="inline-flex items-center justify-center bg-white rounded-xl px-5 py-3 shadow-lg">
+          <a href="index.html" class="inline-flex items-center justify-center bg-white rounded-xl px-5 py-3 shadow-lg">
 
-                    <img
-                        src="https://ik.imagekit.io/iuiy6mihw/saptshree/iwealth_logo.png"
-                        alt="Saptshree iWealth"
-                        class="h-[75px] md:h-[85px] w-auto max-w-[280px] object-contain">
-                </a>
+            <img src="https://ik.imagekit.io/iuiy6mihw/saptshree/iwealth_logo.png" alt="Saptshree iWealth"
+              class="h-[75px] md:h-[85px] w-auto max-w-[280px] object-contain">
+          </a>
 
-                <p class="text-sm text-white/65 leading-7 mt-7 max-w-sm">
-                    With a professional journey beginning on December 21, 2005,
-                    Saptshree iWealth brings together mutual fund guidance,
-                    wealth planning and insurance solutions through a
-                    relationship-focused approach.
-                </p>
+          <p class="text-sm text-white/65 leading-7 mt-7 max-w-sm">
+            With a professional journey beginning on December 21, 2005,
+            Saptshree iWealth brings together mutual fund guidance,
+            wealth planning and insurance solutions through a
+            relationship-focused approach.
+          </p>
 
-                <!-- VALUES -->
-                <div class="mt-7">
+          <!-- VALUES -->
+          <div class="mt-7">
 
-                    <p class="text-xs uppercase tracking-[.18em] font-bold text-leaf mb-4">
-                        Our Values
-                    </p>
+            <p class="text-xs uppercase tracking-[.18em] font-bold text-leaf mb-4">
+              Our Values
+            </p>
 
-                    <div class="flex flex-wrap gap-2">
-                        <span class="border border-white/15 bg-white/5 rounded-full px-3 py-2 text-[11px] text-white/75">Trust</span>
-                        <span class="border border-white/15 bg-white/5 rounded-full px-3 py-2 text-[11px] text-white/75">Honesty</span>
-                        <span class="border border-white/15 bg-white/5 rounded-full px-3 py-2 text-[11px] text-white/75">Commitment</span>
-                        <span class="border border-white/15 bg-white/5 rounded-full px-3 py-2 text-[11px] text-white/75">Personalisation</span>
-                    </div>
-
-                </div>
-
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="border border-white/15 bg-white/5 rounded-full px-3 py-2 text-[11px] text-white/75">Trust</span>
+              <span
+                class="border border-white/15 bg-white/5 rounded-full px-3 py-2 text-[11px] text-white/75">Honesty</span>
+              <span
+                class="border border-white/15 bg-white/5 rounded-full px-3 py-2 text-[11px] text-white/75">Commitment</span>
+              <span
+                class="border border-white/15 bg-white/5 rounded-full px-3 py-2 text-[11px] text-white/75">Personalisation</span>
             </div>
 
-
-            <!-- QUICK LINKS -->
-            <div class="lg:col-span-2">
-
-                <h4 class="text-sm font-bold text-white mb-7">
-                    Explore
-                    <span class="block w-9 h-[3px] bg-leaf mt-3 rounded-full"></span>
-                </h4>
-
-                <ul class="space-y-4 text-sm text-white/60">
-
-                    <li>
-                        <a href="index.html" class="hover:text-leaf transition">Home</a>
-                    </li>
-
-                    <li>
-                        <a href="about-us.html" class="hover:text-leaf transition">About Us</a>
-                    </li>
-
-                    <li>
-                        <a href="about-us.html#founder-story" class="hover:text-leaf transition">Our Founder</a>
-                    </li>
-
-                    <li>
-                        <a href="about-us.html#milestones" class="hover:text-leaf transition">Our Journey</a>
-                    </li>
-
-                    <li>
-                        <a href="index.html#wealth-dimensions" class="hover:text-leaf transition">Wealth Philosophy</a>
-                    </li>
-
-                    <li>
-                        <a href="index.html#ceo-talk" class="hover:text-leaf transition">CEO Message</a>
-                    </li>
-
-                    <li>
-                        <a href="services.html" class="hover:text-leaf transition">Our Services</a>
-                    </li>
-
-                    <li>
-                        <a href="index.html#team" class="hover:text-leaf transition">Our Team</a>
-                    </li>
-
-                    <li>
-                        <a href="index.html#faq" class="hover:text-leaf transition">FAQs</a>
-                    </li>
-
-                    <li>
-                        <a href="index.html#testimonials" class="hover:text-leaf transition">Client Reviews</a>
-                    </li>
-
-                    <li>
-                        <a href="contact.html" class="hover:text-leaf transition">Contact Us</a>
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-            <!-- SERVICES -->
-            <div class="lg:col-span-3">
-
-                <h4 class="text-sm font-bold text-white mb-7">
-                    Our Services
-                    <span class="block w-9 h-[3px] bg-leaf mt-3 rounded-full"></span>
-                </h4>
-
-                <ul class="space-y-4 text-sm text-white/60">
-
-                    <li class="flex items-start gap-3">
-                        <i class="fa-solid fa-chart-line text-leaf mt-1"></i>
-                        <span>Mutual Funds & Wealth Planning</span>
-                    </li>
-
-                    <li class="flex items-start gap-3">
-                        <i class="fa-solid fa-bullseye text-leaf mt-1"></i>
-                        <span>Goal-Based Financial Planning</span>
-                    </li>
-
-                    <li class="flex items-start gap-3">
-                        <i class="fa-solid fa-arrow-trend-up text-leaf mt-1"></i>
-                        <span>Wealth Creation & Progression</span>
-                    </li>
-
-                    <li class="flex items-start gap-3">
-                        <i class="fa-solid fa-shield-heart text-leaf mt-1"></i>
-                        <span>Wealth Protection & Life Insurance</span>
-                    </li>
-
-                    <li class="flex items-start gap-3">
-                        <i class="fa-solid fa-wallet text-leaf mt-1"></i>
-                        <span>Income Generation & Intergenerational Wealth Planning</span>
-                    </li>
-
-                    <li class="flex items-start gap-3">
-                        <i class="fa-solid fa-heart-pulse text-leaf mt-1"></i>
-                        <span>Health Insurance</span>
-                    </li>
-
-                    <li class="flex items-start gap-3">
-                        <i class="fa-solid fa-shield-halved text-leaf mt-1"></i>
-                        <span>General Insurance</span>
-                    </li>
-
-                    <li class="flex items-start gap-3">
-                        <i class="fa-solid fa-car text-leaf mt-1"></i>
-                        <span>Two-Wheeler & Four-Wheeler Insurance</span>
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-            <!-- CONTACT DETAILS -->
-            <div class="lg:col-span-3">
-
-                <h4 class="text-sm font-bold text-white mb-7">
-                    Get in Touch
-                    <span class="block w-9 h-[3px] bg-leaf mt-3 rounded-full"></span>
-                </h4>
-
-                <div class="space-y-6">
-
-                    <!-- ADDRESS -->
-                    <div class="flex items-start gap-4">
-
-                        <div class="w-10 h-10 shrink-0 rounded-xl bg-white/10 flex items-center justify-center text-leaf">
-                            <i class="fa-solid fa-location-dot"></i>
-                        </div>
-
-                        <div class="flex-1 min-w-0">
-
-                            <p class="text-xs font-bold text-white mb-2">
-                                Office Address
-                            </p>
-
-                            <p class="text-sm text-white/60 leading-6">
-                                Ground Floor, Raghu Leela Mega Mall,
-                                278, Behind Poisar Depot,
-                                Kandivali West, Mumbai,
-                                Maharashtra – 400067.
-                            </p>
-
-                            <a
-                                href="https://www.google.com/maps/search/?api=1&query=Ground+Floor+Raghu+Leela+Mega+Mall+278+Kandivali+West+Mumbai+400067"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="inline-flex items-center gap-2 text-leaf text-xs font-semibold mt-3 hover:text-white transition">
-
-                                Get Directions
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-
-                            </a>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- PHONE -->
-                    <div class="flex items-center gap-4">
-
-                        <div class="w-10 h-10 shrink-0 rounded-xl bg-white/10 flex items-center justify-center text-leaf">
-                            <i class="fa-solid fa-phone"></i>
-                        </div>
-
-                        <div class="flex-1 min-w-0">
-
-                            <p class="text-xs font-bold text-white mb-1">
-                                Phone Number
-                            </p>
-
-                            <a
-                                href="tel:+918693020123"
-                                class="text-sm text-white/60 hover:text-leaf transition">
-
-                                +91 86930 20123
-
-                            </a>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- CONSULTING HOURS -->
-                    <div class="flex items-start gap-4">
-
-                        <div class="w-10 h-10 shrink-0 rounded-xl bg-white/10 flex items-center justify-center text-leaf">
-                            <i class="fa-regular fa-clock"></i>
-                        </div>
-
-                        <div class="flex-1 min-w-0">
-
-                            <p class="text-xs font-bold text-white mb-2">
-                                Consulting Hours
-                            </p>
-
-                            <p class="text-sm text-white/65 leading-6">
-                                10:00 AM – 7:00 PM
-                            </p>
-
-                            <p class="text-xs text-leaf font-semibold mt-1">
-                                By Appointment Only
-                            </p>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- WHATSAPP BUTTON -->
-                    <a
-                        href="https://wa.me/918693020123?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Saptshree%20iWealth."
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="w-full flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1DA851] text-white font-bold text-xs px-4 py-4 rounded-xl transition-all duration-300">
-
-                        <i class="fa-brands fa-whatsapp text-lg"></i>
-                        Connect on WhatsApp
-
-                    </a>
-
-                </div>
-
-            </div>
+          </div>
 
         </div>
 
 
-        <!-- FOOTER BOTTOM -->
-        <div class="pt-7 flex flex-col lg:flex-row items-center justify-between gap-5">
+        <!-- QUICK LINKS -->
+        <div class="lg:col-span-2">
 
-            <p class="text-[11px] text-white/45 text-center lg:text-left">
-                © 2026 Saptshree iWealth. All Rights Reserved.
-            </p>
+          <h4 class="text-sm font-bold text-white mb-7">
+            Explore
+            <span class="block w-9 h-[3px] bg-leaf mt-3 rounded-full"></span>
+          </h4>
 
-            <p class="text-[10px] text-white/45 text-center max-w-2xl leading-6">
-                Mutual Fund investments are subject to market risks.
-                Read all scheme-related documents carefully.
-            </p>
+          <ul class="space-y-4 text-sm text-white/60">
 
-            <a href="index.html"
-               class="text-xs text-white/60 hover:text-leaf transition flex items-center gap-2">
+            <li>
+              <a href="index.html" class="hover:text-leaf transition">Home</a>
+            </li>
 
-                Back to Top
-                <i class="fa-solid fa-arrow-up"></i>
+            <li>
+              <a href="about-us.html" class="hover:text-leaf transition">About Us</a>
+            </li>
+
+            <li>
+              <a href="about-us.html#founder-story" class="hover:text-leaf transition">Our Founder</a>
+            </li>
+
+            <li>
+              <a href="about-us.html#milestones" class="hover:text-leaf transition">Our Journey</a>
+            </li>
+
+            <li>
+              <a href="index.html#wealth-dimensions" class="hover:text-leaf transition">Wealth Philosophy</a>
+            </li>
+
+            <li>
+              <a href="index.html#ceo-talk" class="hover:text-leaf transition">CEO Message</a>
+            </li>
+
+            <li>
+              <a href="services.html" class="hover:text-leaf transition">Our Services</a>
+            </li>
+
+            <li>
+              <a href="index.html#team" class="hover:text-leaf transition">Our Team</a>
+            </li>
+
+            <li>
+              <a href="index.html#faq" class="hover:text-leaf transition">FAQs</a>
+            </li>
+
+            <li>
+              <a href="index.html#testimonials" class="hover:text-leaf transition">Client Reviews</a>
+            </li>
+
+            <li>
+              <a href="contact.html" class="hover:text-leaf transition">Contact Us</a>
+            </li>
+
+          </ul>
+
+        </div>
+
+
+        <!-- SERVICES -->
+        <div class="lg:col-span-3">
+
+          <h4 class="text-sm font-bold text-white mb-7">
+            Our Services
+            <span class="block w-9 h-[3px] bg-leaf mt-3 rounded-full"></span>
+          </h4>
+
+          <ul class="space-y-4 text-sm text-white/60">
+
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-chart-line text-leaf mt-1"></i>
+              <span>Mutual Funds & Wealth Planning</span>
+            </li>
+
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-bullseye text-leaf mt-1"></i>
+              <span>Goal-Based Financial Planning</span>
+            </li>
+
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-arrow-trend-up text-leaf mt-1"></i>
+              <span>Wealth Creation & Progression</span>
+            </li>
+
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-shield-heart text-leaf mt-1"></i>
+              <span>Wealth Protection & Life Insurance</span>
+            </li>
+
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-wallet text-leaf mt-1"></i>
+              <span>Income Generation & Intergenerational Wealth Planning</span>
+            </li>
+
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-heart-pulse text-leaf mt-1"></i>
+              <span>Health Insurance</span>
+            </li>
+
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-shield-halved text-leaf mt-1"></i>
+              <span>General Insurance</span>
+            </li>
+
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-car text-leaf mt-1"></i>
+              <span>Two-Wheeler & Four-Wheeler Insurance</span>
+            </li>
+
+          </ul>
+
+        </div>
+
+
+        <!-- CONTACT DETAILS -->
+        <div class="lg:col-span-3">
+
+          <h4 class="text-sm font-bold text-white mb-7">
+            Get in Touch
+            <span class="block w-9 h-[3px] bg-leaf mt-3 rounded-full"></span>
+          </h4>
+
+          <div class="space-y-6">
+
+            <!-- ADDRESS -->
+            <div class="flex items-start gap-4">
+
+              <div class="w-10 h-10 shrink-0 rounded-xl bg-white/10 flex items-center justify-center text-leaf">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+
+              <div class="flex-1 min-w-0">
+
+                <p class="text-xs font-bold text-white mb-2">
+                  Office Address
+                </p>
+
+                <p class="text-sm text-white/60 leading-6">
+                  Ground Floor, Raghu Leela Mega Mall,
+                  278, Behind Poisar Depot,
+                  Kandivali West, Mumbai,
+                  Maharashtra – 400067.
+                </p>
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Ground+Floor+Raghu+Leela+Mega+Mall+278+Kandivali+West+Mumbai+400067"
+                  target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 text-leaf text-xs font-semibold mt-3 hover:text-white transition">
+
+                  Get Directions
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                </a>
+
+              </div>
+
+            </div>
+
+
+            <!-- PHONE -->
+            <div class="flex items-center gap-4">
+
+              <div class="w-10 h-10 shrink-0 rounded-xl bg-white/10 flex items-center justify-center text-leaf">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+
+              <div class="flex-1 min-w-0">
+
+                <p class="text-xs font-bold text-white mb-1">
+                  Phone Number
+                </p>
+
+                <a href="tel:+918693020123" class="text-sm text-white/60 hover:text-leaf transition">
+
+                  +91 86930 20123
+
+                </a>
+
+              </div>
+
+            </div>
+
+
+            <!-- CONSULTING HOURS -->
+            <div class="flex items-start gap-4">
+
+              <div class="w-10 h-10 shrink-0 rounded-xl bg-white/10 flex items-center justify-center text-leaf">
+                <i class="fa-regular fa-clock"></i>
+              </div>
+
+              <div class="flex-1 min-w-0">
+
+                <p class="text-xs font-bold text-white mb-2">
+                  Consulting Hours
+                </p>
+
+                <p class="text-sm text-white/65 leading-6">
+                  10:00 AM – 7:00 PM
+                </p>
+
+                <p class="text-xs text-leaf font-semibold mt-1">
+                  By Appointment Only
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <!-- WHATSAPP BUTTON -->
+            <a href="https://wa.me/918693020123?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Saptshree%20iWealth."
+              target="_blank" rel="noopener noreferrer"
+              class="w-full flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1DA851] text-white font-bold text-xs px-4 py-4 rounded-xl transition-all duration-300">
+
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              Connect on WhatsApp
 
             </a>
 
+          </div>
+
         </div>
+
+      </div>
+
+
+      <!-- FOOTER BOTTOM -->
+      <div class="pt-7 flex flex-col lg:flex-row items-center justify-between gap-5">
+
+        <p class="text-[11px] text-white/45 text-center lg:text-left">
+          © 2026 Saptshree iWealth. All Rights Reserved.
+        </p>
+
+        <p class="text-[10px] text-white/45 text-center max-w-2xl leading-6">
+          Mutual Fund investments are subject to market risks.
+          Read all scheme-related documents carefully.
+        </p>
+
+        <a href="index.html" class="text-xs text-white/60 hover:text-leaf transition flex items-center gap-2">
+
+          Back to Top
+          <i class="fa-solid fa-arrow-up"></i>
+
+        </a>
+
+      </div>
 
     </div>
 
-</footer>
+  </footer>
 
-<!-- FLOATING BUTTONS -->
-<button type="button" id="backTop" class="back-top" aria-label="Back to top">
-    <i class="fa-solid fa-arrow-up"></i>
-</button>
 
-<a
-    href="https://wa.me/918693020123?text=Hello%20Saptshree%20iWealth%2C%20I%20would%20like%20to%20enquire%20about%20your%20services."
-    target="_blank"
-    rel="noopener noreferrer"
-    class="wa-float"
-    aria-label="Contact Saptshree iWealth on WhatsApp">
-    <i class="fa-brands fa-whatsapp"></i>
-</a>
-<!-- ==========================================
-     1. FINANCIAL CALCULATOR FUNCTIONALITY
-     SIP Returns | SIP Goal | Home Loan vs SIP
-=========================================== -->
+  <script>
+    (() => {
+      const $ = id => document.getElementById(id);
+      const money = n => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Number.isFinite(n) ? n : 0);
+      const val = id => Number($(id).value);
+      const safe = n => Number.isFinite(n) ? n : 0;
+      const effectiveMonthlyRate = annualPercent => Math.pow(1 + annualPercent / 100, 1 / 12) - 1;
 
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const yearEl = document.getElementById("yearSpan");
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  const inr = new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 0
-  });
-  const formatINR = (val) => inr.format(Math.round(Number.isFinite(val) ? val : 0));
-
-  function syncInputAndRange(inputId, rangeId, onChange) {
-    const input = document.getElementById(inputId);
-    const range = document.getElementById(rangeId);
-    if (!input || !range) return;
-
-    input.addEventListener("input", () => {
-      const val = parseFloat(input.value);
-      if (!Number.isNaN(val)) {
-        range.value = Math.min(Math.max(val, parseFloat(range.min)), parseFloat(range.max));
+      // Dynamic worksheet: beginning-of-month contributions, effective monthly rate derived from annualised compounding.
+      function sipFutureDue(monthly, years, annualPercent) {
+        const months = Math.max(0, Math.round(years * 12)), r = effectiveMonthlyRate(annualPercent);
+        if (!months) return 0;
+        if (r === 0) return monthly * months;
+        return monthly * ((Math.pow(1 + r, months) - 1) / r) * (1 + r);
       }
-      onChange();
-    });
 
-    range.addEventListener("input", () => {
-      input.value = range.value;
-      onChange();
-    });
-  }
+      // Excel FV worksheet method: monthly rate is annual rate / 12 and deposits are at month-end.
+      function sipFutureOrdinary(monthly, years, annualPercent) {
+        const months = Math.max(0, Math.round(years * 12)), r = annualPercent / 1200;
+        if (!months) return 0;
+        if (r === 0) return monthly * months;
+        return monthly * ((Math.pow(1 + r, months) - 1) / r);
+      }
 
-  // Beginning-of-month SIP future value with annualised return rate
-  function calcSipBeginningFV(monthlyPmt, years, annualRate) {
-    const months = Math.max(1, Math.round(years * 12));
-    const r = annualRate > 0 ? Math.pow(1 + annualRate, 1 / 12) - 1 : 0;
-    if (r === 0) return monthlyPmt * months;
-    return monthlyPmt * (((Math.pow(1 + r, months) - 1) / r) * (1 + r));
-  }
+      // SIP Returns comparison worksheet.
+      function sipReturnsTableFuture(monthly, years, annualPercent) {
+        const months = Math.max(0, Math.round(years * 12)), r = effectiveMonthlyRate(annualPercent);
+        if (!months) return 0;
+        if (r === 0) return monthly * months;
+        return monthly * ((Math.pow(1 + r, months) - 1) / r) * (1 + r);
+      }
 
-  // 1. SIP RETURNS CALCULATOR
-  let sipChart = null;
-  function updateSipCalc() {
-    const amountEl = document.getElementById("sipAmount");
-    const yearsEl = document.getElementById("sipYears");
-    const rateEl = document.getElementById("sipRate");
-    if (!amountEl || !yearsEl || !rateEl) return;
+      function tableHtml(headers, rows) {
+        return `<table class="min-w-full text-xs text-left border-collapse"><thead><tr>${headers.map(h => `<th class="px-3 py-2 bg-[#F0EAF5] border border-[#e7d9ed] font-bold whitespace-nowrap">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map((v, i) => `<td class="px-3 py-2 border border-gray-100 whitespace-nowrap ${i === 0 ? 'font-semibold' : ''}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+      }
 
-    const monthly = Math.max(0, parseFloat(amountEl.value) || 0);
-    const years = Math.min(50, Math.max(1, parseFloat(yearsEl.value) || 1));
-    const ratePct = Math.min(40, Math.max(0, parseFloat(rateEl.value) || 0));
-    const annualRate = ratePct / 100;
+      let sipChart;
 
-    const invested = monthly * years * 12;
-    const futureVal = calcSipBeginningFV(monthly, years, annualRate);
-    const profit = Math.max(0, futureVal - invested);
+      // SIP RETURNS
+      function updateSip() {
+        const amount = Math.max(0, val('sipAmount')), years = Math.max(0, val('sipYears')), rate = Math.max(0, val('sipRate'));
+        const invested = amount * years * 12, future = sipFutureDue(amount, years, rate), profit = future - invested;
 
-    const futureOut = document.getElementById("sipFuture");
-    const investedOut = document.getElementById("sipInvested");
-    const profitOut = document.getElementById("sipProfit");
-    if (futureOut) futureOut.textContent = formatINR(futureVal);
-    if (investedOut) investedOut.textContent = formatINR(invested);
-    if (profitOut) profitOut.textContent = formatINR(profit);
+        $('sipFuture').textContent = money(future);
+        $('sipInvested').textContent = money(invested);
+        $('sipProfit').textContent = money(profit);
 
-    const canvas = document.getElementById("sipChart");
-    if (canvas && typeof Chart !== "undefined") {
-      if (!sipChart) {
-        sipChart = new Chart(canvas.getContext("2d"), {
-          type: "doughnut",
+        if (sipChart) {
+          sipChart.data.datasets[0].data = [invested, Math.max(0, profit)];
+          sipChart.update();
+        }
+
+        updateSipTable();
+      }
+
+      function updateSipTable() {
+        const amount = Math.max(0, val('sipCompareAmount'));
+        const periods = [5, 10, 15, 20, 25, 30], rates = [10, 12, 15, 20];
+
+        $('sipComparisonTable').innerHTML = tableHtml(
+          ['Annual return', ...periods.map(y => `${y} years`)],
+          rates.map(r => [`${r}%`, ...periods.map(y => money(sipReturnsTableFuture(amount, y, r)))])
+        );
+      }
+
+      // SIP GOAL
+      function goalMonthlyRequired(target, years, growth, rate) {
+        if (!(target > 0 && years > 0)) return { monthly: 0, invested: 0, error: false };
+
+        const r = rate / 100, g = growth / 100;
+
+        if (growth === 0) {
+          const mr = effectiveMonthlyRate(rate), months = Math.round(years * 12);
+          const factor = mr === 0 ? months : ((1 + mr) * (Math.pow(1 + mr, months) - 1) / mr);
+          const monthly = target / factor;
+          return { monthly, invested: monthly * months, error: false };
+        }
+
+        if (Math.abs(r - g) < 1e-12) return { monthly: NaN, invested: NaN, error: true };
+
+        // Exact growing-SIP formula used in cells V27:V32 of the client's SIP Need sheet.
+        const factor = 12 * (1 + r) * (Math.pow(1 + r, years) - Math.pow(1 + g, years)) / (r - g);
+        const monthly = target / factor;
+        const invested = monthly * 12 * ((Math.pow(1 + g, years) - 1) / g);
+
+        return { monthly, invested, error: false };
+      }
+
+      function updateGoal() {
+        const target = Math.max(0, val('goalTarget')), years = Math.max(0, val('goalYears')), growth = Math.max(0, val('goalGrowth')), rate = Math.max(0, val('goalRate'));
+
+        const result = goalMonthlyRequired(target, years, growth, rate);
+
+        $('goalMonthly').textContent = result.error ? 'Not calculable (#DIV/0!)' : money(result.monthly);
+        $('goalInvested').textContent = result.error ? '—' : money(result.invested);
+
+        $('goalNote').textContent = result.error
+          ? 'The selected annual SIP increase equals the expected annual return. The source Excel formula returns #DIV/0! for this combination.'
+          : `To target ${money(target)} in ${years} years at ${rate}% expected annual return with a ${growth}% annual SIP increase, the estimated first-year monthly SIP is ${money(result.monthly)}.`;
+      }
+
+      // HOME LOAN VS SIP
+      function calculateLoanSchedule(principal, annualRate, emi) {
+        const monthlyRate = annualRate / 1200;
+        let balance = principal, totalInterest = 0, totalPrincipal = 0;
+
+        // Workbook has 300 schedule rows.
+        for (let month = 1; month <= 300; month++) {
+          const scheduledPayment = (month === 84 || month === 96) ? 20000 : emi;
+          const payment = Math.min(scheduledPayment, balance);
+          const interest = balance * monthlyRate;
+          const principalPaid = payment - interest;
+
+          balance = balance - principalPaid;
+          totalInterest += interest;
+          totalPrincipal += principalPaid;
+        }
+
+        return { interest: totalInterest, total: totalPrincipal + totalInterest };
+      }
+
+      function updateLoan() {
+        const principal = Math.max(0, val('loanAmount')), annual = Math.max(0, val('loanRate'));
+        const emi = Math.max(0, val('loanEmiInput')), sip = Math.max(0, val('loanSipAmount'));
+        const sipRate = Math.max(0, val('loanSipRate')), sipYears = Math.max(0, val('loanSipYears'));
+
+        const loan = calculateLoanSchedule(principal, annual, emi);
+        const future = sipFutureOrdinary(sip, sipYears, sipRate);
+
+        $('loanEmi').textContent = money(emi);
+        $('loanInterest').textContent = money(loan.interest);
+        $('loanTotal').textContent = money(loan.total);
+
+        $('loanInstallmentsNote').textContent = `Number of installments: ${Math.round(Math.max(0, val('loanYears')) * 12)}`;
+
+        $('loanSipFuture').textContent = money(future);
+
+        $('loanComparison').textContent = `Estimated SIP value minus total loan repayments: ${money(future - loan.total)}. This compares the workbook's SIP scenario with its calculated loan payments.`;
+
+        const periods = [5, 10, 15, 20, 25, 30], rates = [8, 10, 12, 15, 20];
+
+        $('loanComparisonTable').innerHTML = tableHtml(
+          ['Annual return', ...periods.map(y => `${y} years`)],
+          rates.map(r => [`${r}%`, ...periods.map(y => money(sipFutureOrdinary(sip, y, r)))])
+        );
+      }
+
+      // LUMPSUM GROWTH
+      function updateLumpsum() {
+        const principal = Math.max(0, val('lumpAmount')), rate = Math.max(0, val('lumpRate')) / 100, years = Math.max(0, val('lumpYears'));
+
+        const future = principal * Math.pow(1 + rate, years);
+        const growth = future - principal;
+
+        $('lumpFuture').textContent = money(future);
+        $('lumpInvested').textContent = money(principal);
+        $('lumpProfit').textContent = money(growth);
+
+        $('lumpNote').textContent = `A one-time investment of ${money(principal)} may grow to ${money(future)} over ${years} years at an assumed annual return of ${(rate * 100).toFixed(2)}%.`;
+      }
+
+      // STEP-UP SIP CALCULATOR
+      function updateStepUp() {
+
+        const start = Math.max(0, val('stepStart'));
+        const increase = Math.max(0, val('stepIncrease'));
+        const rate = Math.max(0, val('stepRate'));
+        const years = Math.min(40, Math.max(1, Math.round(val('stepYears'))));
+
+        const r = effectiveMonthlyRate(rate);
+
+        let balance = 0;
+        let invested = 0;
+        const yearResults = [];
+
+        for (let y = 1; y <= years; y++) {
+
+          const monthly = start + (y - 1) * increase;
+
+          for (let m = 1; m <= 12; m++) {
+            balance *= 1 + r;
+            balance += monthly;
+            invested += monthly;
+          }
+
+          yearResults.push({
+            year: y,
+            monthly: monthly,
+            invested: invested,
+            value: balance
+          });
+        }
+
+        // Overall investment results
+        $('stepFuture').textContent = money(balance);
+        $('stepInvested').textContent = money(invested);
+        $('stepProfit').textContent = money(balance - invested);
+
+        // Populate year dropdown
+        const select = $('stepYearSelect');
+        const previousYear = Number(select.value) || 1;
+
+        select.innerHTML = yearResults.map(item =>
+          `<option value="${item.year}">Year ${item.year}</option>`
+        ).join('');
+
+        select.value = Math.min(previousYear, years);
+
+        updateStepYear(yearResults);
+      }
+
+      // DISPLAY ONLY THE SELECTED YEAR
+      function updateStepYear(yearResults) {
+
+        const selectedYear = Number($('stepYearSelect').value);
+
+        const result = yearResults.find(item => item.year === selectedYear);
+
+        if (!result) return;
+
+        $('stepMonthly').textContent = money(result.monthly);
+        $('stepYearValue').textContent = money(result.value);
+      }
+
+      // RETIREMENT CALCULATOR
+      function updateRetirement() {
+        const expense = Math.max(0, val('retExpense')), inflation = Math.max(0, val('retInflation')) / 100, years = Math.max(0, val('retYears')), post = Math.max(0, val('retReturn')) / 100, duration = Math.max(1, val('retDuration'));
+
+        const monthlyAtRetirement = expense * Math.pow(1 + inflation, years);
+        const netAnnual = (post - inflation) / (1 + inflation);
+        const netMonthly = netAnnual / 12;
+
+        const months = Math.round(duration * 12);
+
+        let corpus;
+
+        if (Math.abs(netMonthly) < 1e-12) {
+          corpus = monthlyAtRetirement * months;
+        } else {
+          corpus = monthlyAtRetirement * (1 - Math.pow(1 + netMonthly, -months)) / netMonthly * (1 + netMonthly);
+        }
+
+        $('retCorpus').textContent = money(corpus);
+        $('retFutureExpense').textContent = money(monthlyAtRetirement);
+        $('retNetRate').textContent = (netMonthly * 100).toFixed(3) + '%';
+
+        $('retNote').textContent = `At retirement, today's ${money(expense)} monthly expense is estimated to become ${money(monthlyAtRetirement)}. The corpus estimate covers ${duration} years of monthly withdrawals, using the workbook's inflation-adjusted post-retirement return approach.`;
+      }
+
+      // SWP CALCULATOR
+      function updateSWP() {
+        const initial = Math.max(0, val('swpCorpus')), withdrawal = Math.max(0, val('swpWithdrawal')), annual = Math.max(0, val('swpRate')), years = Math.max(0, val('swpYears'));
+
+        const r = effectiveMonthlyRate(annual);
+        const months = Math.round(years * 12);
+
+        let balance = initial, total = 0, exhausted = 0;
+
+        for (let m = 1; m <= months; m++) {
+          balance *= 1 + r;
+
+          const paid = Math.min(balance, withdrawal);
+          balance -= paid;
+          total += paid;
+
+          if (balance <= 0.005) {
+            exhausted = m;
+            balance = 0;
+            break;
+          }
+        }
+
+        $('swpBalance').textContent = money(balance);
+        $('swpTotal').textContent = money(total);
+        $('swpExhausted').textContent = exhausted ? `${Math.floor(exhausted / 12)}y ${exhausted % 12}m` : 'Not within period';
+
+        $('swpNote').textContent = exhausted
+          ? `The corpus is estimated to be exhausted after ${exhausted} monthly withdrawals. Total paid out: ${money(total)}.`
+          : `After ${years} years, the estimated remaining corpus is ${money(balance)} after total withdrawals of ${money(total)}.`;
+      }
+
+      // SIP INPUT AND RANGE SLIDERS
+      function bindPair(inputId, rangeId) {
+        const input = $(inputId), range = $(rangeId);
+
+        input.addEventListener('input', () => {
+          range.value = input.value;
+          updateSip();
+        });
+
+        range.addEventListener('input', () => {
+          input.value = range.value;
+          updateSip();
+        });
+      }
+
+      bindPair('sipAmount', 'sipAmountRange');
+      bindPair('sipYears', 'sipYearsRange');
+      bindPair('sipRate', 'sipRateRange');
+
+      // CALCULATOR EVENT LISTENERS
+      ['sipCompareAmount'].forEach(id => $(id).addEventListener('input', updateSipTable));
+
+      ['goalTarget', 'goalYears', 'goalGrowth', 'goalRate'].forEach(id => $(id).addEventListener('input', updateGoal));
+
+      ['loanAmount', 'loanRate', 'loanYears', 'loanEmiInput', 'loanSipAmount', 'loanSipRate', 'loanSipYears'].forEach(id => $(id).addEventListener('input', updateLoan));
+
+      ['lumpAmount', 'lumpRate', 'lumpYears'].forEach(id => $(id).addEventListener('input', updateLumpsum));
+
+      // STEP-UP SIP INPUT LISTENERS
+      ['stepStart', 'stepIncrease', 'stepRate', 'stepYears'].forEach(id => $(id).addEventListener('input', updateStepUp));
+
+      // STEP-UP SIP YEAR DROPDOWN LISTENER
+      $('stepYearSelect').addEventListener('change', () => {
+
+        const start = Math.max(0, val('stepStart'));
+        const increase = Math.max(0, val('stepIncrease'));
+        const rate = Math.max(0, val('stepRate'));
+        const years = Math.min(40, Math.max(1, Math.round(val('stepYears'))));
+
+        const r = effectiveMonthlyRate(rate);
+
+        let balance = 0;
+        let invested = 0;
+        const yearResults = [];
+
+        for (let y = 1; y <= years; y++) {
+
+          const monthly = start + (y - 1) * increase;
+
+          for (let m = 1; m <= 12; m++) {
+            balance *= 1 + r;
+            balance += monthly;
+            invested += monthly;
+          }
+
+          yearResults.push({
+            year: y,
+            monthly: monthly,
+            invested: invested,
+            value: balance
+          });
+        }
+
+        updateStepYear(yearResults);
+      });
+
+      ['retExpense', 'retInflation', 'retYears', 'retReturn', 'retDuration'].forEach(id => $(id).addEventListener('input', updateRetirement));
+
+      ['swpCorpus', 'swpWithdrawal', 'swpRate', 'swpYears'].forEach(id => $(id).addEventListener('input', updateSWP));
+
+      // CALCULATOR TABS
+      document.querySelectorAll('.calc-tab').forEach(btn => btn.addEventListener('click', () => {
+
+        document.querySelectorAll('.calc-tab').forEach(b =>
+          b.setAttribute('aria-selected', String(b === btn))
+        );
+
+        document.querySelectorAll('.calc-panel').forEach(panel =>
+          panel.classList.add('hidden')
+        );
+
+        $('panel-' + btn.dataset.tab).classList.remove('hidden');
+      }));
+
+      // SIP DOUGHNUT CHART
+      if (window.Chart) {
+        sipChart = new Chart($('sipChart'), {
+          type: 'doughnut',
           data: {
-            labels: ["Amount Invested", "Estimated Returns"],
+            labels: ['Amount invested', 'Estimated returns'],
             datasets: [{
-              data: [invested, profit],
-              backgroundColor: ["#352044", "#C49A45"],
+              data: [0, 0],
               borderWidth: 0
             }]
           },
           options: {
-            responsive: true,
-            cutout: "66%",
-            plugins: { legend: { position: "bottom" } }
+            cutout: '70%',
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: {
+                  boxWidth: 12,
+                  padding: 16
+                }
+              }
+            }
           }
         });
-      } else {
-        sipChart.data.datasets[0].data = [invested, profit];
-        sipChart.update();
       }
-    }
-  }
 
-  syncInputAndRange("sipAmount", "sipAmountRange", updateSipCalc);
-  syncInputAndRange("sipYears", "sipYearsRange", updateSipCalc);
-  syncInputAndRange("sipRate", "sipRateRange", updateSipCalc);
+      // INITIAL CALCULATIONS
+      updateSip();
+      updateGoal();
+      updateLoan();
+      updateLumpsum();
+      updateStepUp();
+      updateRetirement();
+      updateSWP();
 
-  // 2. SIP NEED CALCULATOR
-  function calcStepUpSipFV(baseMonthly, years, annualReturnRate, annualStepUpRate) {
-    const totalYears = Math.max(1, Math.round(years));
-    const r = annualReturnRate > 0 ? Math.pow(1 + annualReturnRate, 1 / 12) - 1 : 0;
-    let currentMonthly = baseMonthly;
-    let corpus = 0;
-    let totalInvested = 0;
+    })();
+  </script>
 
-    for (let y = 0; y < totalYears; y++) {
-      for (let m = 0; m < 12; m++) {
-        totalInvested += currentMonthly;
-        corpus = (corpus + currentMonthly) * (1 + r);
-      }
-      currentMonthly = currentMonthly * (1 + annualStepUpRate);
-    }
-    return { corpus, totalInvested };
-  }
 
-  function solveRequiredMonthlySip(targetCorpus, years, annualReturnRate, annualStepUpRate) {
-    if (targetCorpus <= 0) return 0;
-    let low = 0;
-    let high = targetCorpus;
-    for (let iter = 0; iter < 65; iter++) {
-      const mid = (low + high) / 2;
-      const { corpus } = calcStepUpSipFV(mid, years, annualReturnRate, annualStepUpRate);
-      if (corpus < targetCorpus) {
-        low = mid;
-      } else {
-        high = mid;
-      }
-    }
-    return (low + high) / 2;
-  }
 
-  function updateGoalCalc() {
-    const targetEl = document.getElementById("goalTarget");
-    const yearsEl = document.getElementById("goalYears");
-    const growthEl = document.getElementById("goalGrowth");
-    const rateEl = document.getElementById("goalRate");
-    if (!targetEl || !yearsEl || !growthEl || !rateEl) return;
 
-    const target = Math.max(0, parseFloat(targetEl.value) || 0);
-    const years = Math.min(50, Math.max(1, parseFloat(yearsEl.value) || 1));
-    const stepUpPct = Math.min(50, Math.max(0, parseFloat(growthEl.value) || 0));
-    const selectedRate = parseFloat(rateEl.value) || 0.12;
+  <script>
+    (() => {
+      document.documentElement.classList.add('motion-ready');
 
-    const requiredSip = solveRequiredMonthlySip(target, years, selectedRate, stepUpPct / 100);
-    const { totalInvested } = calcStepUpSipFV(requiredSip, years, selectedRate, stepUpPct / 100);
-
-    const monthlyOut = document.getElementById("goalMonthly");
-    const investedOut = document.getElementById("goalInvested");
-    const noteOut = document.getElementById("goalNote");
-    if (monthlyOut) monthlyOut.textContent = formatINR(requiredSip);
-    if (investedOut) investedOut.textContent = formatINR(totalInvested);
-    if (noteOut) {
-      noteOut.textContent = `Starting at ${formatINR(requiredSip)}/month and stepping up by ${stepUpPct}% every year for ${years} years at ${(selectedRate * 100).toFixed(1)}% p.a.`;
-    }
-
-    const tbody = document.getElementById("goalScenarioTable");
-    if (tbody) {
-      const scenarioRates = [0.08, 0.10, 0.12, 0.15, 0.175, 0.20];
-      tbody.innerHTML = scenarioRates
-        .map((rate) => {
-          const sip = solveRequiredMonthlySip(target, years, rate, stepUpPct / 100);
-          const isSelected = Math.abs(rate - selectedRate) < 1e-6;
-          return `
-            <tr class="border-b last:border-b-0 ${isSelected ? "bg-[#F8F0DF]/70 font-semibold text-[#352044]" : ""}">
-              <td class="py-2.5 pr-3">${(rate * 100).toFixed(1)}% p.a.</td>
-              <td class="py-2.5">${formatINR(sip)} / mo</td>
-            </tr>
-          `;
-        })
-        .join("");
-    }
-  }
-
-  ["goalTarget", "goalYears", "goalGrowth", "goalRate"].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.addEventListener("input", updateGoalCalc);
-      el.addEventListener("change", updateGoalCalc);
-    }
-  });
-
-  // 3. HOME LOAN VS SIP CALCULATOR
-  function calcLoanScheduleTotals(principal, annualRatePct, years, fixedEmi) {
-    const maxMonths = Math.max(1, Math.round(years * 12));
-    const r = (Math.max(0, annualRatePct) / 100) / 12;
-    let balance = principal;
-    let totalInterest = 0;
-    let totalPayment = 0;
-
-    for (let m = 1; m <= maxMonths; m++) {
-      if (balance <= 1e-6) break;
-      const interest = balance * r;
-      const scheduledPayment = (m === 84 || m === 96) && fixedEmi === 12000 ? 20000 : fixedEmi;
-      const payment = Math.min(scheduledPayment, balance + interest);
-      const principalPaid = payment - interest;
-
-      totalInterest += interest;
-      totalPayment += payment;
-      balance = Math.max(0, balance - principalPaid);
-    }
-
-    return { totalInterest, totalPayment };
-  }
-
-  function updateLoanCalc() {
-    const amountEl = document.getElementById("loanAmount");
-    const rateEl = document.getElementById("loanRate");
-    const yearsEl = document.getElementById("loanYears");
-    const emiInputEl = document.getElementById("loanEmiInput");
-    const sipAmountEl = document.getElementById("loanSipAmount");
-    const sipRateEl = document.getElementById("loanSipRate");
-    const sipYearsEl = document.getElementById("loanSipYears");
-    if (!amountEl || !rateEl || !yearsEl || !emiInputEl || !sipAmountEl || !sipRateEl || !sipYearsEl) return;
-
-    const principal = Math.max(0, parseFloat(amountEl.value) || 0);
-    const ratePct = Math.max(0, parseFloat(rateEl.value) || 0);
-    const years = Math.min(40, Math.max(1, parseFloat(yearsEl.value) || 1));
-    const activeEmi = Math.max(1, parseFloat(emiInputEl.value) || 12000);
-
-    const { totalInterest, totalPayment } = calcLoanScheduleTotals(principal, ratePct, years, activeEmi);
-
-    const emiOut = document.getElementById("loanEmi");
-    const interestOut = document.getElementById("loanInterest");
-    const totalOut = document.getElementById("loanTotal");
-    if (emiOut) emiOut.textContent = formatINR(activeEmi);
-    if (interestOut) interestOut.textContent = formatINR(totalInterest);
-    if (totalOut) totalOut.textContent = formatINR(totalPayment);
-
-    const sipMonthly = Math.max(0, parseFloat(sipAmountEl.value) || 0);
-    const sipRate = parseFloat(sipRateEl.value) || 0.12;
-    const sipYears = parseInt(sipYearsEl.value, 10) || 20;
-
-    const sipFuture = calcSipBeginningFV(sipMonthly, sipYears, sipRate);
-    const sipInvested = sipMonthly * sipYears * 12;
-
-    const sipFutureOut = document.getElementById("loanSipFuture");
-    if (sipFutureOut) sipFutureOut.textContent = formatINR(sipFuture);
-
-    const diff = sipFuture - totalInterest;
-    const compEl = document.getElementById("loanComparison");
-    if (compEl) {
-      if (diff >= 0) {
-        compEl.textContent = `Over ${sipYears} years at ${(sipRate * 100).toFixed(0)}%, your separate SIP (${formatINR(sipFuture)}) exceeds total loan interest (${formatINR(totalInterest)}) by ${formatINR(diff)}.`;
-      } else {
-        compEl.textContent = `Total loan interest (${formatINR(totalInterest)}) is ${formatINR(Math.abs(diff))} higher than your separate ${sipYears}-year SIP value (${formatINR(sipFuture)}) at ${(sipRate * 100).toFixed(0)}%.`;
-      }
-    }
-
-    const loanSipTable = document.getElementById("loanScenarioTable");
-    if (loanSipTable) {
-      const compRates = [0.08, 0.10, 0.12, 0.15, 0.20];
-      loanSipTable.innerHTML = compRates
-        .map((r) => {
-          const fv = calcSipBeginningFV(sipMonthly, sipYears, r);
-          const isSelected = Math.abs(r - sipRate) < 1e-6;
-          return `
-            <tr class="border-b last:border-b-0 ${isSelected ? "bg-[#F8F0DF]/70 font-semibold text-[#352044]" : ""}">
-              <td class="py-2.5 pr-4">${(r * 100).toFixed(0)}% p.a.</td>
-              <td class="py-2.5 pr-4">${formatINR(sipInvested)}</td>
-              <td class="py-2.5">${formatINR(fv)}</td>
-            </tr>
-          `;
-        })
-        .join("");
-    }
-  }
-
-  ["loanAmount", "loanRate", "loanYears", "loanEmiInput", "loanSipAmount", "loanSipRate", "loanSipYears"].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.addEventListener("input", updateLoanCalc);
-      el.addEventListener("change", updateLoanCalc);
-    }
-  });
-
-  // TAB SWITCHING + REVEAL
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const revealItems = document.querySelectorAll("[data-reveal]");
-  let observer = null;
-
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    document.documentElement.classList.remove("motion-ready");
-    revealItems.forEach((item) => item.classList.add("is-visible"));
-  } else {
-    document.documentElement.classList.add("motion-ready");
-    observer = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
-    );
-
-    revealItems.forEach((item, index) => {
-      item.style.setProperty("--reveal-delay", `${(index % 4) * 100}ms`);
-      if (!item.closest(".calc-panel.hidden")) {
-        observer.observe(item);
-      }
-    });
-  }
-
-  const tabs = document.querySelectorAll(".calc-tab");
-  const panels = {
-    sip: document.getElementById("panel-sip"),
-    goal: document.getElementById("panel-goal"),
-    loan: document.getElementById("panel-loan")
-  };
-
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const target = tab.dataset.tab;
-      tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
-
-      Object.entries(panels).forEach(([key, panel]) => {
-        if (!panel) return;
-        if (key === target) {
-          panel.classList.remove("hidden", "panel-enter");
-          void panel.offsetWidth;
-          panel.classList.add("panel-enter");
-          panel.querySelectorAll("[data-reveal]").forEach((child) => {
-            child.classList.add("is-visible");
-            if (observer) observer.unobserve(child);
+      const revealItems = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
           });
-        } else {
-          panel.classList.add("hidden");
-        }
+        }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+        revealItems.forEach((item, index) => {
+          item.style.setProperty('--reveal-delay', `${Math.min(index % 4, 3) * 90}ms`);
+          observer.observe(item);
+        });
+      } else {
+        revealItems.forEach(item => item.classList.add('is-visible'));
+      }
+
+      const navbar = document.getElementById('navbar');
+      const updateNavbar = () => {
+        if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 12);
+      };
+      updateNavbar();
+      window.addEventListener('scroll', updateNavbar, { passive: true });
+
+      document.querySelectorAll('.calc-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const activePanel = document.getElementById(`panel-${tab.dataset.tab}`);
+          if (activePanel) {
+            activePanel.classList.remove('panel-enter');
+            void activePanel.offsetWidth;
+            activePanel.classList.add('panel-enter');
+          }
+        });
       });
+    })();
+  </script>
 
-      if (target === "sip" && sipChart) {
-        sipChart.resize();
-      }
-    });
-  });
-
-  // MOBILE NAVBAR, DESKTOP MORE DROPDOWN & SCROLL UI
-  const navbar = document.getElementById("navbar");
-  const menuBtn = document.getElementById("menuBtn");
-  const mobileMenu = document.getElementById("mobileMenu");
-  const navMore = document.querySelector(".nav-more");
-  const navMoreBtn = navMore ? navMore.querySelector("button") : null;
-  const backTop = document.getElementById("backTop") || document.getElementById("backTopBtn");
-
-  let justOpened = false;
-
-  function closeMobileMenu() {
-    if (!menuBtn || !mobileMenu) return;
-    mobileMenu.classList.add("hidden");
-    menuBtn.setAttribute("aria-expanded", "false");
-    menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
-  }
-
-  function closeMoreDropdown() {
-    if (!navMore || !navMoreBtn) return;
-    navMore.classList.remove("open");
-    navMoreBtn.setAttribute("aria-expanded", "false");
-  }
-
-  if (menuBtn && mobileMenu) {
-    menuBtn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      const isOpening = mobileMenu.classList.contains("hidden");
-
-      mobileMenu.classList.toggle("hidden");
-      menuBtn.setAttribute("aria-expanded", String(isOpening));
-      menuBtn.innerHTML = isOpening
-        ? '<i class="fa-solid fa-xmark"></i>'
-        : '<i class="fa-solid fa-bars"></i>';
-
-      if (isOpening) {
-        justOpened = true;
-        setTimeout(() => { justOpened = false; }, 150);
-      }
-    });
-
-    mobileMenu.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", closeMobileMenu);
-    });
-  }
-
-  if (navMore && navMoreBtn) {
-    navMoreBtn.setAttribute("aria-expanded", "false");
-
-    navMoreBtn.addEventListener("click", function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      const isOpen = navMore.classList.toggle("open");
-      navMoreBtn.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    navMore.querySelectorAll(".nav-dropdown a").forEach((link) => {
-      link.addEventListener("click", closeMoreDropdown);
-    });
-  }
-
-  document.addEventListener("click", function (e) {
-    if (navMore && !navMore.contains(e.target)) {
-      closeMoreDropdown();
+  <script>
+    // Mobile navigation: preserves the supplied menuBtn/mobileMenu IDs.
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        const isOpening = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(isOpening));
+        menuBtn.innerHTML = isOpening
+          ? '<i class="fa-solid fa-xmark"></i>'
+          : '<i class="fa-solid fa-bars"></i>';
+      });
+      mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      }));
     }
-  });
-
-  if (backTop) {
-    backTop.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  }
-
-  function onScrollUpdate() {
-    const y = window.scrollY;
-    if (navbar) navbar.classList.toggle("scrolled", y > 12);
-    if (backTop) backTop.classList.toggle("show", y > 300);
-
-    if (
-      !justOpened &&
-      mobileMenu &&
-      window.innerWidth < 1280 &&
-      y > 0 &&
-      !mobileMenu.classList.contains("hidden")
-    ) {
-      closeMobileMenu();
-    }
-  }
-
-  onScrollUpdate();
-  window.addEventListener("scroll", onScrollUpdate, { passive: true });
-
-  window.addEventListener("resize", function () {
-    if (window.innerWidth >= 1280) {
-      closeMobileMenu();
-    } else {
-      closeMoreDropdown();
-    }
-  });
-
-  // INITIAL CALCULATOR RENDER
-  updateSipCalc();
-  updateGoalCalc();
-  updateLoanCalc();
-});
-</script>
-
+  </script>
 </body>
+
 </html>

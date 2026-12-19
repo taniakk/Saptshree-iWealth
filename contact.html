@@ -13,7 +13,6 @@
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#352044">
 
-    <link rel="canonical" href="https://saptshreeiwealth.vercel.app/contact.html">
 
     <meta property="og:title" content="Contact Saptshree iWealth | Let's Connect">
     <meta property="og:description" content="Get in touch with Saptshree iWealth to discuss your financial planning and insurance requirements.">
@@ -66,356 +65,364 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
-    <style>
-        :root {
-            --purple: #684780;
-            --dark: #352044;
-            --gold: #C49A45;
-            --lavender: #F0EAF5;
-        }
+    
+<style>
+    :root {
+        --purple: #684780;
+        --dark: #352044;
+        --gold: #C49A45;
+        --lavender: #F0EAF5;
+    }
 
-        * {
-            box-sizing: border-box;
-        }
+    * {
+        box-sizing: border-box;
+    }
 
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 110px;
-        }
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 110px;
+    }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            color: #29232D;
-            background: #FAF8FC;
-            overflow-x: hidden;
-        }
+    body {
+        font-family: 'Inter', sans-serif;
+        color: #29232D;
+        background: #FAF8FC;
+        overflow-x: hidden;
+    }
 
-        h1, h2, h3, h4 {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
+    h1, h2, h3, h4 {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
 
-        .serif {
-            font-family: 'Playfair Display', Georgia, serif;
-        }
+    .serif {
+        font-family: 'Playfair Display', Georgia, serif;
+    }
 
-        .section-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            color: var(--gold);
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: .19em;
-            text-transform: uppercase;
-        }
+    .section-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--gold);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: .19em;
+        text-transform: uppercase;
+    }
 
-        .section-label::before {
-            content: "";
-            width: 25px;
-            height: 2px;
-            background: var(--gold);
-        }
+    .section-label::before {
+        content: "";
+        width: 25px;
+        height: 2px;
+        background: var(--gold);
+    }
 
-        /* NAVBAR */
+    /* NAVBAR */
 
-        .navbar {
-            background: rgba(255,255,255,.96);
-            backdrop-filter: blur(18px);
-            border-bottom: 1px solid rgba(104,71,128,.10);
-            transition: box-shadow .3s ease;
-        }
+    .navbar {
+        background: rgba(255,255,255,.96);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid rgba(104,71,128,.10);
+        transition: box-shadow .3s ease;
+    }
 
-        .navbar.scrolled {
-            box-shadow: 0 8px 30px rgba(53,32,68,.08);
-        }
+    .navbar.scrolled {
+        box-shadow: 0 8px 30px rgba(53,32,68,.08);
+    }
 
-        .nav-link {
-            color: #514858;
-            font-size: 13px;
-            font-weight: 600;
-            transition: color .2s ease;
-        }
+    .nav-link {
+        color: #514858;
+        font-size: 13px;
+        font-weight: 600;
+        transition: color .2s ease;
+    }
 
-        .nav-link:hover {
-            color: var(--gold);
-        }
+    .nav-link:hover {
+        color: var(--gold);
+    }
 
-        .nav-more {
-            position: relative;
-        }
+    .nav-more {
+        position: relative;
+    }
 
-        .nav-dropdown {
-            position: absolute;
-            top: calc(100% + 18px);
-            right: 0;
-            width: 205px;
-            padding: 9px;
-            background: #fff;
-            border: 1px solid #E9E1EF;
-            border-radius: 12px;
-            box-shadow: 0 15px 35px rgba(53,32,68,.13);
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(8px);
-            transition: all .25s ease;
-            z-index: 100;
-        }
+    /* UPDATED DROPDOWN */
 
-        .nav-more:hover .nav-dropdown,
-        .nav-more:focus-within .nav-dropdown {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
+    .nav-dropdown {
+        position: absolute;
+        top: calc(100% + 18px);
+        right: 0;
+        width: 205px;
+        padding: 9px;
+        background: #fff;
+        border: 1px solid #E9E1EF;
+        border-radius: 12px;
+        box-shadow: 0 15px 35px rgba(53,32,68,.13);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(8px);
+        transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
+        z-index: 100;
+    }
 
-        .nav-dropdown a {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            padding: 12px;
-            border-radius: 7px;
-            color: #514858;
-            font-size: 12px;
-            font-weight: 600;
-            transition: all .2s ease;
-        }
+    /* Dropdown opens only when JavaScript adds this class */
 
-        .nav-dropdown a i {
-            color: #C49A45;
-            width: 15px;
-            text-align: center;
-        }
+    .nav-more.dropdown-open .nav-dropdown {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
 
-        .nav-dropdown a:hover {
-            background: #F0EAF5;
-            color: #684780;
-        }
+    .nav-dropdown a {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 12px;
+        border-radius: 7px;
+        color: #514858;
+        font-size: 12px;
+        font-weight: 600;
+        transition: all .2s ease;
+    }
 
-        .mobile-nav-link {
-            display: block;
-            padding: 13px 10px;
-            color: #514858;
-            font-size: 13px;
-            font-weight: 600;
-            border-bottom: 1px solid #F0EAF5;
-            transition: all .2s ease;
-        }
+    .nav-dropdown a i {
+        color: #C49A45;
+        width: 15px;
+        text-align: center;
+    }
 
-        .mobile-nav-link:hover {
-            color: #684780;
-            background: #FAF8FC;
-            padding-left: 16px;
-        }
+    .nav-dropdown a:hover {
+        background: #F0EAF5;
+        color: #684780;
+    }
 
-        /* CONTACT HERO */
+    .mobile-nav-link {
+        display: block;
+        padding: 13px 10px;
+        color: #514858;
+        font-size: 13px;
+        font-weight: 600;
+        border-bottom: 1px solid #F0EAF5;
+        transition: all .2s ease;
+    }
 
-        .contact-hero {
-            position: relative;
-            background:
-                radial-gradient(circle at 90% 15%, rgba(196,154,69,.15), transparent 28%),
-                radial-gradient(circle at 5% 90%, rgba(139,107,160,.13), transparent 30%),
-                #FAF8FC;
-        }
+    .mobile-nav-link:hover {
+        color: #684780;
+        background: #FAF8FC;
+        padding-left: 16px;
+    }
 
-        .contact-hero-pattern {
-            position: absolute;
-            width: 400px;
-            height: 400px;
-            border: 1px solid rgba(104,71,128,.10);
-            border-radius: 50%;
-            right: -170px;
-            top: 30px;
-            pointer-events: none;
-        }
+    /* CONTACT HERO */
 
-        .contact-hero-pattern::after {
-            content: "";
-            position: absolute;
-            inset: 35px;
-            border: 1px solid rgba(196,154,69,.22);
-            border-radius: 50%;
-        }
+    .contact-hero {
+        position: relative;
+        background:
+            radial-gradient(circle at 90% 15%, rgba(196,154,69,.15), transparent 28%),
+            radial-gradient(circle at 5% 90%, rgba(139,107,160,.13), transparent 30%),
+            #FAF8FC;
+    }
 
-        /* CONTACT INFORMATION */
+    .contact-hero-pattern {
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        border: 1px solid rgba(104,71,128,.10);
+        border-radius: 50%;
+        right: -170px;
+        top: 30px;
+        pointer-events: none;
+    }
 
-        .contact-info-card {
-            background: #fff;
-            border: 1px solid #EDE7F1;
-            transition: all .3s ease;
-        }
+    .contact-hero-pattern::after {
+        content: "";
+        position: absolute;
+        inset: 35px;
+        border: 1px solid rgba(196,154,69,.22);
+        border-radius: 50%;
+    }
 
-        .contact-info-card:hover {
-            transform: translateY(-5px);
-            border-color: #D8C9E3;
-            box-shadow: 0 15px 35px rgba(53,32,68,.08);
-        }
+    /* CONTACT INFORMATION */
 
-        .contact-icon {
-            width: 49px;
-            height: 49px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            border-radius: 13px;
-            background: #F0EAF5;
-            color: #684780;
-            font-size: 18px;
-        }
+    .contact-info-card {
+        background: #fff;
+        border: 1px solid #EDE7F1;
+        transition: all .3s ease;
+    }
 
-        /* FORM */
+    .contact-info-card:hover {
+        transform: translateY(-5px);
+        border-color: #D8C9E3;
+        box-shadow: 0 15px 35px rgba(53,32,68,.08);
+    }
 
-        .contact-form-wrap {
-            background: #fff;
-            border: 1px solid #EDE7F1;
-            box-shadow: 0 18px 55px rgba(53,32,68,.07);
-        }
+    .contact-icon {
+        width: 49px;
+        height: 49px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        border-radius: 13px;
+        background: #F0EAF5;
+        color: #684780;
+        font-size: 18px;
+    }
 
-        .form-field {
-            width: 100%;
-            min-height: 52px;
-            padding: 14px 16px;
-            border: 1px solid #E5DDEB;
-            border-radius: 7px;
-            background: #FCFAFD;
-            color: #29232D;
-            font-family: 'Inter', sans-serif;
-            font-size: 13px;
-            outline: none;
-            transition: border-color .25s ease, box-shadow .25s ease;
-        }
+    /* FORM */
 
-        .form-field::placeholder {
-            color: #A39AA9;
-        }
+    .contact-form-wrap {
+        background: #fff;
+        border: 1px solid #EDE7F1;
+        box-shadow: 0 18px 55px rgba(53,32,68,.07);
+    }
 
-        .form-field:focus {
-            border-color: #8B6BA0;
-            box-shadow: 0 0 0 3px rgba(104,71,128,.09);
-            background: #fff;
-        }
+    .form-field {
+        width: 100%;
+        min-height: 52px;
+        padding: 14px 16px;
+        border: 1px solid #E5DDEB;
+        border-radius: 7px;
+        background: #FCFAFD;
+        color: #29232D;
+        font-family: 'Inter', sans-serif;
+        font-size: 13px;
+        outline: none;
+        transition: border-color .25s ease, box-shadow .25s ease;
+    }
 
-        textarea.form-field {
-            min-height: 135px;
-            resize: vertical;
-        }
+    .form-field::placeholder {
+        color: #A39AA9;
+    }
 
-        .form-label {
-            display: block;
-            color: #514858;
-            font-size: 12px;
-            font-weight: 700;
-            margin-bottom: 9px;
-        }
+    .form-field:focus {
+        border-color: #8B6BA0;
+        box-shadow: 0 0 0 3px rgba(104,71,128,.09);
+        background: #fff;
+    }
 
-        .form-submit {
-            background: #352044;
-            transition: all .3s ease;
-        }
+    textarea.form-field {
+        min-height: 135px;
+        resize: vertical;
+    }
 
-        .form-submit:hover {
-            background: #684780;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(53,32,68,.16);
-        }
+    .form-label {
+        display: block;
+        color: #514858;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 9px;
+    }
 
-        /* MAP */
+    .form-submit {
+        background: #352044;
+        transition: all .3s ease;
+    }
 
+    .form-submit:hover {
+        background: #684780;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(53,32,68,.16);
+    }
+
+    /* MAP */
+
+    .map-frame {
+        width: 100%;
+        height: 390px;
+        border: 0;
+        display: block;
+        filter: saturate(.82);
+    }
+
+    /* CONTACT CTA */
+
+    .contact-cta {
+        background:
+            radial-gradient(circle at 90% 10%, rgba(196,154,69,.19), transparent 28%),
+            linear-gradient(120deg, #281832, #503762);
+    }
+
+    /* FLOATING BUTTONS */
+
+    .wa-float {
+        position: fixed;
+        z-index: 80;
+        bottom: 24px;
+        right: 24px;
+        width: 56px;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #25D366;
+        color: white;
+        font-size: 26px;
+        box-shadow: 0 8px 25px rgba(0,0,0,.15);
+        transition: transform .25s ease;
+    }
+
+    .wa-float:hover {
+        transform: translateY(-4px);
+    }
+
+    .back-top {
+        position: fixed;
+        z-index: 79;
+        right: 31px;
+        bottom: 91px;
+        width: 42px;
+        height: 42px;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #352044;
+        color: white;
+        box-shadow: 0 5px 18px rgba(53,32,68,.2);
+    }
+
+    .back-top.show {
+        display: flex;
+    }
+
+    @media(max-width: 768px) {
         .map-frame {
-            width: 100%;
-            height: 390px;
-            border: 0;
-            display: block;
-            filter: saturate(.82);
+            height: 320px;
         }
+    }
 
-        /* CONTACT CTA */
-
-        .contact-cta {
-            background:
-                radial-gradient(circle at 90% 10%, rgba(196,154,69,.19), transparent 28%),
-                linear-gradient(120deg, #281832, #503762);
+    @media(max-width: 640px) {
+        .contact-hero {
+            padding-top: 125px;
         }
-
-        /* FLOATING BUTTONS */
 
         .wa-float {
-            position: fixed;
-            z-index: 80;
-            bottom: 24px;
-            right: 24px;
-            width: 56px;
-            height: 56px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: #25D366;
-            color: white;
-            font-size: 26px;
-            box-shadow: 0 8px 25px rgba(0,0,0,.15);
-            transition: transform .25s ease;
-        }
-
-        .wa-float:hover {
-            transform: translateY(-4px);
+            right: 17px;
+            bottom: 18px;
         }
 
         .back-top {
-            position: fixed;
-            z-index: 79;
-            right: 31px;
-            bottom: 91px;
-            width: 42px;
-            height: 42px;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: #352044;
-            color: white;
-            box-shadow: 0 5px 18px rgba(53,32,68,.2);
+            right: 24px;
+            bottom: 82px;
         }
+    }
 
-        .back-top.show {
-            display: flex;
+    @media(prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            scroll-behavior: auto !important;
+            animation-duration: .01ms !important;
+            transition-duration: .01ms !important;
         }
+    }
+</style>
 
-        @media(max-width: 768px) {
-            .map-frame {
-                height: 320px;
-            }
-        }
-
-        @media(max-width: 640px) {
-            .contact-hero {
-                padding-top: 125px;
-            }
-
-            .wa-float {
-                right: 17px;
-                bottom: 18px;
-            }
-
-            .back-top {
-                right: 24px;
-                bottom: 82px;
-            }
-        }
-
-        @media(prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                scroll-behavior: auto !important;
-                animation-duration: .01ms !important;
-                transition-duration: .01ms !important;
-            }
-        }
-    </style>
 </head>
 
 <body id="top">
+
 
 
 <!-- ==========================================
@@ -465,7 +472,8 @@
                 <button
                     type="button"
                     class="nav-link flex items-center gap-2 text-[14px] 2xl:text-[15px]"
-                    aria-haspopup="true">
+                    aria-haspopup="true"
+                    aria-expanded="false">
 
                     More
                     <i class="fa-solid fa-chevron-down text-[10px]"></i>
@@ -492,6 +500,47 @@
                     <a href="index.html#testimonials">
                         <i class="fa-solid fa-star"></i>
                         Client Reviews
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- CLIENT LOGIN DROPDOWN -->
+            <div class="nav-more relative">
+
+                <button
+                    type="button"
+                    class="inline-flex items-center gap-2 border border-brand text-brand-dark hover:bg-brand-pale px-4 2xl:px-5 py-3 rounded-md transition duration-300 text-[13px] 2xl:text-sm font-bold whitespace-nowrap"
+                    aria-haspopup="true"
+                    aria-expanded="false">
+
+                    <i class="fa-solid fa-user-lock"></i>
+                    Client Login
+                    <i class="fa-solid fa-chevron-down text-[10px]"></i>
+
+                </button>
+
+                <div class="nav-dropdown">
+
+                    <a href="https://cdesk.njwealth.in/cdesk/login"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <i class="fa-solid fa-laptop"></i>
+                        Client Desk
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-auto"></i>
+
+                    </a>
+
+                    <a href="https://ewa.njindiaonline.com/ewa/login"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <i class="fa-solid fa-wallet"></i>
+                        E-Wealth Account
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-auto"></i>
+
                     </a>
 
                 </div>
@@ -575,6 +624,35 @@
                 Client Reviews
             </a>
 
+            <!-- EXISTING CLIENT LOGIN -->
+            <div class="pt-4 pb-2">
+                <span class="text-[11px] font-bold uppercase tracking-[2px] text-brand-light px-3">
+                    Existing Clients
+                </span>
+            </div>
+
+            <a href="https://cdesk.njwealth.in/cdesk/login"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="mobile-nav-link mobile-link flex items-center gap-3">
+
+                <i class="fa-solid fa-laptop text-brand"></i>
+                Client Desk
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-auto"></i>
+
+            </a>
+
+            <a href="https://ewa.njindiaonline.com/ewa/login"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="mobile-nav-link mobile-link flex items-center gap-3">
+
+                <i class="fa-solid fa-wallet text-brand"></i>
+                E-Wealth Account
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-auto"></i>
+
+            </a>
+
             <!-- MOBILE CONTACT BUTTON -->
             <a href="contact.html"
                class="bg-brand-dark hover:bg-brand text-white text-center py-4 rounded-lg text-sm font-bold mt-5 transition mobile-link">
@@ -589,6 +667,7 @@
     </div>
 
 </header>
+
 
 
 
@@ -1536,7 +1615,8 @@ ${message}`;
 </script>
 
 
-<!-- MOBILE NAVBAR AUTO-CLOSE ON SCROLL DOWN -->
+
+<!-- MOBILE NAVBAR & DROPDOWN AUTO-CLOSE -->
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -1548,18 +1628,51 @@ document.addEventListener('DOMContentLoaded', function () {
     const menuIcon = menuBtn.querySelector('i');
 
     let lastScrollY = window.scrollY;
+    let scrollCloseTimer;
 
-    // Close mobile navbar
+    // CLOSE ALL DROPDOWNS
+    function closeAllDropdowns() {
+
+        document.querySelectorAll('.nav-more').forEach(function (dropdown) {
+
+            dropdown.classList.remove('dropdown-open');
+
+            const button = dropdown.querySelector(':scope > button');
+
+            if (button) {
+                button.setAttribute('aria-expanded', 'false');
+                button.blur();
+            }
+
+        });
+
+    }
+
+    // CLOSE MOBILE MENU
     function closeMobileMenu() {
+
         mobileMenu.classList.add('hidden');
+
         menuBtn.setAttribute('aria-expanded', 'false');
 
         if (menuIcon) {
             menuIcon.className = 'fa-solid fa-bars';
         }
+
+        closeAllDropdowns();
     }
 
-    // Toggle mobile navbar
+    // RESET NAVBAR
+    function resetNavbar() {
+
+        closeAllDropdowns();
+        closeMobileMenu();
+
+        lastScrollY = window.scrollY;
+
+    }
+
+    // TOGGLE MOBILE MENU
     function toggleMobileMenu() {
 
         const isOpen = !mobileMenu.classList.contains('hidden');
@@ -1567,26 +1680,72 @@ document.addEventListener('DOMContentLoaded', function () {
         if (isOpen) {
             closeMobileMenu();
         } else {
+
             mobileMenu.classList.remove('hidden');
+
             menuBtn.setAttribute('aria-expanded', 'true');
 
             if (menuIcon) {
                 menuIcon.className = 'fa-solid fa-xmark';
             }
+
         }
+
     }
 
-    // Hamburger button
+    // HAMBURGER BUTTON
     menuBtn.addEventListener('click', toggleMobileMenu);
 
-    // Close after clicking navigation links
+    // MOBILE LINKS
     document.querySelectorAll('.mobile-link').forEach(function (link) {
-        link.addEventListener('click', closeMobileMenu);
+
+        link.addEventListener('click', function () {
+            closeMobileMenu();
+        });
+
     });
 
-    // Auto-close when scrolling DOWN on mobile/tablet
+    // DESKTOP DROPDOWN TOGGLE
+    document.querySelectorAll('.nav-more > button').forEach(function (button) {
+
+        button.addEventListener('click', function (e) {
+
+            e.preventDefault();
+            e.stopPropagation();
+
+            const parent = button.closest('.nav-more');
+            const isOpen = parent.classList.contains('dropdown-open');
+
+            closeAllDropdowns();
+
+            if (!isOpen) {
+
+                parent.classList.add('dropdown-open');
+
+                button.setAttribute('aria-expanded', 'true');
+
+            }
+
+        });
+
+    });
+
+    // CLOSE WHEN CLICKING OUTSIDE
+    document.addEventListener('click', function (e) {
+
+        if (!e.target.closest('.nav-more')) {
+            closeAllDropdowns();
+        }
+
+    });
+
+    // CLOSE DROPDOWNS ON EVERY SCROLL
     window.addEventListener('scroll', function () {
 
+        // Close dropdown immediately
+        closeAllDropdowns();
+
+        // Close mobile menu when scrolling down
         const currentScrollY = window.scrollY;
 
         if (
@@ -1601,7 +1760,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
     }, { passive: true });
 
-    // Close when switching to desktop
+    // ALSO DETECT WHEEL / TOUCH SCROLL
+    window.addEventListener('wheel', function () {
+
+        closeAllDropdowns();
+
+    }, { passive: true });
+
+    window.addEventListener('touchmove', function () {
+
+        closeAllDropdowns();
+
+    }, { passive: true });
+
+    // CLOSE WHEN SWITCHING TO DESKTOP
     window.addEventListener('resize', function () {
 
         if (window.innerWidth >= 1280) {
@@ -1610,7 +1782,34 @@ document.addEventListener('DOMContentLoaded', function () {
 
     });
 
+    // CLOSE WHEN RETURNING THROUGH BROWSER BACK/FORWARD
+    window.addEventListener('pageshow', function () {
+
+        resetNavbar();
+
+    });
+
+    // CLOSE WHEN RETURNING TO THE WEBSITE TAB
+    document.addEventListener('visibilitychange', function () {
+
+        if (!document.hidden) {
+            resetNavbar();
+        }
+
+    });
+
+    // CLOSE AFTER RETURNING FROM AN EXTERNAL DASHBOARD
+    window.addEventListener('focus', function () {
+
+        resetNavbar();
+
+    });
+
+    // INITIAL STATE
+    resetNavbar();
+
 });
 </script>
+
 </body>
 </html>
