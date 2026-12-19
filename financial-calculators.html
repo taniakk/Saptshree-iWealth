@@ -98,6 +98,9 @@
 
   <!-- EXISTING PAGE STYLES -->
   <style>
+    html, body{
+      overflow-x: hidden;
+    }
     :root {
       --calc-primary: #684780;
       --calc-dark: #352044;
@@ -351,6 +354,271 @@
         transform: none;
       }
     }
+
+
+    /* =========================================================
+       MOBILE & TABLET RESPONSIVE FIXES
+       Keeps the existing desktop design and calculator logic.
+    ========================================================= */
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      min-width: 320px;
+    }
+
+    main, main > *, .calc-panel, .calc-card,
+    .calc-panel > div, .calc-panel > div > * {
+      min-width: 0;
+    }
+
+    img, canvas, svg {
+      max-width: 100%;
+    }
+
+    .calc-input,
+    input,
+    select,
+    textarea {
+      max-width: 100%;
+      min-width: 0;
+      font-size: 16px;
+    }
+
+    .calc-tab {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      min-height: 44px;
+    }
+
+    .calc-card {
+      overflow: hidden;
+    }
+
+    .calc-result {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    #sipChart {
+      display: block;
+      width: 100% !important;
+      max-width: 280px;
+      height: auto !important;
+      margin-inline: auto;
+    }
+
+    #sipComparisonTable,
+    #loanComparisonTable {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #sipComparisonTable table,
+    #loanComparisonTable table {
+      min-width: 460px;
+    }
+
+    /* Tablet and smaller laptops */
+    @media (max-width: 1279px) {
+      .navbar > div:first-child {
+        height: 88px;
+      }
+
+      body {
+        padding-top: 88px;
+      }
+
+      #mobileMenu {
+        max-height: calc(100dvh - 88px);
+        overscroll-behavior: contain;
+      }
+    }
+
+    /* Phones */
+    @media (max-width: 767px) {
+      body {
+        padding-top: 80px;
+      }
+
+      .navbar > div:first-child {
+        height: 80px;
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .navbar img {
+        max-width: min(66vw, 230px);
+        height: 66px;
+      }
+
+      #menuBtn {
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
+      }
+
+      #mobileMenu {
+        max-height: calc(100dvh - 80px);
+      }
+
+      #mobileMenu > nav {
+        padding: 16px;
+        gap: 5px;
+      }
+
+      main {
+        padding-top: 34px !important;
+        padding-bottom: 42px !important;
+      }
+
+      main > header {
+        margin-bottom: 26px;
+      }
+
+      main > header h1 {
+        font-size: clamp(2rem, 9vw, 2.65rem);
+        line-height: 1.12;
+        overflow-wrap: anywhere;
+      }
+
+      main > header p {
+        letter-spacing: .12em;
+      }
+
+      /* Swipeable calculator selector instead of cramped wrapped pills */
+      main > nav[aria-label="Calculator selection"] {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        overflow-y: hidden;
+        width: calc(100% + 32px);
+        margin-left: -16px;
+        padding: 5px 16px 14px;
+        gap: 8px;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+      }
+
+      main > nav[aria-label="Calculator selection"] .calc-tab {
+        scroll-snap-align: start;
+        padding: 11px 15px;
+        font-size: 13px;
+      }
+
+      .calc-panel > div {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 16px !important;
+      }
+
+      .calc-card {
+        padding: 20px !important;
+        border-radius: 16px;
+      }
+
+      .calc-card h2,
+      .calc-card h3 {
+        font-size: 1.25rem;
+        line-height: 1.35;
+      }
+
+      .calc-card .text-3xl,
+      .calc-card .sm\\:text-4xl {
+        font-size: clamp(1.65rem, 7vw, 2.1rem);
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+      }
+
+      .calc-result {
+        padding: 12px;
+      }
+
+      .calc-result p {
+        overflow-wrap: anywhere;
+      }
+
+      /* Step-up SIP results */
+      #panel-stepup > div {
+        gap: 16px !important;
+      }
+
+      #panel-stepup > div > * {
+        min-width: 0;
+        padding: 20px !important;
+      }
+
+      #panel-stepup .grid.grid-cols-1.sm\\:grid-cols-3 {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+
+      #panel-stepup .grid.grid-cols-2 {
+        gap: 12px !important;
+      }
+
+      /* Keep two compact result tiles where appropriate */
+      .calc-card .grid.grid-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      /* Footer */
+      footer .max-w-7xl {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      footer .grid {
+        gap: 30px;
+      }
+
+      footer .pt-7 {
+        align-items: flex-start;
+      }
+
+      footer .pt-7 > * {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .calc-card {
+        padding: 16px !important;
+      }
+
+      .calc-card .grid.grid-cols-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      #panel-stepup .grid.grid-cols-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      main > header p {
+        font-size: 12px;
+      }
+
+      footer .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      main > nav[aria-label="Calculator selection"] {
+        scroll-behavior: auto;
+      }
+    }
+
   </style>
 </head>
 
@@ -1661,6 +1929,9 @@
         );
 
         $('panel-' + btn.dataset.tab).classList.remove('hidden');
+        if (window.matchMedia('(max-width: 767px)').matches) {
+          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
       }));
 
       // SIP DOUGHNUT CHART
@@ -1747,24 +2018,59 @@
   </script>
 
   <script>
-    // Mobile navigation: preserves the supplied menuBtn/mobileMenu IDs.
-    const menuBtn = document.getElementById('menuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    if (menuBtn && mobileMenu) {
-      menuBtn.addEventListener('click', () => {
-        const isOpening = mobileMenu.classList.contains('hidden');
-        mobileMenu.classList.toggle('hidden');
-        menuBtn.setAttribute('aria-expanded', String(isOpening));
-        menuBtn.innerHTML = isOpening
-          ? '<i class="fa-solid fa-xmark"></i>'
-          : '<i class="fa-solid fa-bars"></i>';
-      });
-      mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    // Accessible mobile navigation with outside-click, scroll and resize closing.
+    (() => {
+      const menuBtn = document.getElementById('menuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (!menuBtn || !mobileMenu) return;
+
+      const openMenu = () => {
+        mobileMenu.classList.remove('hidden');
+        menuBtn.setAttribute('aria-expanded', 'true');
+        menuBtn.setAttribute('aria-label', 'Close navigation');
+        menuBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+        document.body.classList.add('mobile-menu-open');
+      };
+
+      const closeMenu = () => {
         mobileMenu.classList.add('hidden');
         menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'Open navigation');
         menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
-      }));
-    }
+        document.body.classList.remove('mobile-menu-open');
+      };
+
+      menuBtn.addEventListener('click', () => {
+        const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+        isOpen ? closeMenu() : openMenu();
+      });
+
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+      });
+
+      document.addEventListener('click', event => {
+        const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+        if (isOpen && !mobileMenu.contains(event.target) && !menuBtn.contains(event.target)) {
+          closeMenu();
+        }
+      });
+
+      window.addEventListener('scroll', () => {
+        if (menuBtn.getAttribute('aria-expanded') === 'true') closeMenu();
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1280) closeMenu();
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          closeMenu();
+          menuBtn.focus();
+        }
+      });
+    })();
   </script>
 </body>
 
