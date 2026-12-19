@@ -1038,13 +1038,12 @@
           <p class="text-gray-500 mt-2 mb-7">Estimate how a one-time investment may grow over your selected period.</p>
           <div class="space-y-5">
             <label class="block"><span class="font-semibold text-sm">Amount to invest now (₹)</span><input
-                id="lumpAmount" class="calc-input mt-2" type="number" min="0" step="1000" value="500000"></label>
+                id="lumpAmount" class="calc-input mt-2" type="number" min="0" step="1000" value="0"></label>
             <label class="block"><span class="font-semibold text-sm">Expected annual return (%)</span><input
-                id="lumpRate" class="calc-input mt-2" type="number" min="0" max="40" step=".25" value="12"></label>
+                id="lumpRate" class="calc-input mt-2" type="number" min="0" max="40" step=".25" value="6"></label>
             <label class="block"><span class="font-semibold text-sm">Investment period (years)</span><input
-                id="lumpYears" class="calc-input mt-2" type="number" min="1" max="50" value="10"></label>
-            <p class="text-xs text-gray-500">Uses the workbook's annual compounding method: present investment × (1 +
-              annual return)<sup>years</sup>.</p>
+                id="lumpYears" class="calc-input mt-2" type="number" min="0" max="50" value="0"></label>
+            <p class="text-xs text-gray-500">Matches the SIP TopUp workbook formula: amount available now × (1 + annual return)<sup>number of years</sup>. The workbook has no single fixed investment amount or duration; enter your own values.</p>
           </div>
         </div>
         <div class="calc-card p-5 sm:p-8" data-reveal>
@@ -1140,7 +1139,7 @@
             </h4>
 
             <label class="block text-sm font-medium mb-2">
-              Select Investment Year
+              Select the number of years to view that year's projected value
             </label>
 
             <select id="stepYearSelect" class="w-full border border-purple-200 rounded-xl p-3 mb-5">
@@ -1159,7 +1158,7 @@
 
               <div>
                 <p class="text-xs text-gray-500 mb-2">
-                  Investment Value at Year End
+                  Investment Value at Selected Year End
                 </p>
                 <h4 id="stepYearValue" class="text-lg font-bold text-[#352044]">
                   ₹0
@@ -1225,15 +1224,14 @@
             remaining at the end.</p>
           <div class="space-y-5">
             <label class="block"><span class="font-semibold text-sm">Initial investment corpus (₹)</span><input
-                id="swpCorpus" class="calc-input mt-2" type="number" min="1" value="5000000"></label>
+                id="swpCorpus" class="calc-input mt-2" type="number" min="0" value="0"></label>
             <label class="block"><span class="font-semibold text-sm">Monthly withdrawal (₹)</span><input
-                id="swpWithdrawal" class="calc-input mt-2" type="number" min="1" value="30000"></label>
+                id="swpWithdrawal" class="calc-input mt-2" type="number" min="0" value="0"></label>
             <label class="block"><span class="font-semibold text-sm">Expected annual return (%)</span><input
-                id="swpRate" class="calc-input mt-2" type="number" min="0" max="40" step=".25" value="8"></label>
+                id="swpRate" class="calc-input mt-2" type="number" min="0" max="40" step=".25" value="0"></label>
             <label class="block"><span class="font-semibold text-sm">Withdrawal period (years)</span><input
-                id="swpYears" class="calc-input mt-2" type="number" min="1" max="50" value="15"></label>
-            <p class="text-xs text-gray-500">Assumes monthly withdrawals at the end of each month, with the annual
-              return converted to an effective monthly rate. No tax, exit load or fees are included.</p>
+                id="swpYears" class="calc-input mt-2" type="number" min="0" max="50" value="0"></label>
+            <p class="text-xs text-gray-500">SWP is not a separate calculator in the supplied Excel workbooks. This calculator therefore uses a clearly stated standard estimate: monthly growth at the effective monthly rate, followed by a month-end withdrawal. No tax, exit load or fees are included. The default inputs are zero because the workbooks do not provide SWP defaults.</p>
           </div>
         </div>
         <div class="calc-card p-5 sm:p-8" data-reveal>
@@ -1745,9 +1743,10 @@
 
           const monthly = start + (y - 1) * increase;
 
+          // Excel FV(..., type=1): each monthly SIP is invested at the beginning of the month.
           for (let m = 1; m <= 12; m++) {
-            balance *= 1 + r;
             balance += monthly;
+            balance *= 1 + r;
             invested += monthly;
           }
 
@@ -1795,8 +1794,9 @@
         const expense = Math.max(0, val('retExpense')), inflation = Math.max(0, val('retInflation')) / 100, years = Math.max(0, val('retYears')), post = Math.max(0, val('retReturn')) / 100, duration = Math.max(1, val('retDuration'));
 
         const monthlyAtRetirement = expense * Math.pow(1 + inflation, years);
-        const netAnnual = (post - inflation) / (1 + inflation);
-        const netMonthly = netAnnual / 12;
+        // Exact workbook convention from SIP TopUp!R16:
+        // (post-retirement return - inflation) / (1 + inflation/100) / 12.
+        const netMonthly = (post - inflation) / (1 + (inflation / 100)) / 12;
 
         const months = Math.round(duration * 12);
 
@@ -1812,7 +1812,7 @@
         $('retFutureExpense').textContent = money(monthlyAtRetirement);
         $('retNetRate').textContent = (netMonthly * 100).toFixed(3) + '%';
 
-        $('retNote').textContent = `At retirement, today's ${money(expense)} monthly expense is estimated to become ${money(monthlyAtRetirement)}. The corpus estimate covers ${duration} years of monthly withdrawals, using the workbook's inflation-adjusted post-retirement return approach.`;
+        $('retNote').textContent = `At retirement, today's ${money(expense)} monthly expense is estimated to become ${money(monthlyAtRetirement)}. The corpus estimate covers ${duration} years of monthly withdrawals, using the same monthly rate and beginning-of-month withdrawal convention as the supplied Pension Corpus Requirement Calculator worksheet.`;
       }
 
       // SWP CALCULATOR
@@ -1896,9 +1896,10 @@
 
           const monthly = start + (y - 1) * increase;
 
+          // Excel FV(..., type=1): each monthly SIP is invested at the beginning of the month.
           for (let m = 1; m <= 12; m++) {
-            balance *= 1 + r;
             balance += monthly;
+            balance *= 1 + r;
             invested += monthly;
           }
 
